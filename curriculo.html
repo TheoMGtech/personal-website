@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Currículo profissional de Theo Martins — desenvolvimento de software, backend, dados e inteligência artificial."
+    />
+    <title>Currículo | Theo Martins</title>
+    <style>
+      :root {
+        --ink: #172033;
+        --muted: #5d6779;
+        --line: #dfe4eb;
+        --accent: #e85f1d;
+        --soft: #f5f7fa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e9edf2;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.42;
+      }
+      .sheet {
+        width: min(1000px, calc(100% - 24px));
+        margin: 24px auto;
+        background: #fff;
+        box-shadow: 0 18px 50px rgba(23, 32, 51, 0.15);
+        padding: 46px;
+      }
+      .toolbar {
+        width: min(1000px, calc(100% - 24px));
+        margin: 18px auto 0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .toolbar a,
+      .toolbar button {
+        border: 1px solid #cfd5df;
+        background: #fff;
+        padding: 9px 13px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 30px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 24px;
+      }
+      .name {
+        font-size: 2.7rem;
+        line-height: 1;
+        margin: 0 0 10px;
+        letter-spacing: -0.05em;
+      }
+      .role {
+        font-size: 1.08rem;
+        color: var(--accent);
+        font-weight: 800;
+        margin: 0;
+      }
+      .contact {
+        text-align: right;
+        font-size: 0.86rem;
+      }
+      .contact a {
+        display: block;
+        color: var(--ink);
+        text-decoration: none;
+        margin-bottom: 4px;
+      }
+      .summary {
+        font-size: 1rem;
+        color: var(--muted);
+        margin: 24px 0;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.55fr 0.75fr;
+        gap: 36px;
+      }
+      .section {
+        margin-top: 26px;
+      }
+      .section h2 {
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 8px;
+        margin: 0 0 15px;
+      }
+      .item {
+        margin-bottom: 20px;
+      }
+      .item-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .item h3 {
+        font-size: 1.02rem;
+        margin: 0;
+      }
+      .org {
+        font-weight: 700;
+        color: var(--accent);
+        margin: 3px 0 6px;
+      }
+      .date {
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .item p,
+      .item li {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      ul {
+        margin: 7px 0;
+        padding-left: 18px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tags span {
+        font-size: 0.72rem;
+        padding: 5px 7px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+      }
+      .side-block {
+        margin-bottom: 24px;
+      }
+      .side-block h3 {
+        font-size: 0.92rem;
+        margin: 0 0 8px;
+      }
+      .side-block p {
+        font-size: 0.84rem;
+        color: var(--muted);
+        margin: 0 0 6px;
+      }
+      .achievement {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.82rem;
+      }
+      .achievement strong {
+        display: block;
+      }
+      .note {
+        background: var(--soft);
+        border-left: 3px solid var(--accent);
+        padding: 12px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      @media (max-width: 760px) {
+        .sheet {
+          padding: 28px;
+        }
+        .header,
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .contact {
+          text-align: left;
+        }
+        .item-head {
+          display: block;
+        }
+        .toolbar {
+          justify-content: center;
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+        }
+        .toolbar {
+          display: none;
+        }
+        .sheet {
+          width: 100%;
+          margin: 0;
+          padding: 12mm;
+          box-shadow: none;
+        }
+        .layout {
+          gap: 24px;
+        }
+        .section {
+          margin-top: 18px;
+        }
+        .item {
+          break-inside: avoid;
+          margin-bottom: 14px;
+        }
+        .name {
+          font-size: 2.3rem;
+        }
+        .summary {
+          margin: 16px 0;
+          font-size: 0.9rem;
+        }
+        .item p,
+        .item li {
+          font-size: 0.79rem;
+        }
+        .side-block p,
+        .achievement {
+          font-size: 0.76rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="index.html">← Voltar ao portfólio</a
+      ><button onclick="window.print()">Imprimir / Salvar em PDF</button>
+    </div>
+    <main class="sheet">
+      <header class="header">
+        <div>
+          <h1 class="name">Theo Martins</h1>
+          <p class="role">Analista Programador • Backend • Dados • Inteligência Artificial</p>
+        </div>
+        <div class="contact">
+          <a href="mailto:martinstech.int@gmail.com">martinstech.int@gmail.com</a
+          ><a href="https://www.linkedin.com/in/theo-shc-martins/"
+            >linkedin.com/in/theo-shc-martins</a
+          ><a href="https://github.com/TheoMGtech">github.com/TheoMGtech</a
+          ><span>São Paulo, Brasil</span>
+        </div>
+      </header>
+
+      <p class="summary">
+        Desenvolvedor de software em formação técnica e atuação corporativa, com experiência em
+        sistemas industriais, automação de regras de negócio, APIs, bancos de dados, dados e
+        aplicações com IA. Perfil orientado a ownership, resolução de problemas e entrega de
+        soluções confiáveis.
+      </p>
+
+      <div class="layout">
+        <div>
+          <section class="section">
+            <h2>Experiência</h2>
+            <article class="item">
+              <div class="item-head">
+                <h3>Analista Programador</h3>
+                <span class="date">2024 — presente</span>
+              </div>
+              <p class="org">JBS</p>
+              <ul>
+                <li>
+                  Desenvolvimento e manutenção de soluções corporativas para operações industriais,
+                  com regras de ERP, estoque, contabilização, pedidos e integrações.
+                </li>
+                <li>
+                  Automação de controles e validações associadas à prevenção de perdas operacionais
+                  relevantes.
+                </li>
+                <li>
+                  Atuação com C#, SQL, Oracle, procedures, APIs, XML, testes e análise de processos
+                  ponta a ponta.
+                </li>
+                <li>
+                  Tradução de necessidades de usuários e áreas de negócio em soluções técnicas
+                  utilizáveis.
+                </li>
+              </ul>
+            </article>
+            <article class="item">
+              <div class="item-head">
+                <h3>LALíder</h3>
+                <span class="date">2026 — presente</span>
+              </div>
+              <p class="org">LALA — Latin American Leadership Academy</p>
+              <p>
+                Comunidade de liderança latino-americana, colaboração multicultural em inglês e
+                iniciativas voltadas à ampliação do acesso a oportunidades.
+              </p>
+            </article>
+            <article class="item">
+              <div class="item-head">
+                <h3>Auxiliar de Cozinha</h3>
+                <span class="date">Experiência anterior</span>
+              </div>
+              <p class="org">Pizzaria do Adalberto</p>
+              <p>
+                Operação de alta demanda, preparação, organização, estoque, qualidade e trabalho em
+                equipe.
+              </p>
+            </article>
+          </section>
+
+          <section class="section">
+            <h2>Projetos selecionados</h2>
+            <article class="item">
+              <h3>Sistemas Industriais Corporativos</h3>
+              <p>
+                Fluxos de ERP envolvendo estoque, contabilização, pedidos, validações, integrações e
+                rastreabilidade. Tecnologias: C#, SQL, Oracle, XML e APIs.
+              </p>
+            </article>
+            <article class="item">
+              <h3>Kronos — Gestão Inteligente de Tarefas</h3>
+              <p>
+                Backend e infraestrutura de dados com FastAPI, PostgreSQL, Redis, CDC, procedures,
+                triggers, realocação automática e RPA.
+              </p>
+            </article>
+            <article class="item">
+              <h3>NeuroAnalytics Swift</h3>
+              <p>
+                Aplicação full-stack com duas redes neurais para análise de sentimento e
+                categorização de avaliações. React, FastAPI, PostgreSQL e Docker.
+              </p>
+            </article>
+            <article class="item">
+              <h3>Héstia — Moradia Universitária</h3>
+              <p>
+                Co-fundador e líder de desenvolvimento de plataforma de moradia acessível; 69
+                usuários iniciais antes da descontinuação.
+              </p>
+            </article>
+            <article class="item">
+              <h3>Chat Gabarito</h3>
+              <p>
+                Chat em tempo real com Gemini, respostas em áudio e avaliação por um segundo modelo.
+                Flask-SocketIO, LangChain e Google TTS.
+              </p>
+            </article>
+            <article class="item">
+              <h3>Gestão de Frota Contratada — TCC</h3>
+              <p>
+                Ecossistema web, mobile e backend para corridas, fornecedores, motoristas, veículos,
+                aprovações, preços, rastreamento e auditoria, com Oracle e Linux.
+              </p>
+            </article>
+          </section>
+        </div>
+
+        <aside>
+          <section class="section">
+            <h2>Formação</h2>
+            <div class="side-block">
+              <h3>Instituto J&F — Germinare Tech</h3>
+              <p>Ensino Médio Técnico em Análise de Dados e Desenvolvimento de Sistemas</p>
+              <p>2024 — 2026</p>
+              <p><strong>GPA:</strong> 9,21/10</p>
+              <p>Bolsa integral por mérito</p>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Competências</h2>
+            <div class="side-block">
+              <h3>Backend</h3>
+              <div class="tags">
+                <span>Python</span><span>FastAPI</span><span>Flask</span><span>C#</span
+                ><span>REST</span><span>WebSockets</span>
+              </div>
+            </div>
+            <div class="side-block">
+              <h3>Dados & IA</h3>
+              <div class="tags">
+                <span>Pandas</span><span>PyTorch</span><span>TensorFlow</span
+                ><span>Scikit-learn</span><span>LangChain</span><span>Power BI</span>
+              </div>
+            </div>
+            <div class="side-block">
+              <h3>Bancos</h3>
+              <div class="tags">
+                <span>Oracle</span><span>PostgreSQL</span><span>SQL Server</span><span>MySQL</span
+                ><span>MongoDB</span><span>Redis</span>
+              </div>
+            </div>
+            <div class="side-block">
+              <h3>Frontend & DevOps</h3>
+              <div class="tags">
+                <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>Docker</span
+                ><span>Azure DevOps</span><span>GitHub Actions</span><span>Linux</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Honors & liderança</h2>
+            <div class="achievement">
+              <strong>Bronze Nacional — OBR</strong>Top 4% entre ~190 mil estudantes.
+            </div>
+            <div class="achievement">
+              <strong>Olimpíada Brasileira de Informática</strong>Top 19% nacional em programação.
+            </div>
+            <div class="achievement">
+              <strong>Bronze — Canguru de Matemática</strong>Reconhecimento nacional em lógica e
+              resolução de problemas.
+            </div>
+            <div class="achievement">
+              <strong>Foguete da OBA — Ouro</strong>Projeto de aerodinâmica aplicada e liderança de
+              prototipagem.
+            </div>
+            <div class="achievement"><strong>KWR Kart</strong>Campeão de temporada e 7 pódios.</div>
+            <div class="achievement">
+              <strong>Destaque acadêmico</strong>Melhor aluno do 9º ano entre 77 estudantes.
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Perfil</h2>
+            <div class="note">
+              Ownership • pensamento sistêmico • aprendizado rápido • comunicação assertiva •
+              liderança • resolução de problemas • inglês em desenvolvimento.
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

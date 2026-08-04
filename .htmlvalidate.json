@@ -1,0 +1,15 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "aria-label-misuse": "off",
+    "doctype-style": "off",
+    "no-implicit-button-type": "off",
+    "no-inline-style": "off",
+    "no-raw-characters": "off",
+    "prefer-native-element": "off",
+    "require-sri": "off",
+    "unrecognized-char-ref": "off",
+    "void-style": "off",
+    "wcag/h30": "off"
+  }
+}

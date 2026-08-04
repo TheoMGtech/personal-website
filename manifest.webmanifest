@@ -1,0 +1,9 @@
+{
+  "name": "Theo Martins — Portfólio",
+  "short_name": "Theo Martins",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#08101d",
+  "theme_color": "#08101d",
+  "icons": [{ "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
