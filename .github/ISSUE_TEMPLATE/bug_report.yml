@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a problem in the portfolio website.
+title: 'fix: '
+labels: ['bug']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is broken or confusing?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen instead?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser or device
+      placeholder: Chrome desktop, Safari iPhone, etc.

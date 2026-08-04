@@ -1,0 +1,10 @@
+node_modules/
+.lighthouseci/
+.tmp/
+playwright-report/
+test-results/
+coverage/
+dist/
+_site/
+.DS_Store
+Thumbs.db

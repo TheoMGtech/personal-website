@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement for the portfolio website.
+title: 'feat: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should this improvement accomplish?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Add references, acceptance criteria, or examples.
