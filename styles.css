@@ -588,6 +588,17 @@ h3 {
   color: var(--muted);
   font-size: 0.9rem;
 }
+.source-link {
+  display: inline-flex;
+  width: fit-content;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-underline-offset: 4px;
+}
+.photo-slot .source-link {
+  margin-top: 10px;
+}
 
 .timeline {
   position: relative;
@@ -1341,6 +1352,9 @@ h3 {
   }
   .photo-slot {
     grid-template-columns: 1fr;
+  }
+  .photo-slot .source-link {
+    margin-top: 8px;
   }
   .timeline::before {
     left: 6px;

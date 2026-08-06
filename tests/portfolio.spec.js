@@ -64,8 +64,22 @@ test('mobile menu opens and closes from navigation', async ({ page, isMobile }) 
 test('resume page is linked and loads', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.locator('a[href="curriculo.html"]')).toBeVisible();
+  await expect(page.locator('a[href="curriculo.html?lang=pt"]')).toBeVisible();
 
-  await page.goto('/curriculo.html');
+  await page.goto('/curriculo.html?lang=pt');
   await expect(page).toHaveTitle(/Curr/i);
+  await expect(page.locator('#resumePt')).toBeVisible();
+  await expect(page.locator('#resumeEn')).toBeHidden();
+});
+
+test('resume follows the current English language selection', async ({ page }) => {
+  await page.goto('/');
+
+  await page.locator('#languageToggle').click();
+  await expect(page.locator('#resumeLink')).toHaveAttribute('href', 'curriculo.html?lang=en');
+
+  await page.goto('/curriculo.html?lang=en');
+  await expect(page).toHaveTitle(/Resume/i);
+  await expect(page.locator('#resumeEn')).toBeVisible();
+  await expect(page.locator('#resumePt')).toBeHidden();
 });
