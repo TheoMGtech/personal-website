@@ -26,6 +26,9 @@
         font-family: Arial, Helvetica, sans-serif;
         line-height: 1.42;
       }
+      [hidden] {
+        display: none !important;
+      }
       .sheet {
         width: min(1000px, calc(100% - 24px));
         margin: 24px auto;
@@ -232,29 +235,30 @@
   </head>
   <body>
     <div class="toolbar">
-      <a href="index.html">← Voltar ao portfólio</a
-      ><button onclick="window.print()">Imprimir / Salvar em PDF</button>
+      <a id="backLink" href="index.html">← Voltar ao portfólio</a>
+      <button id="printButton" type="button">Imprimir / Salvar em PDF</button>
     </div>
-    <main class="sheet">
+
+    <main class="sheet" id="resumePt" aria-label="Currículo em português">
       <header class="header">
         <div>
           <h1 class="name">Theo Martins</h1>
           <p class="role">Analista Programador • Backend • Dados • Inteligência Artificial</p>
         </div>
         <div class="contact">
-          <a href="mailto:martinstech.int@gmail.com">martinstech.int@gmail.com</a
-          ><a href="https://www.linkedin.com/in/theo-shc-martins/"
+          <a href="mailto:martinstech.int@gmail.com">martinstech.int@gmail.com</a>
+          <a href="https://www.linkedin.com/in/theo-shc-martins/"
             >linkedin.com/in/theo-shc-martins</a
-          ><a href="https://github.com/TheoMGtech">github.com/TheoMGtech</a
-          ><span>São Paulo, Brasil</span>
+          >
+          <a href="https://github.com/TheoMGtech">github.com/TheoMGtech</a>
+          <span>São Paulo, Brasil</span>
         </div>
       </header>
 
       <p class="summary">
         Desenvolvedor de software em formação técnica e atuação corporativa, com experiência em
-        sistemas industriais, automação de regras de negócio, APIs, bancos de dados, dados e
-        aplicações com IA. Perfil orientado a ownership, resolução de problemas e entrega de
-        soluções confiáveis.
+        sistemas industriais, automação de regras de negócio, APIs, bancos de dados e aplicações com
+        IA. Perfil orientado a ownership, resolução de problemas e entrega de soluções confiáveis.
       </p>
 
       <div class="layout">
@@ -357,7 +361,7 @@
           </section>
         </div>
 
-        <aside>
+        <aside aria-label="Informações complementares do currículo em português">
           <section class="section">
             <h2>Formação</h2>
             <div class="side-block">
@@ -402,7 +406,7 @@
           </section>
 
           <section class="section">
-            <h2>Honors & liderança</h2>
+            <h2>Honrarias & liderança</h2>
             <div class="achievement">
               <strong>Bronze Nacional — OBR</strong>Top 4% entre ~190 mil estudantes.
             </div>
@@ -433,5 +437,238 @@
         </aside>
       </div>
     </main>
+
+    <main class="sheet" id="resumeEn" aria-label="Resume in English" hidden>
+      <header class="header">
+        <div>
+          <h1 class="name">Theo Martins</h1>
+          <p class="role">Analyst Programmer • Backend • Data • Artificial Intelligence</p>
+        </div>
+        <div class="contact">
+          <a href="mailto:martinstech.int@gmail.com">martinstech.int@gmail.com</a>
+          <a href="https://www.linkedin.com/in/theo-shc-martins/"
+            >linkedin.com/in/theo-shc-martins</a
+          >
+          <a href="https://github.com/TheoMGtech">github.com/TheoMGtech</a>
+          <span>São Paulo, Brazil</span>
+        </div>
+      </header>
+
+      <p class="summary">
+        Software developer in technical education and corporate practice, with experience in
+        industrial systems, business-rule automation, APIs, databases, data and AI applications.
+        Profile focused on ownership, problem solving and reliable delivery.
+      </p>
+
+      <div class="layout">
+        <div>
+          <section class="section">
+            <h2>Experience</h2>
+            <article class="item">
+              <div class="item-head">
+                <h3>Analyst Programmer</h3>
+                <span class="date">2024 — present</span>
+              </div>
+              <p class="org">JBS</p>
+              <ul>
+                <li>
+                  Development and maintenance of corporate solutions for industrial operations,
+                  including ERP rules, inventory, accounting, orders and integrations.
+                </li>
+                <li>
+                  Automation of controls and validations associated with preventing relevant
+                  operational losses.
+                </li>
+                <li>
+                  Work with C#, SQL, Oracle, stored procedures, APIs, XML, testing and end-to-end
+                  process analysis.
+                </li>
+                <li>
+                  Translation of user and business-area needs into usable technical solutions.
+                </li>
+              </ul>
+            </article>
+            <article class="item">
+              <div class="item-head">
+                <h3>LALíder</h3>
+                <span class="date">2026 — present</span>
+              </div>
+              <p class="org">LALA — Latin American Leadership Academy</p>
+              <p>
+                Latin American leadership community with multicultural collaboration in English and
+                initiatives focused on expanding access to opportunities.
+              </p>
+            </article>
+            <article class="item">
+              <div class="item-head">
+                <h3>Kitchen Assistant</h3>
+                <span class="date">Previous experience</span>
+              </div>
+              <p class="org">Pizzaria do Adalberto</p>
+              <p>
+                High-demand operations involving preparation, organization, inventory, quality and
+                teamwork.
+              </p>
+            </article>
+          </section>
+
+          <section class="section">
+            <h2>Selected Projects</h2>
+            <article class="item">
+              <h3>Corporate Industrial Systems</h3>
+              <p>
+                ERP flows involving inventory, accounting, orders, validations, integrations and
+                traceability. Technologies: C#, SQL, Oracle, XML and APIs.
+              </p>
+            </article>
+            <article class="item">
+              <h3>Kronos — Intelligent Task Management</h3>
+              <p>
+                Backend and data infrastructure with FastAPI, PostgreSQL, Redis, CDC, stored
+                procedures, triggers, automated reassignment and RPA.
+              </p>
+            </article>
+            <article class="item">
+              <h3>NeuroAnalytics Swift</h3>
+              <p>
+                Full-stack application with two neural networks for sentiment analysis and review
+                categorization. React, FastAPI, PostgreSQL and Docker.
+              </p>
+            </article>
+            <article class="item">
+              <h3>Héstia — Student Housing</h3>
+              <p>
+                Co-founder and development lead of an affordable-housing platform; 69 initial users
+                before discontinuation.
+              </p>
+            </article>
+            <article class="item">
+              <h3>Chat Gabarito</h3>
+              <p>
+                Real-time chat with Gemini, audio answers and evaluation by a second model.
+                Flask-SocketIO, LangChain and Google TTS.
+              </p>
+            </article>
+            <article class="item">
+              <h3>Contracted Fleet Management — Capstone</h3>
+              <p>
+                Web, mobile and backend ecosystem for rides, suppliers, drivers, vehicles,
+                approvals, pricing, tracking and auditing, with Oracle and Linux.
+              </p>
+            </article>
+          </section>
+        </div>
+
+        <aside aria-label="Supplementary resume information in English">
+          <section class="section">
+            <h2>Education</h2>
+            <div class="side-block">
+              <h3>Instituto J&F — Germinare Tech</h3>
+              <p>Technical High School in Data Analysis and Systems Development</p>
+              <p>2024 — 2026</p>
+              <p><strong>GPA:</strong> 9.21/10</p>
+              <p>Full merit scholarship</p>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Skills</h2>
+            <div class="side-block">
+              <h3>Backend</h3>
+              <div class="tags">
+                <span>Python</span><span>FastAPI</span><span>Flask</span><span>C#</span
+                ><span>REST</span><span>WebSockets</span>
+              </div>
+            </div>
+            <div class="side-block">
+              <h3>Data & AI</h3>
+              <div class="tags">
+                <span>Pandas</span><span>PyTorch</span><span>TensorFlow</span
+                ><span>Scikit-learn</span><span>LangChain</span><span>Power BI</span>
+              </div>
+            </div>
+            <div class="side-block">
+              <h3>Databases</h3>
+              <div class="tags">
+                <span>Oracle</span><span>PostgreSQL</span><span>SQL Server</span><span>MySQL</span
+                ><span>MongoDB</span><span>Redis</span>
+              </div>
+            </div>
+            <div class="side-block">
+              <h3>Frontend & DevOps</h3>
+              <div class="tags">
+                <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>Docker</span
+                ><span>Azure DevOps</span><span>GitHub Actions</span><span>Linux</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Honors & Leadership</h2>
+            <div class="achievement">
+              <strong>National Bronze — Brazilian Robotics Olympiad</strong>Top 4% among ~190,000
+              students.
+            </div>
+            <div class="achievement">
+              <strong>Brazilian Olympiad in Informatics</strong>Top 19% nationally in programming.
+            </div>
+            <div class="achievement">
+              <strong>Bronze — Kangaroo Mathematics</strong>National recognition in logic and
+              problem solving.
+            </div>
+            <div class="achievement">
+              <strong>Brazilian Astronomy Olympiad Rocket — Gold</strong>Applied aerodynamics
+              project and prototyping leadership.
+            </div>
+            <div class="achievement"><strong>KWR Kart</strong>Season champion and 7 podiums.</div>
+            <div class="achievement">
+              <strong>Academic distinction</strong>Top 9th-grade student among 77 peers.
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Profile</h2>
+            <div class="note">
+              Ownership • systems thinking • fast learning • assertive communication • leadership •
+              problem solving • developing English fluency.
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const requestedLanguage = params.get('lang');
+      const storedLanguage = localStorage.getItem('portfolio-lang');
+      const currentLanguage = requestedLanguage === 'en' || storedLanguage === 'en' ? 'en' : 'pt';
+
+      if (requestedLanguage === 'en' || requestedLanguage === 'pt') {
+        localStorage.setItem('portfolio-lang', requestedLanguage);
+      }
+
+      const isEnglish = currentLanguage === 'en';
+      document.documentElement.lang = isEnglish ? 'en' : 'pt-BR';
+      document.title = isEnglish ? 'Resume | Theo Martins' : 'Currículo | Theo Martins';
+      document
+        .querySelector('meta[name="description"]')
+        .setAttribute(
+          'content',
+          isEnglish
+            ? 'Professional resume of Theo Martins — software development, backend, data and artificial intelligence.'
+            : 'Currículo profissional de Theo Martins — desenvolvimento de software, backend, dados e inteligência artificial.'
+        );
+
+      document.querySelector('#resumePt').hidden = isEnglish;
+      document.querySelector('#resumeEn').hidden = !isEnglish;
+      document.querySelector('#backLink').textContent = isEnglish
+        ? '← Back to portfolio'
+        : '← Voltar ao portfólio';
+      document.querySelector('#backLink').href = `index.html?lang=${currentLanguage}`;
+      document.querySelector('#printButton').textContent = isEnglish
+        ? 'Print / Save as PDF'
+        : 'Imprimir / Salvar em PDF';
+      document.querySelector('#printButton').addEventListener('click', () => window.print());
+    </script>
   </body>
 </html>

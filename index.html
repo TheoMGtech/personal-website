@@ -140,7 +140,8 @@
               </a>
               <a
                 class="button button-secondary"
-                href="curriculo.html"
+                href="curriculo.html?lang=pt"
+                id="resumeLink"
                 target="_blank"
                 rel="noopener"
               >
@@ -174,7 +175,7 @@
               <div class="portrait-grid"></div>
               <img
                 class="portrait"
-                src="assets/profile-placeholder.svg"
+                src="assets/profile-photo.jpg"
                 alt="Foto de perfil de Theo Martins"
                 width="320"
                 height="320"
@@ -267,12 +268,23 @@
           </div>
           <figure class="photo-slot reveal">
             <img
-              src="assets/photo-work.svg"
-              alt="Espaço reservado para foto profissional de Theo trabalhando"
+              src="assets/photo-work.jpg"
+              alt="Theo e colegas da Germinare Tech em frente à unidade da JBS"
+              loading="lazy"
+              decoding="async"
             />
-            <figcaption data-i18n="about.photoCaption">
-              Substitua por uma foto trabalhando, apresentando um projeto ou em ambiente
-              corporativo.
+            <figcaption>
+              <span data-i18n="about.photoCaption">
+                TI: alunos brasileiros são selecionados em projeto da JBS nos EUA.
+              </span>
+              <a
+                class="source-link"
+                href="https://www.metropoles.com/brasil/educacao-profissional/projeto-de-ti-jbs-eua"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="about.photoSource"
+                >Ver reportagem no Metrópoles</a
+              >
             </figcaption>
           </figure>
         </div>
@@ -623,7 +635,12 @@
           </div>
           <div class="human-grid">
             <article class="human-card human-card-feature reveal">
-              <img src="assets/photo-kart.svg" alt="Espaço reservado para foto de Theo no kart" />
+              <img
+                src="assets/photo-kart.jpg"
+                alt="Theo pilotando um kart em pista"
+                loading="lazy"
+                decoding="async"
+              />
               <div>
                 <p class="eyebrow">MOTORSPORT</p>
                 <h3 data-i18n="human.kartTitle">Precisão em movimento</h3>
@@ -710,33 +727,36 @@
           <div class="gallery-grid">
             <figure class="gallery-card reveal">
               <img
-                src="assets/photo-presentation.svg"
+                src="assets/photo-presentation.jpg"
                 loading="lazy"
                 decoding="async"
-                alt="Espaço para foto apresentando projeto"
+                alt="Alunos da Germinare Tech acompanhando uma apresentação"
               />
-              <figcaption data-i18n="gallery.caption1">Apresentação, palestra ou pitch</figcaption>
-            </figure>
-            <figure class="gallery-card reveal">
-              <img
-                src="assets/photo-team.svg"
-                alt="Espaço para foto em equipe"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption data-i18n="gallery.caption2">
-                Trabalho em equipe ou ambiente corporativo
+              <figcaption data-i18n="gallery.caption1">
+                Apresentação da trajetória e as oportunidades dentro de uma carreira de T.I. Com
+                convidados como o Adriano Toro, Carlos Eduardo Gomes e Joacir Bavaresco.
               </figcaption>
             </figure>
             <figure class="gallery-card reveal">
               <img
-                src="assets/photo-project.svg"
-                alt="Espaço para imagem de projeto"
+                src="assets/photo-team.jpg"
+                alt="Equipe do projeto Kronos em feira de tecnologia"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption data-i18n="gallery.caption2">
+                Feira de tecnologia com colegas da Germinare Tech, apresentando projeto o Kronos.
+              </figcaption>
+            </figure>
+            <figure class="gallery-card reveal">
+              <img
+                src="assets/photo-project.jpg"
+                alt="Equipe do projeto Hestia em feira de tecnologia"
                 loading="lazy"
                 decoding="async"
               />
               <figcaption data-i18n="gallery.caption3">
-                Demonstração de produto, dashboard ou sistema
+                Feira de tecnologia com colegas da Germinare Tech, apresentando projeto o Héstia.
               </figcaption>
             </figure>
           </div>

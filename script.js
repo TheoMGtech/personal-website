@@ -43,7 +43,8 @@ const translations = {
     'about.principle3': 'Pensamento sistêmico',
     'about.principle4': 'Comunicação clara',
     'about.photoCaption':
-      'Substitua por uma foto trabalhando, apresentando um projeto ou em ambiente corporativo.',
+      'Registro na JBS em uma vivência conectada à formação técnica e ao ambiente corporativo.',
+    'about.photoSource': 'Ver reportagem no Metrópoles',
     'experience.eyebrow': 'EXPERIÊNCIA',
     'experience.title': 'Da formação técnica ao ambiente corporativo.',
     'experience.intro':
@@ -144,12 +145,15 @@ const translations = {
     'education.selfText':
       'Aprofundamento em engenharia de software, bancos de dados, IA, DevOps, matemática, física, liderança e inglês.',
     'gallery.eyebrow': 'GALERIA PROFISSIONAL',
-    'gallery.title': 'Espaços prontos para tornar o portfólio mais pessoal.',
+    'gallery.title': 'Momentos que conectam trajetória, equipe e execução.',
     'gallery.intro':
-      'Use fotos com contexto: apresentando, trabalhando em equipe, competindo ou demonstrando projetos.',
-    'gallery.caption1': 'Apresentação, palestra ou pitch',
-    'gallery.caption2': 'Trabalho em equipe ou ambiente corporativo',
-    'gallery.caption3': 'Demonstração de produto, dashboard ou sistema',
+      'Registros de apresentações, feiras de tecnologia e experiências que mostram como construo e aprendo com outras pessoas.',
+    'gallery.caption1':
+      'Apresentação sobre trajetória e oportunidades em tecnologia, com Adriano Toro, Carlos Eduardo Gomes e Joacir Bavaresco.',
+    'gallery.caption2':
+      'Feira de tecnologia com colegas da Germinare Tech, apresentando o projeto Kronos.',
+    'gallery.caption3':
+      'Feira de tecnologia com colegas da Germinare Tech, apresentando o projeto Héstia.',
     'contact.eyebrow': 'VAMOS CONVERSAR',
     'contact.title': 'Procuro problemas difíceis, times ambiciosos e espaço para construir.',
     'contact.text':
@@ -209,7 +213,8 @@ const translations = {
     'about.principle3': 'Systems thinking',
     'about.principle4': 'Clear communication',
     'about.photoCaption':
-      'Replace this with a photo of you working, presenting a project or in a professional environment.',
+      'Photo at JBS in an experience connected to technical education and the corporate environment.',
+    'about.photoSource': 'Read the Metrópoles article',
     'experience.eyebrow': 'EXPERIENCE',
     'experience.title': 'From technical education to enterprise systems.',
     'experience.intro':
@@ -309,12 +314,15 @@ const translations = {
     'education.selfText':
       'Continued study in software engineering, databases, AI, DevOps, mathematics, physics, leadership and English.',
     'gallery.eyebrow': 'PROFESSIONAL GALLERY',
-    'gallery.title': 'Ready-to-use spaces to make the portfolio more personal.',
+    'gallery.title': 'Moments connecting journey, teamwork and execution.',
     'gallery.intro':
-      'Use contextual photos: presenting, working with a team, competing or demonstrating projects.',
-    'gallery.caption1': 'Presentation, talk or pitch',
-    'gallery.caption2': 'Teamwork or professional environment',
-    'gallery.caption3': 'Product, dashboard or system demonstration',
+      'Records from presentations, technology fairs and experiences that show how I build and learn with other people.',
+    'gallery.caption1':
+      'Presentation about career paths and opportunities in technology, with Adriano Toro, Carlos Eduardo Gomes and Joacir Bavaresco.',
+    'gallery.caption2':
+      'Technology fair with Germinare Tech classmates, presenting the Kronos project.',
+    'gallery.caption3':
+      'Technology fair with Germinare Tech classmates, presenting the Héstia project.',
     'contact.eyebrow': 'LET’S CONNECT',
     'contact.title': 'I am looking for hard problems, ambitious teams and room to build.',
     'contact.text':
@@ -603,6 +611,7 @@ function applyLanguage() {
     state.lang === 'pt'
       ? 'Theo Martins | Software, Dados & IA'
       : 'Theo Martins | Software, Data & AI';
+  $('#resumeLink').href = `curriculo.html?lang=${state.lang}`;
   if (projectsRendered) renderProjects();
 }
 
@@ -730,11 +739,49 @@ function initReveal() {
   $$('.reveal').forEach((el) => observer.observe(el));
 }
 
+function initSectionObserver() {
+  const sections = $$('main section[id]');
+  const navLinks = $$('#mainNav a');
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) =>
+            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`)
+          );
+        }
+      });
+    },
+    { rootMargin: '-35% 0px -55% 0px' }
+  );
+  sections.forEach((section) => sectionObserver.observe(section));
+}
+
+function scheduleDeferredEnhancements() {
+  let initialized = false;
+  const events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+
+  const initEnhancements = () => {
+    if (initialized) return;
+    initialized = true;
+    events.forEach((eventName) => window.removeEventListener(eventName, initEnhancements));
+    initProjectRendering();
+    initSectionObserver();
+    initReveal();
+  };
+
+  events.forEach((eventName) =>
+    window.addEventListener(eventName, initEnhancements, { passive: true, once: true })
+  );
+
+  if (window.scrollY > 0 || window.location.hash) initEnhancements();
+}
+
 function init() {
   applyTheme();
   applyLanguage();
   $('#currentYear').textContent = new Date().getFullYear();
-  initProjectRendering();
+  $$('.hero .reveal').forEach((el) => el.classList.add('visible'));
 
   $('#languageToggle').addEventListener('click', () => {
     state.lang = state.lang === 'pt' ? 'en' : 'pt';
@@ -805,23 +852,7 @@ function init() {
   );
   backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  const sections = $$('main section[id]');
-  const navLinks = $$('#mainNav a');
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) =>
-            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`)
-          );
-        }
-      });
-    },
-    { rootMargin: '-35% 0px -55% 0px' }
-  );
-  sections.forEach((section) => sectionObserver.observe(section));
-
-  initReveal();
+  scheduleDeferredEnhancements();
 }
 
 document.addEventListener('DOMContentLoaded', init);

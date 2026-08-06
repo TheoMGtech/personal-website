@@ -15,9 +15,10 @@ import lighthouse from 'lighthouse';
 import { chromium } from 'playwright';
 
 const siteUrl = 'http://127.0.0.1:4173/';
-const debugUrl = 'http://127.0.0.1:9222/json/version';
+const debugPort = Number(process.env.LIGHTHOUSE_DEBUG_PORT ?? 9333);
+const debugUrl = `http://127.0.0.1:${debugPort}/json/version`;
 const reportDir = resolve('.lighthouseci');
-const profileDir = resolve('.tmp', 'lighthouse-profile');
+const profileDir = resolve('.tmp', `lighthouse-profile-${process.pid}`);
 const config = JSON.parse(readFileSync('lighthouserc.json', 'utf8'));
 const thresholds = config.ci.assert.assertions;
 const rootDir = resolve('.');
@@ -31,6 +32,8 @@ let staticServer;
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
@@ -142,7 +145,7 @@ try {
 
   const chrome = start(chromium.executablePath(), [
     '--headless=new',
-    '--remote-debugging-port=9222',
+    `--remote-debugging-port=${debugPort}`,
     '--disable-dev-shm-usage',
     '--no-sandbox',
     `--user-data-dir=${profileDir}`
@@ -150,7 +153,7 @@ try {
   await waitFor(debugUrl, 'Chromium debugger');
 
   const runnerResult = await lighthouse(siteUrl, {
-    port: 9222,
+    port: debugPort,
     output: 'json',
     logLevel: 'error',
     onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo']
