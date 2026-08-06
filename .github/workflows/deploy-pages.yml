@@ -42,6 +42,10 @@ jobs:
     name: Deploy static site
     needs: validate
     runs-on: ubuntu-latest
+    # Temporary compatibility flag for official GitHub Pages actions while
+    # deploy-pages/configure-pages still target the deprecated Node 20 runtime.
+    env:
+      ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
