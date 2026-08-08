@@ -58,6 +58,46 @@ test('project modal opens and closes', async ({ page }) => {
   await expect(page.locator('#projectModal')).not.toBeVisible();
 });
 
+test('case study modal keeps a consistent layout for every project', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#projetos');
+
+  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(8);
+
+  const projectButtons = page.locator('#projectsGrid [data-project]');
+  const totalProjects = await projectButtons.count();
+
+  for (let index = 0; index < totalProjects; index += 1) {
+    await projectButtons.nth(index).click();
+    await expect(page.locator('#projectModal')).toBeVisible();
+
+    const metrics = await page.evaluate(() => {
+      const modal = document.querySelector('#projectModal');
+      const title = document.querySelector('#modalTitle');
+      const sections = document.querySelector('.modal-sections');
+      const titleRect = title.getBoundingClientRect();
+      const sectionsRect = sections.getBoundingClientRect();
+
+      return {
+        modalOverflow: modal.scrollHeight - modal.clientHeight,
+        titleOverlapsSections:
+          titleRect.left < sectionsRect.right &&
+          titleRect.right > sectionsRect.left &&
+          titleRect.top < sectionsRect.bottom &&
+          titleRect.bottom > sectionsRect.top,
+        titleFontSize: Number.parseFloat(getComputedStyle(title).fontSize)
+      };
+    });
+
+    expect(metrics.modalOverflow).toBeLessThanOrEqual(1);
+    expect(metrics.titleOverlapsSections).toBe(false);
+    expect(metrics.titleFontSize).toBeLessThanOrEqual(58);
+
+    await page.locator('#modalClose').click();
+    await expect(page.locator('#projectModal')).not.toBeVisible();
+  }
+});
+
 test('fullscreen menu opens and closes from navigation', async ({ page }) => {
   await page.goto('/');
 

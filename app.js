@@ -122,22 +122,28 @@ function openProject(id) {
   const project = projects.find((p) => p.id === id);
   if (!project) return;
   lastFocusedElement = document.activeElement;
+  const projectLinks = [
+    project.github
+      ? `<a class="button button-secondary" href="${project.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+      : '',
+    project.demo
+      ? `<a class="button button-primary" href="${project.demo}" target="_blank" rel="noopener noreferrer">${t('project.demo')} ↗</a>`
+      : ''
+  ].join('');
+
   $('#modalContent').innerHTML = `
     <div class="modal-inner">
-      <div class="modal-hero">
+      <article class="modal-hero">
         <p class="eyebrow">CASE STUDY • ${project.year}</p>
         <h2 id="modalTitle">${project.title[state.lang]}</h2>
-        <p>${project.description[state.lang]}</p>
+        <p class="modal-summary">${project.description[state.lang]}</p>
         <div class="tag-row">${project.tags.map((tag) => `<span>${tag}</span>`).join('')}</div>
-        <div class="project-actions">
-          ${project.github ? `<a class="button button-secondary" href="${project.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}
-          ${project.demo ? `<a class="button button-primary" href="${project.demo}" target="_blank" rel="noopener noreferrer">${t('project.demo')} ↗</a>` : ''}
-        </div>
-      </div>
+        ${projectLinks ? `<div class="project-actions modal-actions">${projectLinks}</div>` : ''}
+      </article>
       <div class="modal-sections">
         <section class="modal-section"><h3>${t('modal.challenge')}</h3><p>${project.challenge[state.lang]}</p></section>
         <section class="modal-section"><h3>${t('modal.solution')}</h3><p>${project.solution[state.lang]}</p></section>
-        <section class="modal-section"><h3>${t('modal.impact')}</h3><p>${project.learning[state.lang]}</p><p class="project-impact">${project.impact[state.lang]}</p></section>
+        <section class="modal-section"><h3>${t('modal.impact')}</h3><p>${project.learning[state.lang]}</p><p class="modal-impact">${project.impact[state.lang]}</p></section>
       </div>
     </div>`;
   $('#projectModal').showModal();
