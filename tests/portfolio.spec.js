@@ -5,7 +5,7 @@ test('home page loads core portfolio content', async ({ page }) => {
 
   await expect(page).toHaveTitle(/Theo Martins/);
   await expect(page.getByRole('heading', { name: /problemas complexos/i })).toBeVisible();
-  await page.locator('#projetos').scrollIntoViewIfNeeded();
+  await page.goto('/#projetos');
   await expect(page.locator('#projectsGrid .project-card')).toHaveCount(8);
 });
 
@@ -28,37 +28,74 @@ test('theme toggle changes persisted theme', async ({ page }) => {
 });
 
 test('project filters update visible project cards', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#projetos').scrollIntoViewIfNeeded();
+  await page.goto('/#projetos');
 
   await page.locator('[data-filter="enterprise"]').click();
 
   await expect(page.locator('[data-filter="enterprise"]')).toHaveClass(/active/);
   await expect(page.locator('#projectsGrid .project-card')).toHaveCount(3);
+
+  await page.locator('[data-filter="ai"]').click();
+  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(6);
+
+  await page.locator('[data-filter="all"]').click();
+  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(8);
 });
 
 test('project modal opens and closes', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#projetos').scrollIntoViewIfNeeded();
+  await page.goto('/#projetos');
 
   await page.locator('[data-project]').first().click();
   await expect(page.locator('#projectModal')).toBeVisible();
   await expect(page.locator('#modalTitle')).toBeVisible();
+  await expect(page.locator('.modal-hero')).toBeVisible();
 
   await page.locator('#modalClose').click();
   await expect(page.locator('#projectModal')).not.toBeVisible();
+
+  await page.locator('[data-project]').first().click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#projectModal')).not.toBeVisible();
 });
 
-test('mobile menu opens and closes from navigation', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'Mobile navigation behavior is covered in the mobile project.');
-
+test('fullscreen menu opens and closes from navigation', async ({ page }) => {
   await page.goto('/');
 
   await page.locator('#menuToggle').click();
   await expect(page.locator('#menuToggle')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('body')).toHaveClass(/menu-open/);
+  await expect(page.locator('#mainNav')).toHaveClass(/open/);
 
   await page.locator('#mainNav a[href="#sobre"]').click();
   await expect(page.locator('#menuToggle')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('body')).not.toHaveClass(/menu-open/);
+});
+
+test('fullscreen menu closes with Escape', async ({ page }) => {
+  await page.goto('/');
+
+  await page.locator('#menuToggle').click();
+  await expect(page.locator('#menuToggle')).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+
+  await expect(page.locator('#menuToggle')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#mainNav')).not.toHaveClass(/open/);
+});
+
+test('trajectory strip uses logo carousel without scroll button', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.locator('.scroll-orbit')).toHaveCount(0);
+  await expect(page.locator('.trust-carousel')).toBeVisible();
+  await expect(page.locator('.trust-logo img')).toHaveCount(10);
+
+  const loadedLogos = await page
+    .locator('.trust-logo img')
+    .evaluateAll(
+      (images) =>
+        images.filter((image) => image instanceof HTMLImageElement && image.naturalWidth > 0).length
+    );
+  expect(loadedLogos).toBe(10);
 });
 
 test('resume page is linked and loads', async ({ page }) => {
@@ -83,3 +120,24 @@ test('resume follows the current English language selection', async ({ page }) =
   await expect(page.locator('#resumeEn')).toBeVisible();
   await expect(page.locator('#resumePt')).toBeHidden();
 });
+
+for (const viewport of [
+  { width: 320, height: 900 },
+  { width: 375, height: 900 },
+  { width: 430, height: 900 },
+  { width: 768, height: 1000 },
+  { width: 1024, height: 900 },
+  { width: 1440, height: 1000 }
+]) {
+  test(`layout has no horizontal overflow at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await page.locator('#contato').scrollIntoViewIfNeeded();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+}
