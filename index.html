@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1020" />
+    <meta name="theme-color" content="#080808" />
     <meta
       name="description"
       content="Portfólio profissional de Theo Martins: desenvolvimento de software, backend, dados, inteligência artificial, sistemas corporativos e liderança."
@@ -72,8 +72,10 @@
     <header class="site-header" id="topo">
       <div class="container nav-wrap">
         <a class="brand" href="#inicio" aria-label="Theo Martins — início">
-          <span class="brand-mark">TM</span>
-          <span class="brand-text">Theo Martins</span>
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/profile-photo.jpg" alt="" width="42" height="42" />
+          </span>
+          <span class="brand-text">THEO.</span>
         </a>
 
         <button
@@ -87,12 +89,30 @@
         </button>
 
         <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+          <span class="menu-title" aria-hidden="true">THEO MARTINS</span>
           <a href="#sobre" data-i18n="nav.about">Sobre</a>
           <a href="#experiencia" data-i18n="nav.experience">Experiência</a>
           <a href="#projetos" data-i18n="nav.projects">Projetos</a>
           <a href="#competencias" data-i18n="nav.skills">Competências</a>
           <a href="#conquistas" data-i18n="nav.achievements">Conquistas</a>
           <a href="#contato" data-i18n="nav.contact">Contato</a>
+          <div class="menu-socials" aria-label="Redes sociais no menu">
+            <a
+              href="https://www.linkedin.com/in/theo-shc-martins/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+            <a href="https://github.com/TheoMGtech" target="_blank" rel="noopener noreferrer"
+              >GitHub</a
+            >
+            <a
+              href="https://www.instagram.com/theteumartins__/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Instagram</a
+            >
+          </div>
         </nav>
 
         <div class="nav-actions">
@@ -111,8 +131,25 @@
 
     <main id="conteudo">
       <section class="hero section" id="inicio">
+        <div class="edge-label edge-label-left" aria-hidden="true">
+          <span>SCROLL</span>
+          <span>2026</span>
+        </div>
+        <div class="edge-label edge-label-right" aria-hidden="true">
+          <span>THEO MARTINS</span>
+          <span>PORTFOLIO</span>
+        </div>
+        <svg class="hero-geometry" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+          <path d="M88 348 232 92 508 156 560 432 322 562 112 486Z" />
+          <path d="M232 92 322 562M508 156 112 486M88 348 560 432" />
+          <circle cx="232" cy="92" r="5" />
+          <circle cx="508" cy="156" r="5" />
+          <circle cx="560" cy="432" r="5" />
+          <circle cx="322" cy="562" r="5" />
+          <circle cx="88" cy="348" r="5" />
+        </svg>
         <div class="container hero-grid">
-          <div class="hero-copy reveal">
+          <div class="hero-copy reveal visible">
             <div class="status-badge">
               <span class="status-dot"></span>
               <span data-i18n="hero.availability"
@@ -170,7 +207,7 @@
             </div>
           </div>
 
-          <div class="hero-visual reveal" aria-label="Retrato e áreas de atuação">
+          <div class="hero-visual reveal visible" aria-label="Retrato e áreas de atuação">
             <div class="portrait-shell">
               <div class="portrait-grid"></div>
               <img
@@ -222,12 +259,46 @@
         </div>
       </section>
 
-      <section class="trust-strip" aria-label="Organizações e comunidades">
+      <section class="trust-strip" id="trajetoria" aria-label="Organizações e comunidades">
         <div class="container trust-inner">
           <span data-i18n="trust.label">TRAJETÓRIA CONSTRUÍDA EM</span>
-          <div class="trust-items">
-            <span>JBS</span><span>Instituto J&amp;F</span><span>Germinare Tech</span
-            ><span>LALA</span><span>KWR Kart</span>
+          <div class="trust-carousel" aria-label="Logos de instituições da trajetória">
+            <div class="trust-track">
+              <div class="trust-sequence">
+                <span class="trust-logo">
+                  <img src="assets/Logotipo_da_JBS_(2023).png" alt="JBS" />
+                </span>
+                <span class="trust-logo">
+                  <img src="assets/Logotipo_da_InstitutoJ&amp;F.png" alt="Instituto J&amp;F" />
+                </span>
+                <span class="trust-logo">
+                  <img src="assets/LALA-LOGO-Yellow.png" alt="LALA" />
+                </span>
+                <span class="trust-logo">
+                  <img src="assets/LogoKWR.jpg" alt="KWR Kart" />
+                </span>
+                <span class="trust-logo">
+                  <img src="assets/LogoEtapa.png" alt="Sistema ETAPA" />
+                </span>
+              </div>
+              <div class="trust-sequence" aria-hidden="true">
+                <span class="trust-logo">
+                  <img src="assets/Logotipo_da_JBS_(2023).png" alt="" />
+                </span>
+                <span class="trust-logo">
+                  <img src="assets/Logotipo_da_InstitutoJ&amp;F.png" alt="" />
+                </span>
+                <span class="trust-logo">
+                  <img src="assets/LALA-LOGO-Yellow.png" alt="" />
+                </span>
+                <span class="trust-logo">
+                  <img src="assets/LogoKWR.jpg" alt="" />
+                </span>
+                <span class="trust-logo">
+                  <img src="assets/LogoEtapa.png" alt="" />
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -716,12 +787,12 @@
             <div>
               <p class="eyebrow" data-i18n="gallery.eyebrow">GALERIA PROFISSIONAL</p>
               <h2 data-i18n="gallery.title">
-                Espaços prontos para tornar o portfólio mais pessoal.
+                Momentos que conectam trajetória, equipe e execução.
               </h2>
             </div>
             <p data-i18n="gallery.intro">
-              Use fotos com contexto: apresentando, trabalhando em equipe, competindo ou
-              demonstrando projetos.
+              Registros de apresentações, feiras de tecnologia e experiências que mostram como
+              construo e aprendo com outras pessoas.
             </p>
           </div>
           <div class="gallery-grid">
@@ -820,7 +891,7 @@
           <p data-i18n="footer.tagline">Software, dados, IA e engenharia aplicada.</p>
         </div>
         <p>
-          © <span id="currentYear"></span> Theo Martins.
+          © <span id="currentYear">2026</span> Theo Martins.
           <span data-i18n="footer.rights">Todos os direitos reservados.</span>
         </p>
         <a href="#topo" data-i18n="footer.backTop">Voltar ao topo ↑</a>
@@ -831,12 +902,12 @@
 
     <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
       <button class="modal-close" id="modalClose" aria-label="Fechar">×</button>
-      <div id="modalContent"></div>
+      <div class="modal-content" id="modalContent"></div>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <noscript>Este site funciona melhor com JavaScript habilitado.</noscript>
-    <script src="script.js" defer></script>
+    <script src="script.js" async></script>
   </body>
 </html>
