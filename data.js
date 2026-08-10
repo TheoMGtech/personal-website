@@ -93,6 +93,8 @@ export const translations = {
     'skills.peopleTitle': 'Liderança & Colaboração',
     'skills.peopleText':
       'Ownership, comunicação assertiva, priorização, facilitação de decisões e apoio técnico a equipes.',
+    'tools.eyebrow': 'FERRAMENTAS',
+    'tools.title': 'Stack que uso para tirar ideias do papel.',
     'achievements.eyebrow': 'CONQUISTAS',
     'achievements.title': 'Resultados que mostram consistência dentro e fora do código.',
     'achievements.intro':
@@ -263,6 +265,8 @@ export const translations = {
     'skills.peopleTitle': 'Leadership & Collaboration',
     'skills.peopleText':
       'Ownership, assertive communication, prioritization, decision facilitation and technical support for teams.',
+    'tools.eyebrow': 'TOOLS',
+    'tools.title': 'The stack I use to turn ideas into working products.',
     'achievements.eyebrow': 'ACHIEVEMENTS',
     'achievements.title': 'Results that demonstrate consistency inside and outside code.',
     'achievements.intro':

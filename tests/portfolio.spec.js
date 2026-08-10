@@ -128,6 +128,23 @@ test('trajectory strip uses logo carousel without scroll button', async ({ page 
   await expect(page.locator('.scroll-orbit')).toHaveCount(0);
   await expect(page.locator('.trust-carousel')).toBeVisible();
   await expect(page.locator('.trust-logo img')).toHaveCount(10);
+  await expect(page.locator('.trust-sequence:not([aria-hidden]) .trust-logo')).toHaveCount(5);
+
+  const expectedLinks = [
+    'https://kartwinnerrace.com.br/',
+    'https://latinamericanleadershipacademy.org/',
+    'https://www.jbs.com.br/',
+    'https://institutojef.org.br/',
+    'https://etapa.com.br/grupo-etapa'
+  ];
+  await expect(
+    page.locator('.trust-sequence:not([aria-hidden]) .trust-logo').first()
+  ).toHaveAttribute('href', expectedLinks[0]);
+  for (const href of expectedLinks.slice(1)) {
+    await expect(
+      page.locator(`.trust-sequence:not([aria-hidden]) .trust-logo[href="${href}"]`)
+    ).toHaveCount(1);
+  }
 
   const loadedLogos = await page
     .locator('.trust-logo img')
@@ -136,6 +153,16 @@ test('trajectory strip uses logo carousel without scroll button', async ({ page 
         images.filter((image) => image instanceof HTMLImageElement && image.naturalWidth > 0).length
     );
   expect(loadedLogos).toBe(10);
+});
+
+test('tools carousel shows technology logos', async ({ page }) => {
+  await page.goto('/#competencias');
+
+  await expect(page.locator('.tools-showcase')).toBeVisible();
+  await expect(page.locator('.tools-sequence:not([aria-hidden]) .tool-logo')).toHaveCount(30);
+  await expect(page.locator('.tools-sequence:not([aria-hidden]) .tool-logo').first()).toHaveText(
+    'Python'
+  );
 });
 
 test('content below trajectory remains visible if app script is delayed', async ({ page }) => {
