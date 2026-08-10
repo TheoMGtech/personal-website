@@ -41,6 +41,21 @@ document.addEventListener(
   window.addEventListener(eventName, loadPortfolioApp, { passive: true, once: true });
 });
 
+function loadWhenIdle() {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadPortfolioApp, { timeout: 1600 });
+    return;
+  }
+
+  window.setTimeout(loadPortfolioApp, 900);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', loadWhenIdle, { once: true });
+} else {
+  loadWhenIdle();
+}
+
 window.addEventListener('hashchange', () => {
   if (window.location.hash) loadPortfolioApp();
 });
