@@ -167,6 +167,8 @@ function showToast(message) {
 }
 
 function initReveal() {
+  document.documentElement.classList.add('reveal-ready');
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $$('.reveal').forEach((el) => el.classList.add('visible'));
     return;
@@ -183,6 +185,9 @@ function initReveal() {
     { threshold: 0.12 }
   );
   $$('.reveal').forEach((el) => observer.observe(el));
+  window.setTimeout(() => {
+    $$('.reveal:not(.visible)').forEach((el) => el.classList.add('visible'));
+  }, 1200);
 }
 
 function initSectionObserver() {

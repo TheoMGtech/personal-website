@@ -1711,11 +1711,16 @@ h3 {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(24px);
+  opacity: 1;
+  transform: translateY(0);
   transition:
     opacity 0.58s ease,
     transform 0.58s ease;
+}
+
+html.reveal-ready .reveal:not(.visible) {
+  opacity: 0;
+  transform: translateY(24px);
 }
 
 .reveal.visible {

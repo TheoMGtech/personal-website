@@ -138,6 +138,17 @@ test('trajectory strip uses logo carousel without scroll button', async ({ page 
   expect(loadedLogos).toBe(10);
 });
 
+test('content below trajectory remains visible if app script is delayed', async ({ page }) => {
+  await page.route('**/app.js', (route) => route.abort());
+  await page.goto('/');
+
+  await page.locator('#sobre').scrollIntoViewIfNeeded();
+
+  await expect(page.locator('#sobre h2')).toBeVisible();
+  await expect(page.locator('#experiencia h2')).toBeVisible();
+  await expect(page.locator('html')).not.toHaveClass(/reveal-ready/);
+});
+
 test('resume page is linked and loads', async ({ page }) => {
   await page.goto('/');
 
