@@ -7,6 +7,7 @@ const files = [
   'curriculo.html',
   'manifest.webmanifest',
   'robots.txt',
+  'sitemap.xml',
   'script.js',
   'app.js',
   'data.js',
