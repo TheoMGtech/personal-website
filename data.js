@@ -23,7 +23,7 @@ export const translations = {
     'ai.path3Title': 'Machine learning pipeline',
     'ai.path3Text': 'NeuroAnalytics Swift',
     'ai.path4Title': 'Agents and harnesses',
-    'ai.path4Text': 'EmpresTI · Frota IA',
+    'ai.path4Text': 'EmpresTI · Enterprise harness · Frota IA',
     'ai.explore': 'Explore',
     'ai.close': 'Close',
     'ai.conceptsTitle': 'Concepts in practice',
@@ -32,7 +32,7 @@ export const translations = {
     'ai.area1Title': 'AI Engineering & Agentic Systems',
     'ai.area1Text':
       'Harnesses that let coding agents work under rules: instructions as context, a specialized subagent, reusable skills, guarded tools and verification before anything is called done.',
-    'ai.area1Depth': '1 case study · 6 concepts · architecture diagram',
+    'ai.area1Depth': '2 case studies · 6 concepts · 2 architecture diagrams',
     'ai.harnessTerm': 'Harness engineering',
     'ai.harnessText':
       'The rules, tools and checks that let a model-based system do real work in a controlled way. In EmpresTI, an instruction file, rule files, a command hook and CI decide what the agent may do and how it proves it.',
@@ -51,7 +51,8 @@ export const translations = {
     'ai.evalTerm': 'Evaluation & verification',
     'ai.evalText':
       'Proving results instead of trusting them. Tests cite acceptance-criterion IDs and a verifier answers READY or NOT READY; in other projects a judge model gates chat answers and a validator model reviews extractions.',
-    'ai.caseEmprestiLine': 'Agent harness for spec-driven development',
+    'ai.caseEmprestiLine': 'Spec-driven development with an agent harness',
+    'ai.caseHarnessLine': 'Specialized agents for corporate ERP development',
     'ai.area2Label': 'Inside companies',
     'ai.area2Title': 'Enterprise & Applied AI',
     'ai.area2Text':
@@ -59,7 +60,7 @@ export const translations = {
     'ai.area2Depth': '1 case study · confidential work kept private',
     'ai.jbsTerm': 'At JBS',
     'ai.jbsText':
-      'I am a Development Analyst on ERP systems for industrial operations, with C#, .NET, SQL Server and T-SQL, and AI-assisted development is now part of my work there. Internal systems, architecture, prompts and results are confidential and are not described on this site.',
+      'I am a Development Analyst on ERP systems for industrial operations, with C#, .NET, SQL Server and T-SQL, and I help build the AI development harness described in the agentic systems area. Internal systems, architecture details, prompts and results are confidential and are not published on this site.',
     'ai.integrationTerm': 'Integration with enterprise data',
     'ai.integrationText':
       'The model chooses from valid values read from SQL Server instead of writing free text, so its output fits the system it feeds.',
@@ -123,6 +124,8 @@ export const translations = {
     'case.evidence.ongoing': 'In progress',
     'case.evidence.solo': 'Solo project',
     'case.evidence.team': 'Team project',
+    'case.evidence.building': 'Being built',
+    'case.evidence.confidential': 'Confidential details',
     'case.kind.human': 'Person',
     'case.kind.artifact': 'Document',
     'case.kind.agent': 'Agent',
@@ -393,7 +396,7 @@ export const translations = {
     'ai.path3Title': 'Pipeline de machine learning',
     'ai.path3Text': 'NeuroAnalytics Swift',
     'ai.path4Title': 'Agentes e harnesses',
-    'ai.path4Text': 'EmpresTI · Frota IA',
+    'ai.path4Text': 'EmpresTI · Harness corporativo · Frota IA',
     'ai.explore': 'Explorar',
     'ai.close': 'Fechar',
     'ai.conceptsTitle': 'Conceitos na prática',
@@ -402,7 +405,7 @@ export const translations = {
     'ai.area1Title': 'Engenharia de IA e Sistemas de Agentes',
     'ai.area1Text':
       'Harnesses que fazem agentes de código trabalharem com regras: instruções como contexto, um subagente especializado, skills reutilizáveis, ferramentas protegidas e verificação antes de qualquer coisa ser dada como pronta.',
-    'ai.area1Depth': '1 estudo de caso · 6 conceitos · diagrama de arquitetura',
+    'ai.area1Depth': '2 estudos de caso · 6 conceitos · 2 diagramas de arquitetura',
     'ai.harnessTerm': 'Harness engineering',
     'ai.harnessText':
       'As regras, ferramentas e verificações que permitem a um sistema baseado em modelos fazer trabalho real de forma controlada. No EmpresTI, um arquivo de instruções, arquivos de regras, um hook de comandos e o CI definem o que o agente pode fazer e como ele prova o resultado.',
@@ -421,7 +424,8 @@ export const translations = {
     'ai.evalTerm': 'Avaliação e verificação',
     'ai.evalText':
       'Provar resultados em vez de confiar neles. Os testes citam os IDs dos critérios de aceitação e um verificador responde PRONTA ou NÃO PRONTA; em outros projetos, um modelo juiz filtra respostas de chat e um modelo validador revisa extrações.',
-    'ai.caseEmprestiLine': 'Harness de agentes para desenvolvimento guiado por specs',
+    'ai.caseEmprestiLine': 'Desenvolvimento guiado por specs com um harness de agentes',
+    'ai.caseHarnessLine': 'Agentes especializados para o desenvolvimento de um ERP corporativo',
     'ai.area2Label': 'Dentro das empresas',
     'ai.area2Title': 'IA Corporativa e Aplicada',
     'ai.area2Text':
@@ -429,7 +433,7 @@ export const translations = {
     'ai.area2Depth': '1 estudo de caso · trabalho confidencial preservado',
     'ai.jbsTerm': 'Na JBS',
     'ai.jbsText':
-      'Sou Analista de Desenvolvimento em sistemas ERP para operações industriais, com C#, .NET, SQL Server e T-SQL, e o desenvolvimento assistido por IA hoje faz parte do meu trabalho lá. Sistemas internos, arquitetura, prompts e resultados são confidenciais e não são descritos neste site.',
+      'Sou Analista de Desenvolvimento em sistemas ERP para operações industriais, com C#, .NET, SQL Server e T-SQL, e ajudo a construir o harness de desenvolvimento com IA descrito na área de sistemas de agentes. Sistemas internos, detalhes de arquitetura, prompts e resultados são confidenciais e não são publicados neste site.',
     'ai.integrationTerm': 'Integração com dados corporativos',
     'ai.integrationText':
       'O modelo escolhe entre valores válidos lidos do SQL Server em vez de escrever texto livre, então a saída encaixa no sistema que ela alimenta.',
@@ -494,6 +498,8 @@ export const translations = {
     'case.evidence.ongoing': 'Em andamento',
     'case.evidence.solo': 'Projeto individual',
     'case.evidence.team': 'Projeto em equipe',
+    'case.evidence.building': 'Em construção',
+    'case.evidence.confidential': 'Detalhes confidenciais',
     'case.kind.human': 'Pessoa',
     'case.kind.artifact': 'Documento',
     'case.kind.agent': 'Agente',

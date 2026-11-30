@@ -6,7 +6,7 @@
 //   id, area, year, title, summary         basic card and modal header
 //   evidence                               keys of `case.evidence.*` in data.js translations
 //   stack                                  technology tags
-//   links                                  { repo?, demo?, demoNote? } public URLs only
+//   links                                  { repo?, demo?, demoNote?, note? } public URLs only
 //   diagram                                { label, steps: [[node, ...], ...] } parallel nodes share a step
 //   sections                               ordered list of { key, en: [...], pt: [...] }
 //                                          a string starting with "• " becomes a list item
@@ -237,6 +237,206 @@ export const aiCases = [
         ],
         pt: [
           'O hook é análise estática: um script em arquivo ou código gerado em tempo de execução escapa dele, e o Windows nativo não tem sandbox. O indicador de sucesso do produto (Operações abandonar a planilha depois de duas semanas) depende de uso real e ainda não foi medido.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'enterprise-harness',
+    area: 'agentic',
+    year: '2026',
+    title: {
+      en: 'Enterprise AI Development Harness · Agents for corporate systems',
+      pt: 'Enterprise AI Development Harness · Agentes para sistemas corporativos'
+    },
+    summary: {
+      en: 'A development harness I am building with my team for the corporate systems I work on: specialized agents and subagents, a library of reusable skills, layered instruction files, temporary task memory and governance over every change. It targets an industrial ERP stack with C#, .NET, SQL Server, T-SQL, XML metadata and .NET MAUI.',
+      pt: 'Um harness de desenvolvimento que estou construindo com meu time para os sistemas corporativos em que trabalho: agentes e subagentes especializados, uma biblioteca de skills reutilizáveis, arquivos de instruções em camadas, memória temporária por tarefa e governança sobre cada alteração. Ele é voltado a uma stack de ERP industrial com C#, .NET, SQL Server, T-SQL, metadados em XML e .NET MAUI.'
+    },
+    evidence: ['building', 'team', 'confidential'],
+    stack: [
+      'Agents',
+      'Subagents',
+      'Skills',
+      'Instruction files',
+      'Context engineering',
+      'C#',
+      '.NET',
+      'SQL Server',
+      'T-SQL',
+      'XML metadata',
+      '.NET MAUI'
+    ],
+    links: {
+      note: {
+        en: 'Corporate initiative: there is no public repository, and internal files, prompts and systems are not published.',
+        pt: 'Iniciativa corporativa: não há repositório público, e arquivos internos, prompts e sistemas não são publicados.'
+      }
+    },
+    diagram: {
+      label: {
+        en: 'Planned flow of a change in the corporate harness (simplified)',
+        pt: 'Fluxo planejado de uma alteração no harness corporativo (simplificado)'
+      },
+      steps: [
+        [
+          node(
+            'human',
+            'Developer request',
+            'Pedido do desenvolvedor',
+            'A developer on the team describes the change: a fix, a new screen, a query or a review. The person stays responsible for the result.',
+            'Um desenvolvedor do time descreve a alteração: uma correção, uma tela nova, uma consulta ou uma revisão. A pessoa continua responsável pelo resultado.'
+          )
+        ],
+        [
+          node(
+            'artifact',
+            'Layered instructions',
+            'Instruções em camadas',
+            'Instruction files versioned with the code: general conventions for the whole repository plus files scoped to each technology, so a T-SQL change does not carry the rules for mobile screens.',
+            'Arquivos de instruções versionados com o código: convenções gerais para todo o repositório e arquivos específicos por tecnologia, para uma alteração em T-SQL não carregar as regras das telas mobile.'
+          ),
+          node(
+            'data',
+            'Curated knowledge',
+            'Conhecimento organizado',
+            'Technical documentation reorganized for agents: architecture notes, conventions and references, selected per task instead of loaded all at once.',
+            'Documentação técnica reorganizada para agentes: notas de arquitetura, convenções e referências, selecionadas por tarefa em vez de carregadas de uma vez.'
+          )
+        ],
+        [
+          node(
+            'agent',
+            'Orchestrator agent',
+            'Agente orquestrador',
+            'Classifies the request, decides which specialists are needed and in what order, and consolidates their results into one proposal.',
+            'Classifica o pedido, decide quais especialistas são necessários e em que ordem, e consolida os resultados em uma proposta única.'
+          )
+        ],
+        [
+          node(
+            'agent',
+            'Specialized agents',
+            'Agentes especializados',
+            'Each subagent owns one technical domain of the stack, such as database and T-SQL, C# and .NET, XML metadata, mobile with .NET MAUI, or review, and receives only the context of its domain.',
+            'Cada subagente cuida de um domínio técnico da stack, como banco e T-SQL, C# e .NET, metadados em XML, mobile com .NET MAUI ou revisão, e recebe só o contexto do seu domínio.'
+          ),
+          node(
+            'tool',
+            'Reusable skills',
+            'Skills reutilizáveis',
+            'Step-by-step procedures packaged once and reused by any agent, such as analyzing a stored procedure or tracing where a field is used.',
+            'Procedimentos passo a passo empacotados uma vez e reutilizados por qualquer agente, como analisar uma stored procedure ou rastrear onde um campo é usado.'
+          ),
+          node(
+            'data',
+            'Temporary memory',
+            'Memória temporária',
+            'Notes kept only for the current task, such as decisions made and files touched, and discarded at the end so one task does not contaminate the next.',
+            'Anotações mantidas só durante a tarefa atual, como decisões tomadas e arquivos alterados, e descartadas no fim para uma tarefa não contaminar a próxima.'
+          )
+        ],
+        [
+          node(
+            'tool',
+            'Development tools',
+            'Ferramentas de desenvolvimento',
+            'Editor, repository, build and development databases. Agents work only in development environments, never in production.',
+            'Editor, repositório, build e bancos de desenvolvimento. Os agentes trabalham só em ambientes de desenvolvimento, nunca em produção.'
+          )
+        ],
+        [
+          node(
+            'guard',
+            'Governance and validation',
+            'Governança e validação',
+            'Permissions per agent, build and checks on every change, and human review before anything is merged.',
+            'Permissões por agente, build e verificações em cada alteração e revisão humana antes de qualquer merge.'
+          )
+        ],
+        [
+          node(
+            'output',
+            'Reviewed change',
+            'Alteração revisada',
+            'A change the developer understands and approves, following the same delivery process as any other code.',
+            'Uma alteração que o desenvolvedor entende e aprova, seguindo o mesmo processo de entrega de qualquer outro código.'
+          )
+        ]
+      ]
+    },
+    sections: [
+      {
+        key: 'overview',
+        en: [
+          'This is the second harness in this section and the opposite case from EmpresTI. EmpresTI is a new product built by one person with a strict spec-driven process. This one has to work inside large corporate systems that already exist, with many technologies and many developers, where most of the effort goes into giving each agent the right slice of context.',
+          'The case is presented as an architecture and an approach. Internal names, code, prompts, metrics and systems are not published.'
+        ],
+        pt: [
+          'Este é o segundo harness desta seção e o caso oposto ao EmpresTI. O EmpresTI é um produto novo, construído por uma pessoa com um processo rígido guiado por specs. Este precisa funcionar dentro de grandes sistemas corporativos que já existem, com muitas tecnologias e muitos desenvolvedores, e a maior parte do esforço está em dar a cada agente o recorte certo de contexto.',
+          'O caso é apresentado como arquitetura e abordagem. Nomes internos, código, prompts, métricas e sistemas não são publicados.'
+        ]
+      },
+      {
+        key: 'problem',
+        en: [
+          'A general-purpose assistant does not know how a corporate ERP is organized: how database, business rules, metadata and mobile screens connect. Loading everything into one prompt adds noise and cost; loading too little produces confident and wrong changes.'
+        ],
+        pt: [
+          'Um assistente genérico não sabe como um ERP corporativo é organizado: como banco, regras de negócio, metadados e telas mobile se conectam. Carregar tudo em um prompt aumenta ruído e custo; carregar pouco gera alterações confiantes e erradas.'
+        ]
+      },
+      {
+        key: 'role',
+        en: [
+          'I take part in designing and building the structure with my team: organizing the technical documentation for agents, writing instructions and skills, defining how agents divide the work, and setting the governance rules for changes.'
+        ],
+        pt: [
+          'Participo do desenho e da construção da estrutura com meu time: organizar a documentação técnica para agentes, escrever instruções e skills, definir como os agentes dividem o trabalho e estabelecer as regras de governança das alterações.'
+        ]
+      },
+      {
+        key: 'architecture',
+        en: [
+          'The diagram shows the intended flow in simplified form. It does not reproduce internal files or the real names of the agents.'
+        ],
+        pt: [
+          'O diagrama mostra o fluxo pretendido de forma simplificada. Ele não reproduz arquivos internos nem os nomes reais dos agentes.'
+        ]
+      },
+      {
+        key: 'decisions',
+        en: [
+          '• Specialize by technical domain, so each agent carries less context and its instructions stay short and testable.',
+          '• Keep instructions in layers: global conventions plus files scoped to each technology.',
+          '• Write repeated procedures once, as skills, instead of copying them into every agent.',
+          '• Keep memory temporary and scoped to one task.',
+          '• Agents propose and people approve: permissions, checks and human review sit between an agent and any merge.'
+        ],
+        pt: [
+          '• Especializar por domínio técnico, para cada agente carregar menos contexto e ter instruções curtas e testáveis.',
+          '• Manter instruções em camadas: convenções globais e arquivos específicos por tecnologia.',
+          '• Escrever procedimentos repetidos uma vez, como skills, em vez de copiá-los em cada agente.',
+          '• Manter a memória temporária e restrita a uma tarefa.',
+          '• Agentes propõem e pessoas aprovam: permissões, verificações e revisão humana ficam entre um agente e qualquer merge.'
+        ]
+      },
+      {
+        key: 'challenges',
+        en: [
+          'Legacy knowledge lives in people and scattered documents, so turning it into context an agent can use is most of the work. Different parts of the stack also need different validation, from a T-SQL change to a mobile screen.'
+        ],
+        pt: [
+          'O conhecimento do legado está nas pessoas e em documentos espalhados, então transformá-lo em contexto que um agente consegue usar é a maior parte do trabalho. Partes diferentes da stack também pedem validações diferentes, de uma alteração em T-SQL a uma tela mobile.'
+        ]
+      },
+      {
+        key: 'limitations',
+        en: [
+          'This is work in progress. The structure is being built and its components are at different stages, so this case shows the architecture and the approach, not finished components or results. The size of the structure and anything that depends on internal authorization are left out on purpose.'
+        ],
+        pt: [
+          'É um trabalho em andamento. A estrutura está sendo construída e os componentes estão em estágios diferentes, então este caso mostra a arquitetura e a abordagem, não componentes concluídos nem resultados. O tamanho da estrutura e tudo o que depende de autorização interna ficaram de fora de propósito.'
         ]
       }
     ]

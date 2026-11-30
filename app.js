@@ -389,9 +389,10 @@ function renderCase(id) {
       ? `<a class="button button-secondary" href="${caseData.links.demo}" target="_blank" rel="noopener noreferrer">${t('case.demo')} <span aria-hidden="true">↗</span></a>`
       : ''
   ].join('');
-  const demoNote = caseData.links.demoNote
-    ? `<p class="case-note">${escapeHtml(caseData.links.demoNote[lang])}</p>`
-    : '';
+  const demoNote = [caseData.links.demoNote, caseData.links.note]
+    .filter(Boolean)
+    .map((note) => `<p class="case-note">${escapeHtml(note[lang])}</p>`)
+    .join('');
   const evidence = caseData.evidence
     .map((key) => `<li class="evidence-${key}">${t(`case.evidence.${key}`)}</li>`)
     .join('');

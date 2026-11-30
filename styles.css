@@ -2647,7 +2647,8 @@ html.i18n-pending body {
 }
 
 .case-evidence .evidence-prototype,
-.case-evidence .evidence-ongoing {
+.case-evidence .evidence-ongoing,
+.case-evidence .evidence-building {
   border-left-color: var(--accent);
 }
 
