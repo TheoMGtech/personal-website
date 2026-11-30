@@ -338,3 +338,23 @@ for (const viewport of [
     expect(overflow).toBeLessThanOrEqual(1);
   });
 }
+
+test('duplicated marquee logos stay clickable and out of the tab order', async ({ page }) => {
+  await page.goto('/');
+
+  const hiddenLinks = page.locator('.trust-sequence[aria-hidden="true"] a.trust-logo');
+  await expect(hiddenLinks).toHaveCount(5);
+  for (const link of await hiddenLinks.all()) {
+    await expect(link).toHaveAttribute('tabindex', '-1');
+    await expect(link).toHaveAttribute('href', /^https:\/\//);
+  }
+  await expect(page.locator('.tools-sequence[aria-hidden="true"] a.tool-logo')).toHaveCount(31);
+});
+
+test('AI section opens the related case studies', async ({ page }) => {
+  await page.goto('/#ia');
+
+  await expect(page.locator('#ia .ai-card')).toHaveCount(4);
+  await page.locator('#ia [data-project="neuroanalytics"]').click();
+  await expect(page.locator('#modalTitle')).toHaveText(/NeuroAnalytics/);
+});

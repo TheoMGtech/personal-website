@@ -10,6 +10,24 @@ export const translations = {
     'nav.experience': 'Experience',
     'nav.projects': 'Projects',
     'nav.skills': 'Skills',
+    'nav.ai': 'AI',
+    'ai.eyebrow': 'ARTIFICIAL INTELLIGENCE',
+    'ai.title': 'Using AI, building with it and asking what it does to us.',
+    'ai.intro':
+      'My first structured contact was an introductory AI course with the GEDAI group in 2024. Since then I have trained neural networks, wired language models into real-time apps and studied what relying on them costs our thinking.',
+    'ai.card1Label': 'Neural networks',
+    'ai.card1Text':
+      'Two neural networks classify the sentiment and the category of store, product and customer-service reviews, served through a FastAPI API and a React interface.',
+    'ai.card2Label': 'Language models in a product',
+    'ai.card2Text':
+      'A Gemini assistant over WebSockets with spoken answers, plus a second model that judges the quality of every response before you trust it.',
+    'ai.card3Label': 'AI and cognition',
+    'ai.card3Text':
+      'An interactive reading of a research paper on how AI use affects thinking, with search, charts and audio, because using AI well starts with knowing its cost.',
+    'ai.card4Label': 'Where it started',
+    'ai.card4Title': 'Introduction to AI · GEDAI',
+    'ai.card4Text':
+      'Course by the GEDAI group from March to May 2024 (7 hours): the first step before neural networks, LLM apps and data projects.',
     'nav.achievements': 'Achievements',
     'nav.education': 'Education',
     'nav.contact': 'Contact',
@@ -252,6 +270,24 @@ export const translations = {
     'nav.experience': 'Experiência',
     'nav.projects': 'Projetos',
     'nav.skills': 'Competências',
+    'nav.ai': 'IA',
+    'ai.eyebrow': 'INTELIGÊNCIA ARTIFICIAL',
+    'ai.title': 'Usar IA, construir com ela e perguntar o que ela faz com a gente.',
+    'ai.intro':
+      'Meu primeiro contato estruturado foi um curso de introdução à IA do grupo GEDAI, em 2024. Desde então treinei redes neurais, integrei modelos de linguagem a aplicações em tempo real e estudei o custo de depender deles para pensar.',
+    'ai.card1Label': 'Redes neurais',
+    'ai.card1Text':
+      'Duas redes neurais classificam o sentimento e a categoria de avaliações de lojas, produtos e atendimento, servidas por uma API em FastAPI e uma interface em React.',
+    'ai.card2Label': 'Modelos de linguagem em produto',
+    'ai.card2Text':
+      'Um assistente com Gemini via WebSockets, com respostas em áudio e um segundo modelo que avalia a qualidade de cada resposta antes de você confiar nela.',
+    'ai.card3Label': 'IA e cognição',
+    'ai.card3Text':
+      'Uma leitura interativa de um artigo científico sobre como o uso de IA afeta o pensamento, com busca, gráficos e áudio, porque usar IA bem começa por conhecer o custo dela.',
+    'ai.card4Label': 'Onde começou',
+    'ai.card4Title': 'Introdução à IA · GEDAI',
+    'ai.card4Text':
+      'Curso do grupo GEDAI de março a maio de 2024 (7 horas): o primeiro passo antes das redes neurais, das aplicações com LLM e dos projetos de dados.',
     'nav.achievements': 'Conquistas',
     'nav.education': 'Formação',
     'nav.contact': 'Contato',

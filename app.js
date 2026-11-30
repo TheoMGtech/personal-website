@@ -199,10 +199,6 @@ async function renderProjects() {
       </article>`;
     })
     .join('');
-
-  $$('[data-project]', grid).forEach((button) =>
-    button.addEventListener('click', () => openProject(button.dataset.project))
-  );
 }
 
 function initProjectRendering() {
@@ -523,6 +519,13 @@ function init() {
       renderProjects();
     })
   );
+
+  document.addEventListener('click', async (event) => {
+    const trigger = event.target.closest('[data-project]');
+    if (!trigger) return;
+    await ensureData();
+    openProject(trigger.dataset.project);
+  });
 
   $('#modalClose').addEventListener('click', closeModal);
   $('#projectModal').addEventListener('click', (event) => {
