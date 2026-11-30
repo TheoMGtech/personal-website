@@ -1,77 +1,153 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
+    <title>Theo Correia Martins | Software, Data &amp; Applied Engineering</title>
     <meta
       name="description"
-      content="Portfólio profissional de Theo Martins: desenvolvimento de software, backend, dados, inteligência artificial, sistemas corporativos e liderança."
+      content="Theo Correia Martins, Development Analyst at JBS and Germinare Tech student in São Paulo. Software and data engineering, ERP systems, AI and applied engineering projects."
     />
+    <meta name="author" content="Theo Correia Martins" />
+    <link rel="canonical" href="https://theomgtech.github.io/personal-website/" />
+    <link rel="alternate" hreflang="en" href="https://theomgtech.github.io/personal-website/" />
+    <link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://theomgtech.github.io/personal-website/?lang=pt"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://theomgtech.github.io/personal-website/"
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Theo Correia Martins" />
     <meta
-      name="keywords"
-      content="Theo Martins, desenvolvedor, software engineer, backend, Python, C#, FastAPI, dados, inteligência artificial, JBS, Germinare Tech"
+      property="og:title"
+      content="Theo Correia Martins | Software, Data & Applied Engineering"
     />
-    <meta name="author" content="Theo Martins" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Theo Martins | Software, Dados & IA" />
     <meta
       property="og:description"
-      content="Desenvolvedor focado em transformar problemas complexos em produtos e sistemas confiáveis."
+      content="Development Analyst at JBS and Germinare Tech student. ERP systems, software and data engineering, AI and applied engineering projects."
     />
-    <meta property="og:image" content="assets/og-image.png" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://theomgtech.github.io/personal-website/" />
+    <meta
+      property="og:image"
+      content="https://theomgtech.github.io/personal-website/assets/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Theo Correia Martins, Software, Data and Applied Engineering"
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="profile:first_name" content="Theo" />
+    <meta property="profile:last_name" content="Correia Martins" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Theo Correia Martins | Software, Data & Applied Engineering"
+    />
+    <meta
+      name="twitter:description"
+      content="Development Analyst at JBS and Germinare Tech student. ERP systems, software and data engineering, AI and applied engineering projects."
+    />
+    <meta
+      name="twitter:image"
+      content="https://theomgtech.github.io/personal-website/assets/og-image.png"
+    />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
-    <title>Theo Martins | Software, Dados & IA</title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = localStorage.getItem('portfolio-theme');
+          if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+          var param = new URLSearchParams(window.location.search).get('lang');
+          var lang =
+            param === 'pt' || param === 'en' ? param : localStorage.getItem('portfolio-lang');
+          if (lang === 'pt') {
+            root.classList.add('i18n-pending');
+            window.setTimeout(function () {
+              root.classList.remove('i18n-pending');
+            }, 1500);
+          }
+        } catch (e) {
+          root.classList.remove('i18n-pending');
+        }
+      })();
+    </script>
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Theo Martins",
-        "url": "https://github.com/TheoMGtech",
-        "image": "https://avatars.githubusercontent.com/u/157593296?v=4",
-        "jobTitle": "Analista Programador e Desenvolvedor de Software",
-        "email": "mailto:martinstech.int@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressRegion": "São Paulo",
-          "addressCountry": "BR"
-        },
-        "alumniOf": {
-          "@type": "EducationalOrganization",
-          "name": "Instituto J&F — Germinare Tech"
-        },
-        "worksFor": { "@type": "Organization", "name": "JBS" },
-        "sameAs": [
-          "https://www.linkedin.com/in/theo-shc-martins/",
-          "https://github.com/TheoMGtech",
-          "https://www.instagram.com/theteumartins__/"
-        ],
-        "knowsAbout": [
-          "Software Engineering",
-          "Backend Development",
-          "Data Engineering",
-          "Artificial Intelligence",
-          "Python",
-          "C#",
-          "SQL",
-          "FastAPI",
-          "Oracle",
-          "PostgreSQL"
-        ]
+        "@type": "ProfilePage",
+        "url": "https://theomgtech.github.io/personal-website/",
+        "inLanguage": ["en", "pt-BR"],
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Theo Correia Martins",
+          "alternateName": "Theo Martins",
+          "url": "https://theomgtech.github.io/personal-website/",
+          "image": "https://theomgtech.github.io/personal-website/assets/profile-photo.jpg",
+          "jobTitle": "Development Analyst",
+          "worksFor": { "@type": "Organization", "name": "JBS", "url": "https://www.jbs.com.br/" },
+          "alumniOf": [
+            {
+              "@type": "EducationalOrganization",
+              "name": "Germinare Tech (Instituto J&F)"
+            },
+            { "@type": "EducationalOrganization", "name": "Colégio Desafio" }
+          ],
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Latin American Leadership Academy",
+            "url": "https://latinamericanleadershipacademy.org/"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "São Paulo",
+            "addressCountry": "BR"
+          },
+          "email": "mailto:martinstech.int@gmail.com",
+          "sameAs": [
+            "https://www.linkedin.com/in/theo-shc-martins/",
+            "https://github.com/TheoMGtech",
+            "https://www.instagram.com/theteumartins__/"
+          ],
+          "knowsAbout": [
+            "Software Engineering",
+            "Data Engineering",
+            "ERP Systems",
+            "C#",
+            ".NET",
+            "SQL Server",
+            "Python",
+            "FastAPI",
+            "PostgreSQL",
+            "Artificial Intelligence"
+          ]
+        }
       }
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" href="#conteudo" data-i18n="skip.link">Skip to content</a>
 
     <header class="site-header" id="topo">
       <div class="container nav-wrap">
-        <a class="brand" href="#inicio" aria-label="Theo Martins — início">
+        <a
+          class="brand"
+          href="#inicio"
+          aria-label="Theo Correia Martins, back to the top"
+          data-i18n-aria="a11y.home"
+        >
           <span class="brand-mark" aria-hidden="true">
             <img src="assets/profile-photo.jpg" alt="" width="42" height="42" />
           </span>
@@ -81,22 +157,35 @@
         <button
           class="icon-button menu-toggle"
           id="menuToggle"
-          aria-label="Abrir menu"
+          type="button"
+          aria-label="Open menu"
+          data-i18n-aria="nav.menu"
           aria-expanded="false"
           aria-controls="mainNav"
         >
           <span></span><span></span><span></span>
         </button>
 
-        <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
-          <span class="menu-title" aria-hidden="true">THEO MARTINS</span>
-          <a href="#sobre" data-i18n="nav.about">Sobre</a>
-          <a href="#experiencia" data-i18n="nav.experience">Experiência</a>
-          <a href="#projetos" data-i18n="nav.projects">Projetos</a>
-          <a href="#competencias" data-i18n="nav.skills">Competências</a>
-          <a href="#conquistas" data-i18n="nav.achievements">Conquistas</a>
-          <a href="#contato" data-i18n="nav.contact">Contato</a>
-          <div class="menu-socials" aria-label="Redes sociais no menu">
+        <nav
+          class="main-nav"
+          id="mainNav"
+          aria-label="Main navigation"
+          data-i18n-aria="a11y.mainNav"
+        >
+          <span class="menu-title" aria-hidden="true">THEO CORREIA MARTINS</span>
+          <a href="#sobre" data-i18n="nav.about">About</a>
+          <a href="#experiencia" data-i18n="nav.experience">Experience</a>
+          <a href="#projetos" data-i18n="nav.projects">Projects</a>
+          <a href="#competencias" data-i18n="nav.skills">Skills</a>
+          <a href="#conquistas" data-i18n="nav.achievements">Achievements</a>
+          <a href="#formacao" data-i18n="nav.education">Education</a>
+          <a href="#contato" data-i18n="nav.contact">Contact</a>
+          <div
+            class="menu-socials"
+            role="group"
+            aria-label="Social profiles"
+            data-i18n-aria="a11y.menuSocials"
+          >
             <a
               href="https://www.linkedin.com/in/theo-shc-martins/"
               target="_blank"
@@ -116,12 +205,22 @@
         </nav>
 
         <div class="nav-actions">
-          <button class="text-button" id="languageToggle" aria-label="Alterar idioma">EN</button>
+          <button
+            class="text-button"
+            id="languageToggle"
+            type="button"
+            lang="pt-BR"
+            aria-label="Mudar para português"
+            data-i18n-aria="nav.language"
+          >
+            PT
+          </button>
           <button
             class="icon-button"
             id="themeToggle"
-            aria-label="Alternar tema"
-            title="Alternar tema"
+            type="button"
+            aria-label="Switch theme"
+            data-i18n-aria="nav.theme"
           >
             <span aria-hidden="true" id="themeIcon">☼</span>
           </button>
@@ -136,7 +235,7 @@
           <span>2026</span>
         </div>
         <div class="edge-label edge-label-right" aria-hidden="true">
-          <span>THEO MARTINS</span>
+          <span>THEO CORREIA MARTINS</span>
           <span>PORTFOLIO</span>
         </div>
         <svg class="hero-geometry" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
@@ -153,140 +252,160 @@
             <div class="status-badge">
               <span class="status-dot"></span>
               <span data-i18n="hero.availability"
-                >Aberto a oportunidades de estágio, desenvolvimento e projetos</span
+                >Development Analyst at JBS · São Paulo, Brazil</span
               >
             </div>
 
             <p class="eyebrow" data-i18n="hero.eyebrow">
-              SOFTWARE • DADOS • INTELIGÊNCIA ARTIFICIAL
+              SOFTWARE &amp; DATA ENGINEERING • AI • APPLIED ENGINEERING
             </p>
             <h1 data-i18n="hero.title">
-              Eu transformo problemas complexos em sistemas que funcionam.
+              I build software for real operations and want to understand the principles underneath
+              it.
             </h1>
             <p class="hero-lead" data-i18n="hero.lead">
-              Sou Theo Martins, analista programador e estudante da Germinare Tech. Construo
-              soluções backend, automações corporativas, produtos orientados por dados e
-              experiências com IA — unindo visão de negócio, profundidade técnica e senso de
-              responsabilidade.
+              I’m Theo Correia Martins. I work full-time on ERP systems for industrial operations at
+              JBS and finish the technical high school program at Germinare Tech in December 2026.
+              Mathematics, physics and kart racing fill the rest of the week.
             </p>
 
             <div class="hero-ctas">
               <a class="button button-primary" href="#projetos">
-                <span data-i18n="hero.ctaProjects">Explorar projetos</span
+                <span data-i18n="hero.ctaProjects">Explore projects</span
                 ><span aria-hidden="true">↗</span>
               </a>
               <a
                 class="button button-secondary"
-                href="curriculo.html?lang=pt"
+                href="curriculo.html?lang=en"
                 id="resumeLink"
                 target="_blank"
                 rel="noopener"
               >
-                <span data-i18n="hero.ctaResume">Ver currículo</span
-                ><span aria-hidden="true">→</span>
+                <span data-i18n="hero.ctaResume">View résumé</span><span aria-hidden="true">→</span>
               </a>
             </div>
 
-            <div class="social-row" aria-label="Redes profissionais">
+            <div
+              class="social-row"
+              role="group"
+              aria-label="Professional profiles"
+              data-i18n-aria="a11y.socials"
+            >
               <a
                 href="https://www.linkedin.com/in/theo-shc-martins/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn profile of Theo Correia Martins (opens in a new tab)"
+                data-i18n-aria="social.linkedin"
                 >LinkedIn</a
               >
-              <a href="https://github.com/TheoMGtech" target="_blank" rel="noopener noreferrer"
+              <a
+                href="https://github.com/TheoMGtech"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile of Theo Correia Martins (opens in a new tab)"
+                data-i18n-aria="social.github"
                 >GitHub</a
               >
-              <a href="mailto:martinstech.int@gmail.com">E-mail</a>
+              <a
+                href="mailto:martinstech.int@gmail.com"
+                aria-label="Send an e-mail to Theo Correia Martins"
+                data-i18n-aria="social.email"
+                >E-mail</a
+              >
               <a
                 href="https://www.instagram.com/theteumartins__/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Instagram profile of Theo Correia Martins (opens in a new tab)"
+                data-i18n-aria="social.instagram"
                 >Instagram</a
               >
             </div>
           </div>
 
-          <div class="hero-visual reveal visible" aria-label="Retrato e áreas de atuação">
+          <div
+            class="hero-visual reveal visible"
+            role="group"
+            aria-label="Portrait and focus areas"
+            data-i18n-aria="a11y.heroVisual"
+          >
             <div class="portrait-shell">
               <div class="portrait-grid"></div>
               <img
                 class="portrait"
                 src="assets/profile-photo.jpg"
-                alt="Foto de perfil de Theo Martins"
+                alt="Portrait of Theo Correia Martins"
+                data-i18n-alt="hero.portraitAlt"
                 width="320"
                 height="320"
+                fetchpriority="high"
               />
               <div class="portrait-label">
-                <span data-i18n="hero.location">São Paulo, Brasil</span>
-                <strong data-i18n="hero.role">Backend • Dados • IA</strong>
+                <span data-i18n="hero.location">São Paulo, Brazil</span>
+                <strong data-i18n="hero.role">Software • Data • Engineering</strong>
               </div>
             </div>
             <div class="floating-card floating-card-a">
-              <span class="floating-icon">{ }</span>
+              <span class="floating-icon" aria-hidden="true">{ }</span>
               <div>
-                <small data-i18n="hero.card1Label">FOCO</small
-                ><strong data-i18n="hero.card1Value">Engenharia de Software</strong>
+                <small data-i18n="hero.card1Label">NOW</small
+                ><strong data-i18n="hero.card1Value">Development Analyst @ JBS</strong>
               </div>
             </div>
             <div class="floating-card floating-card-b">
-              <span class="floating-icon">↯</span>
+              <span class="floating-icon" aria-hidden="true">∑</span>
               <div>
-                <small data-i18n="hero.card2Label">MENTALIDADE</small
-                ><strong data-i18n="hero.card2Value">Visão + execução</strong>
+                <small data-i18n="hero.card2Label">INTERESTS</small
+                ><strong data-i18n="hero.card2Value">Computing × Physics × Math</strong>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="container metrics-grid reveal" aria-label="Indicadores de trajetória">
-          <article class="metric-card">
-            <strong>9,21<span>/10</span></strong>
-            <p data-i18n="metrics.gpa">GPA acadêmico</p>
+        <div
+          class="container metrics-grid reveal"
+          role="list"
+          aria-label="Highlights"
+          data-i18n-aria="a11y.metrics"
+        >
+          <article class="metric-card" role="listitem">
+            <strong><bdi data-i18n="metrics.gpaValue">9.21</bdi><span>/10</span></strong>
+            <p data-i18n="metrics.gpa">GPA at Germinare Tech</p>
           </article>
-          <article class="metric-card">
-            <strong>3.000</strong>
-            <p data-i18n="metrics.selection">candidatos no processo de ingresso</p>
+          <article class="metric-card" role="listitem">
+            <strong data-i18n="metrics.impactValue">≈ BRL 500k</strong>
+            <p data-i18n="metrics.impact">
+              monthly losses prevented by ERP improvements I contributed to
+            </p>
           </article>
-          <article class="metric-card">
-            <strong>R$ 500 mil</strong>
-            <p data-i18n="metrics.impact">em perdas mensais prevenidas por regras automatizadas</p>
+          <article class="metric-card" role="listitem">
+            <strong data-i18n="metrics.obiValue">OBI 2026</strong>
+            <p data-i18n="metrics.obi">
+              national finalist in the Brazilian Olympiad in Informatics
+            </p>
           </article>
-          <article class="metric-card">
-            <strong>7</strong>
-            <p data-i18n="metrics.podiums">pódios em uma temporada de kart</p>
+          <article class="metric-card" role="listitem">
+            <strong data-i18n="metrics.kangarooValue">3</strong>
+            <p data-i18n="metrics.kangaroo">Kangaroo Mathematics medals (2020, 2024, 2025)</p>
           </article>
         </div>
       </section>
 
-      <section class="trust-strip" id="trajetoria" aria-label="Organizações e comunidades">
+      <section class="trust-strip" id="trajetoria" aria-labelledby="trustLabel">
         <div class="container trust-inner">
-          <span data-i18n="trust.label">TRAJETÓRIA CONSTRUÍDA EM</span>
-          <div class="trust-carousel" aria-label="Logos de instituições da trajetória">
-            <div class="trust-track">
+          <span id="trustLabel" data-i18n="trust.label">SCHOOLS, WORK AND COMMUNITIES</span>
+          <div
+            class="trust-carousel marquee"
+            role="region"
+            aria-label="Schools, companies and communities"
+            data-i18n-aria="a11y.trust"
+          >
+            <div class="trust-track marquee-track">
               <div class="trust-sequence">
                 <a
                   class="trust-logo"
-                  href="https://kartwinnerrace.com.br/"
-                  aria-label="Abrir site da Kart Winner Race"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src="assets/LogoKWR.jpg" alt="KWR Kart" />
-                </a>
-                <a
-                  class="trust-logo"
-                  href="https://latinamericanleadershipacademy.org/"
-                  aria-label="Abrir site da Latin American Leadership Academy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src="assets/LALA-LOGO-Yellow.png" alt="LALA" />
-                </a>
-                <a
-                  class="trust-logo"
                   href="https://www.jbs.com.br/"
-                  aria-label="Abrir site da JBS"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -295,29 +414,43 @@
                 <a
                   class="trust-logo"
                   href="https://institutojef.org.br/"
-                  aria-label="Abrir site do Instituto J&amp;F"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <img src="assets/Logotipo_da_InstitutoJ&amp;F.png" alt="Instituto J&amp;F" />
+                  <img
+                    src="assets/Logotipo_da_InstitutoJ&amp;F.png"
+                    alt="Instituto J&amp;F · Germinare Tech"
+                  />
+                </a>
+                <a
+                  class="trust-logo"
+                  href="https://latinamericanleadershipacademy.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src="assets/LALA-LOGO-Yellow.png"
+                    alt="LALA, Latin American Leadership Academy"
+                  />
                 </a>
                 <a
                   class="trust-logo"
                   href="https://etapa.com.br/grupo-etapa"
-                  aria-label="Abrir site do Grupo ETAPA"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <img src="assets/LogoEtapa.png" alt="Sistema ETAPA" />
                 </a>
+                <a
+                  class="trust-logo"
+                  href="https://kartwinnerrace.com.br/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src="assets/LogoKWR.jpg" alt="Kart Winner Race (KWR)" />
+                </a>
               </div>
               <div class="trust-sequence" aria-hidden="true">
-                <span class="trust-logo">
-                  <img src="assets/LogoKWR.jpg" alt="" />
-                </span>
-                <span class="trust-logo">
-                  <img src="assets/LALA-LOGO-Yellow.png" alt="" />
-                </span>
                 <span class="trust-logo">
                   <img src="assets/Logotipo_da_JBS_(2023).png" alt="" />
                 </span>
@@ -325,66 +458,85 @@
                   <img src="assets/Logotipo_da_InstitutoJ&amp;F.png" alt="" />
                 </span>
                 <span class="trust-logo">
+                  <img src="assets/LALA-LOGO-Yellow.png" alt="" />
+                </span>
+                <span class="trust-logo">
                   <img src="assets/LogoEtapa.png" alt="" />
+                </span>
+                <span class="trust-logo">
+                  <img src="assets/LogoKWR.jpg" alt="" />
                 </span>
               </div>
             </div>
           </div>
+          <button
+            class="marquee-toggle"
+            id="marqueeToggle"
+            type="button"
+            aria-pressed="false"
+            data-label-pause="tools.pause"
+            data-label-play="tools.play"
+          >
+            <span class="marquee-toggle-icon" aria-hidden="true"></span>
+            <span class="marquee-toggle-text" data-i18n="tools.pause">Pause animation</span>
+          </button>
         </div>
       </section>
 
       <section class="section" id="sobre">
         <div class="container section-grid about-grid">
           <div class="section-heading reveal">
-            <p class="eyebrow" data-i18n="about.eyebrow">SOBRE MIM</p>
-            <h2 data-i18n="about.title">
-              Curiosidade de inventor. Disciplina de engenheiro. Mentalidade de dono.
-            </h2>
+            <p class="eyebrow" data-i18n="about.eyebrow">ABOUT ME</p>
+            <h2 data-i18n="about.title">Curious about how things work, long before the code.</h2>
           </div>
           <div class="about-copy reveal">
             <p data-i18n="about.p1">
-              Minha história começou com a vontade de entender como as coisas funcionam. Filmes de
-              ficção científica despertaram perguntas; um foguete de garrafa PET transformou essas
-              perguntas em experimento; e a programação tornou-se a ferramenta com que hoje construo
-              sistemas reais.
+              It started with physics, not software. In 2019 my team built PET-bottle rockets and
+              kept changing fins, nose cones and mass distribution until one flew about 31 metres
+              high and 127 metres downrange and won a gold medal. Around the same time I started the
+              Kangaroo Mathematics contest, and I still take part every year.
             </p>
             <p data-i18n="about.p2">
-              Fui selecionado para a Germinare Tech após um processo competitivo e aprendi
-              programação desde o início para participar de um hackathon. Desde então, avancei de
-              projetos acadêmicos para o desenvolvimento de soluções corporativas na JBS,
-              trabalhando com regras de negócio, bancos de dados, integrações e automação de
-              processos.
+              In 2024 I joined Germinare Tech, a technical high school run by Instituto J&amp;F, on
+              a full scholarship earned through a competitive selection. A Python hackathon during
+              the course is where programming stopped being a subject and became a tool. In July
+              2024 I started as a part-time development intern at JBS.
             </p>
             <p data-i18n="about.p3">
-              O que me diferencia não é apenas saber programar: é conseguir compreender o problema,
-              conversar com pessoas de negócio, estruturar uma solução, executar com profundidade e
-              assumir responsabilidade pelo resultado.
+              Since February 2026 I have been a full-time Development Analyst, working where a
+              business rule, a database transaction and a physical process on the factory floor have
+              to agree. Next, I want to go deeper into computing and engineering, with mathematics
+              and physics as the foundation.
             </p>
             <div class="principles">
-              <span data-i18n="about.principle1">Ownership</span>
-              <span data-i18n="about.principle2">Aprendizado rápido</span>
-              <span data-i18n="about.principle3">Pensamento sistêmico</span>
-              <span data-i18n="about.principle4">Comunicação clara</span>
+              <span data-i18n="about.principle1">Backend &amp; databases</span>
+              <span data-i18n="about.principle2">Data engineering</span>
+              <span data-i18n="about.principle3">Applied math &amp; physics</span>
+              <span data-i18n="about.principle4">Leadership</span>
             </div>
           </div>
           <figure class="photo-slot reveal">
             <img
               src="assets/photo-work.jpg"
-              alt="Theo e colegas da Germinare Tech em frente à unidade da JBS"
+              alt="Germinare Tech students in front of the JBS headquarters"
+              data-i18n-alt="about.photoAlt"
               loading="lazy"
               decoding="async"
             />
             <figcaption>
-              <span data-i18n="about.photoCaption">
-                TI: alunos brasileiros são selecionados em projeto da JBS nos EUA.
-              </span>
+              <span data-i18n="about.photoCaption"
+                >Germinare Tech students at JBS. I was one of the students selected for the JBS
+                opportunity in the United States covered by Metrópoles, and I chose to keep building
+                my career in another area of JBS in Brazil.</span
+              >
               <a
                 class="source-link"
                 href="https://www.metropoles.com/brasil/educacao-profissional/projeto-de-ti-jbs-eua"
                 target="_blank"
                 rel="noopener noreferrer"
+                hreflang="pt-BR"
                 data-i18n="about.photoSource"
-                >Ver reportagem no Metrópoles</a
+                >Read the Metrópoles article (in Portuguese)</a
               >
             </figcaption>
           </figure>
@@ -395,116 +547,101 @@
         <div class="container">
           <div class="section-heading horizontal reveal">
             <div>
-              <p class="eyebrow" data-i18n="experience.eyebrow">EXPERIÊNCIA</p>
-              <h2 data-i18n="experience.title">Da formação técnica ao ambiente corporativo.</h2>
+              <p class="eyebrow" data-i18n="experience.eyebrow">PROFESSIONAL EXPERIENCE</p>
+              <h2 data-i18n="experience.title">From part-time intern to full-time analyst.</h2>
             </div>
             <p data-i18n="experience.intro">
-              Uma trajetória acelerada por responsabilidade real, colaboração e contato direto com
-              sistemas críticos.
+              More than two years inside a large industrial company, on systems that move
+              production, inventory and costs.
             </p>
           </div>
 
           <div class="timeline">
             <article class="timeline-item reveal">
               <div class="timeline-marker"></div>
-              <div class="timeline-date">
-                2024 — <span data-i18n="common.present">presente</span>
-              </div>
+              <div class="timeline-date" data-i18n="experience.analystDate">Feb 2026 — present</div>
               <div class="timeline-content">
                 <div class="timeline-topline">
-                  <h3 data-i18n="experience.jbsRole">Analista Programador</h3>
+                  <h3 data-i18n="experience.analystRole">Development Analyst · full-time</h3>
                   <span>JBS</span>
                 </div>
-                <p data-i18n="experience.jbsText">
-                  Desenvolvimento e manutenção de soluções corporativas para operações industriais,
-                  com foco em regras de negócio, ERP, estoque, contabilização, pedidos, integrações
-                  e confiabilidade de dados.
+                <p data-i18n="experience.analystText">
+                  Enterprise ERP solutions for industrial operations. My main project is the Machine
+                  Factory ERP: production, inventory movements, orders, shipping, cost accounting
+                  and the integration between those processes.
                 </p>
                 <ul class="clean-list">
-                  <li data-i18n="experience.jbsBullet1">
-                    Automação de controles e validações que contribuíram para prevenir perdas
-                    operacionais relevantes.
+                  <li data-i18n="experience.analystBullet1">
+                    Contributed to ERP improvements and automation initiatives associated with
+                    approximately BRL 500,000 in monthly loss prevention, as part of the team.
                   </li>
-                  <li data-i18n="experience.jbsBullet2">
-                    Atuação com C#, SQL, procedures, APIs, XML, bancos relacionais e análise de
-                    processos ponta a ponta.
+                  <li data-i18n="experience.analystBullet2">
+                    C#, .NET, SQL Server, T-SQL and stored procedures, with attention to transaction
+                    control, validations and data consistency.
                   </li>
-                  <li data-i18n="experience.jbsBullet3">
-                    Comunicação com usuários e áreas de negócio para transformar regras complexas em
-                    soluções utilizáveis.
+                  <li data-i18n="experience.analystBullet3">
+                    Turning business rules from industrial users into system behavior and test
+                    scenarios.
                   </li>
                 </ul>
                 <div class="tag-row">
-                  <span>C#</span><span>SQL</span><span>Oracle</span><span>ERP</span
-                  ><span>APIs</span>
+                  <span>C#</span><span>.NET</span><span>SQL Server</span><span>T-SQL</span
+                  ><span>Stored procedures</span><span>ERP</span>
                 </div>
               </div>
             </article>
 
             <article class="timeline-item reveal">
               <div class="timeline-marker"></div>
-              <div class="timeline-date">2024 — 2026</div>
+              <div class="timeline-date" data-i18n="experience.internDate">Jul 2024 — Jan 2026</div>
               <div class="timeline-content">
                 <div class="timeline-topline">
-                  <h3 data-i18n="experience.schoolRole">Ensino Médio Técnico — Dados e Sistemas</h3>
-                  <span>Instituto J&amp;F • Germinare Tech</span>
+                  <h3 data-i18n="experience.internRole">Software Development Intern · part-time</h3>
+                  <span>JBS</span>
                 </div>
-                <p data-i18n="experience.schoolText">
-                  Formação intensiva em Análise de Dados e Desenvolvimento de Sistemas, com bolsa
-                  integral por mérito, projetos interdisciplinares e contato contínuo com desafios
-                  empresariais.
+                <p data-i18n="experience.internText">
+                  Part-time internship alongside Germinare Tech classes, in the same ERP context,
+                  learning C#, .NET and SQL Server on systems that run industrial operations.
                 </p>
+                <ul class="clean-list">
+                  <li data-i18n="experience.internBullet1">
+                    Selected among Germinare Tech students for a JBS opportunity in the United
+                    States. I chose to continue my path in another area of JBS in Brazil.
+                  </li>
+                </ul>
                 <div class="tag-row">
-                  <span>Python</span><span>Backend</span><span>Data</span><span>AI</span
-                  ><span>Teamwork</span>
+                  <span>C#</span><span>.NET</span><span>SQL Server</span><span>ERP</span>
                 </div>
               </div>
             </article>
 
             <article class="timeline-item reveal">
               <div class="timeline-marker"></div>
-              <div class="timeline-date">
-                2026 — <span data-i18n="common.present">presente</span>
-              </div>
+              <div class="timeline-date" data-i18n="experience.previousDate">Earlier</div>
               <div class="timeline-content">
                 <div class="timeline-topline">
-                  <h3 data-i18n="experience.lalaRole">LALíder</h3>
-                  <span>LALA — Latin American Leadership Academy</span>
-                </div>
-                <p data-i18n="experience.lalaText">
-                  Participação em uma comunidade latino-americana de liderança, com atuação em
-                  inglês, colaboração multicultural e foco em ampliar o acesso a oportunidades.
-                </p>
-                <div class="tag-row">
-                  <span>Leadership</span><span>English</span><span>Community</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="timeline-item reveal">
-              <div class="timeline-marker"></div>
-              <div class="timeline-date" data-i18n="experience.previousDate">
-                Experiência anterior
-              </div>
-              <div class="timeline-content">
-                <div class="timeline-topline">
-                  <h3 data-i18n="experience.pizzeriaRole">Auxiliar de Cozinha</h3>
+                  <h3 data-i18n="experience.pizzeriaRole">Kitchen Assistant</h3>
                   <span>Pizzaria do Adalberto</span>
                 </div>
                 <p data-i18n="experience.pizzeriaText">
-                  Rotina de alta demanda envolvendo preparação, organização, estoque e qualidade —
-                  experiência que fortaleceu disciplina, agilidade e trabalho em equipe.
+                  My first job: a busy kitchen, food prep, organization and stock. It taught me pace
+                  and teamwork long before any code review.
                 </p>
               </div>
             </article>
           </div>
 
-          <div class="tools-showcase reveal" aria-label="Ferramentas e tecnologias">
+          <div class="tools-showcase reveal">
             <div class="tools-showcase-heading">
-              <p class="eyebrow" data-i18n="tools.eyebrow">FERRAMENTAS</p>
-              <h3 data-i18n="tools.title">Stack que uso para tirar ideias do papel.</h3>
+              <p class="eyebrow" data-i18n="tools.eyebrow">TOOLS</p>
+              <h3 data-i18n="tools.title">The stack I use to turn ideas into working software.</h3>
             </div>
-            <div class="tools-carousel" aria-label="Logos de ferramentas e tecnologias">
+            <div
+              class="tools-carousel"
+              role="region"
+              aria-label="Tools and technologies"
+              data-i18n-aria="a11y.tools"
+            >
               <div class="tools-track">
                 <div class="tools-sequence">
                   <a
@@ -513,7 +650,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/python" alt="Python" />
+                    <img src="https://cdn.simpleicons.org/python" alt="" />
                     <span>Python</span>
                   </a>
                   <a
@@ -522,7 +659,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/fastapi" alt="FastAPI" />
+                    <img src="https://cdn.simpleicons.org/fastapi" alt="" />
                     <span>FastAPI</span>
                   </a>
                   <a
@@ -531,7 +668,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/flask" alt="Flask" />
+                    <img src="https://cdn.simpleicons.org/flask" alt="" />
                     <span>Flask</span>
                   </a>
                   <a
@@ -542,9 +679,18 @@
                   >
                     <img
                       src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg"
-                      alt="C#"
+                      alt=""
                     />
                     <span>C#</span>
+                  </a>
+                  <a
+                    class="tool-logo"
+                    href="https://dotnet.microsoft.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img src="https://cdn.simpleicons.org/dotnet" alt="" />
+                    <span>.NET</span>
                   </a>
                   <a
                     class="tool-logo"
@@ -552,7 +698,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/swagger" alt="REST APIs" />
+                    <img src="https://cdn.simpleicons.org/swagger" alt="" />
                     <span>REST</span>
                   </a>
                   <a
@@ -561,7 +707,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/socketdotio" alt="WebSockets" />
+                    <img src="https://cdn.simpleicons.org/socketdotio" alt="" />
                     <span>WebSockets</span>
                   </a>
                   <a
@@ -570,7 +716,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/pandas" alt="Pandas" />
+                    <img src="https://cdn.simpleicons.org/pandas" alt="" />
                     <span>Pandas</span>
                   </a>
                   <a
@@ -579,7 +725,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/pytorch" alt="PyTorch" />
+                    <img src="https://cdn.simpleicons.org/pytorch" alt="" />
                     <span>PyTorch</span>
                   </a>
                   <a
@@ -588,7 +734,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/tensorflow" alt="TensorFlow" />
+                    <img src="https://cdn.simpleicons.org/tensorflow" alt="" />
                     <span>TensorFlow</span>
                   </a>
                   <a
@@ -597,7 +743,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/scikitlearn" alt="Scikit-learn" />
+                    <img src="https://cdn.simpleicons.org/scikitlearn" alt="" />
                     <span>Scikit-learn</span>
                   </a>
                   <a
@@ -606,7 +752,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/langchain" alt="LangChain" />
+                    <img src="https://cdn.simpleicons.org/langchain" alt="" />
                     <span>LangChain</span>
                   </a>
                   <a
@@ -626,7 +772,7 @@
                   >
                     <img
                       src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg"
-                      alt="Oracle"
+                      alt=""
                     />
                     <span>Oracle</span>
                   </a>
@@ -636,7 +782,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL" />
+                    <img src="https://cdn.simpleicons.org/postgresql" alt="" />
                     <span>PostgreSQL</span>
                   </a>
                   <a
@@ -647,7 +793,7 @@
                   >
                     <img
                       src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg"
-                      alt="SQL Server"
+                      alt=""
                     />
                     <span>SQL Server</span>
                   </a>
@@ -657,7 +803,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/mysql" alt="MySQL" />
+                    <img src="https://cdn.simpleicons.org/mysql" alt="" />
                     <span>MySQL</span>
                   </a>
                   <a
@@ -666,7 +812,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/mongodb" alt="MongoDB" />
+                    <img src="https://cdn.simpleicons.org/mongodb" alt="" />
                     <span>MongoDB</span>
                   </a>
                   <a
@@ -675,7 +821,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/redis" alt="Redis" />
+                    <img src="https://cdn.simpleicons.org/redis" alt="" />
                     <span>Redis</span>
                   </a>
                   <a
@@ -684,7 +830,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/react" alt="React" />
+                    <img src="https://cdn.simpleicons.org/react" alt="" />
                     <span>React</span>
                   </a>
                   <a
@@ -693,7 +839,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/javascript" alt="JavaScript" />
+                    <img src="https://cdn.simpleicons.org/javascript" alt="" />
                     <span>JavaScript</span>
                   </a>
                   <a
@@ -702,7 +848,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/html5" alt="HTML" />
+                    <img src="https://cdn.simpleicons.org/html5" alt="" />
                     <span>HTML</span>
                   </a>
                   <a
@@ -711,7 +857,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/css" alt="CSS" />
+                    <img src="https://cdn.simpleicons.org/css" alt="" />
                     <span>CSS</span>
                   </a>
                   <a
@@ -720,7 +866,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/tailwindcss" alt="Tailwind CSS" />
+                    <img src="https://cdn.simpleicons.org/tailwindcss" alt="" />
                     <span>Tailwind</span>
                   </a>
                   <a
@@ -729,7 +875,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/vite" alt="Vite" />
+                    <img src="https://cdn.simpleicons.org/vite" alt="" />
                     <span>Vite</span>
                   </a>
                   <a
@@ -738,7 +884,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/docker" alt="Docker" />
+                    <img src="https://cdn.simpleicons.org/docker" alt="" />
                     <span>Docker</span>
                   </a>
                   <a
@@ -747,7 +893,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/githubactions" alt="GitHub Actions" />
+                    <img src="https://cdn.simpleicons.org/githubactions" alt="" />
                     <span>GitHub Actions</span>
                   </a>
                   <a
@@ -758,7 +904,7 @@
                   >
                     <img
                       src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuredevops/azuredevops-original.svg"
-                      alt="Azure DevOps"
+                      alt=""
                     />
                     <span>Azure DevOps</span>
                   </a>
@@ -768,7 +914,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/linux" alt="Linux" />
+                    <img src="https://cdn.simpleicons.org/linux" alt="" />
                     <span>Linux</span>
                   </a>
                   <a
@@ -777,7 +923,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/render" alt="Render" />
+                    <img src="https://cdn.simpleicons.org/render" alt="" />
                     <span>Render</span>
                   </a>
                   <a
@@ -786,7 +932,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src="https://cdn.simpleicons.org/vercel" alt="Vercel" />
+                    <img src="https://cdn.simpleicons.org/vercel" alt="" />
                     <span>Vercel</span>
                   </a>
                 </div>
@@ -809,6 +955,9 @@
                       src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg"
                       alt=""
                     /><span>C#</span></span
+                  >
+                  <span class="tool-logo"
+                    ><img src="https://cdn.simpleicons.org/dotnet" alt="" /><span>.NET</span></span
                   >
                   <span class="tool-logo"
                     ><img src="https://cdn.simpleicons.org/swagger" alt="" /><span>REST</span></span
@@ -937,44 +1086,80 @@
         <div class="container">
           <div class="section-heading horizontal reveal">
             <div>
-              <p class="eyebrow" data-i18n="projects.eyebrow">PROJETOS SELECIONADOS</p>
+              <p class="eyebrow" data-i18n="projects.eyebrow">FEATURED PROJECTS</p>
               <h2 data-i18n="projects.title">
-                Produtos, dados e sistemas construídos para resolver problemas reais.
+                Software, data and engineering applied to real problems.
               </h2>
             </div>
             <p data-i18n="projects.intro">
-              Alguns trabalhos são públicos; outros são apresentados como estudos de caso para
-              preservar informações corporativas.
+              Some projects are public; corporate work is shown as case studies, without proprietary
+              code or internal data.
             </p>
           </div>
 
-          <div class="project-filters reveal" role="group" aria-label="Filtrar projetos">
-            <button class="filter-button active" data-filter="all" data-i18n="projects.filterAll">
-              Todos
+          <div
+            class="project-filters reveal"
+            role="group"
+            aria-label="Filter projects"
+            data-i18n-aria="a11y.filters"
+          >
+            <button
+              class="filter-button active"
+              type="button"
+              aria-pressed="true"
+              data-filter="all"
+              data-i18n="projects.filterAll"
+            >
+              All
             </button>
             <button
               class="filter-button"
+              type="button"
+              aria-pressed="false"
               data-filter="enterprise"
               data-i18n="projects.filterEnterprise"
             >
-              Corporativo
-            </button>
-            <button class="filter-button" data-filter="ai" data-i18n="projects.filterAI">
-              Dados & IA
-            </button>
-            <button class="filter-button" data-filter="product" data-i18n="projects.filterProduct">
-              Produto
+              Enterprise
             </button>
             <button
               class="filter-button"
+              type="button"
+              aria-pressed="false"
+              data-filter="engineering"
+              data-i18n="projects.filterEngineering"
+            >
+              Engineering
+            </button>
+            <button
+              class="filter-button"
+              type="button"
+              aria-pressed="false"
+              data-filter="ai"
+              data-i18n="projects.filterAI"
+            >
+              Data &amp; AI
+            </button>
+            <button
+              class="filter-button"
+              type="button"
+              aria-pressed="false"
+              data-filter="product"
+              data-i18n="projects.filterProduct"
+            >
+              Product
+            </button>
+            <button
+              class="filter-button"
+              type="button"
+              aria-pressed="false"
               data-filter="academic"
               data-i18n="projects.filterAcademic"
             >
-              Acadêmico
+              Academic
             </button>
           </div>
 
-          <div class="projects-grid" id="projectsGrid"></div>
+          <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
 
           <div class="centered-action reveal">
             <a
@@ -983,7 +1168,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span data-i18n="projects.githubCta">Ver todos os repositórios no GitHub</span
+              <span data-i18n="projects.githubCta">View all repositories on GitHub</span
               ><span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -993,29 +1178,41 @@
       <section class="section section-alt" id="competencias">
         <div class="container">
           <div class="section-heading reveal">
-            <p class="eyebrow" data-i18n="skills.eyebrow">COMPETÊNCIAS</p>
-            <h2 data-i18n="skills.title">Capacidade técnica com visão de produto e negócio.</h2>
+            <p class="eyebrow" data-i18n="skills.eyebrow">SKILLS</p>
+            <h2 data-i18n="skills.title">What I use at work and in my own projects.</h2>
           </div>
 
           <div class="skills-grid">
             <article class="skill-card reveal">
               <div class="skill-number">01</div>
-              <h3 data-i18n="skills.backendTitle">Backend & Arquitetura</h3>
+              <h3 data-i18n="skills.backendTitle">Backend &amp; Architecture</h3>
               <p data-i18n="skills.backendText">
-                APIs, regras de negócio, integrações, autenticação, processamento assíncrono e
-                desenho de serviços confiáveis.
+                APIs, business rules, integrations, authentication, asynchronous processing and
+                service design.
               </p>
               <div class="tag-row">
-                <span>Python</span><span>FastAPI</span><span>Flask</span><span>C#</span
-                ><span>REST</span><span>WebSockets</span>
+                <span>C#</span><span>.NET</span><span>Python</span><span>FastAPI</span
+                ><span>Flask</span><span>REST</span><span>WebSockets</span>
               </div>
             </article>
             <article class="skill-card reveal">
               <div class="skill-number">02</div>
-              <h3 data-i18n="skills.dataTitle">Dados & Inteligência Artificial</h3>
+              <h3 data-i18n="skills.databaseTitle">Databases</h3>
+              <p data-i18n="skills.databaseText">
+                Relational modeling, stored procedures, triggers, transactions, change data capture
+                and data consistency.
+              </p>
+              <div class="tag-row">
+                <span>SQL Server</span><span>T-SQL</span><span>PostgreSQL</span><span>Oracle</span
+                ><span>MySQL</span><span>MongoDB</span><span>Redis</span>
+              </div>
+            </article>
+            <article class="skill-card reveal">
+              <div class="skill-number">03</div>
+              <h3 data-i18n="skills.dataTitle">Data &amp; Artificial Intelligence</h3>
               <p data-i18n="skills.dataText">
-                Modelagem, ETL, análise, redes neurais, automação, RPA e aplicações com modelos
-                generativos.
+                Modeling, ETL, analytics, neural networks, automation and applications built on
+                generative models.
               </p>
               <div class="tag-row">
                 <span>Pandas</span><span>PyTorch</span><span>TensorFlow</span
@@ -1023,23 +1220,11 @@
               </div>
             </article>
             <article class="skill-card reveal">
-              <div class="skill-number">03</div>
-              <h3 data-i18n="skills.databaseTitle">Bancos de Dados</h3>
-              <p data-i18n="skills.databaseText">
-                Modelagem relacional, procedures, triggers, integridade, CDC, performance, auditoria
-                e consistência transacional.
-              </p>
-              <div class="tag-row">
-                <span>Oracle</span><span>PostgreSQL</span><span>SQL Server</span><span>MySQL</span
-                ><span>MongoDB</span><span>Redis</span>
-              </div>
-            </article>
-            <article class="skill-card reveal">
               <div class="skill-number">04</div>
-              <h3 data-i18n="skills.frontendTitle">Frontend & Experiência</h3>
+              <h3 data-i18n="skills.frontendTitle">Frontend &amp; Experience</h3>
               <p data-i18n="skills.frontendText">
-                Interfaces responsivas e funcionais para traduzir sistemas complexos em experiências
-                claras.
+                Responsive interfaces that make complex systems usable for the people who depend on
+                them.
               </p>
               <div class="tag-row">
                 <span>React</span><span>JavaScript</span><span>HTML</span><span>CSS</span
@@ -1048,25 +1233,25 @@
             </article>
             <article class="skill-card reveal">
               <div class="skill-number">05</div>
-              <h3 data-i18n="skills.devopsTitle">DevOps & Entrega</h3>
+              <h3 data-i18n="skills.devopsTitle">DevOps &amp; Delivery</h3>
               <p data-i18n="skills.devopsText">
-                Ambientes reproduzíveis, deploy, versionamento, integração contínua e organização de
-                trabalho.
+                Version control, continuous integration, deployment, Linux environments and work
+                tracking.
               </p>
               <div class="tag-row">
-                <span>Docker</span><span>GitHub Actions</span><span>Azure DevOps</span
-                ><span>Linux</span><span>Render</span><span>Vercel</span>
+                <span>Git</span><span>Docker</span><span>GitHub Actions</span
+                ><span>Azure DevOps</span><span>Linux</span><span>Render</span><span>Vercel</span>
               </div>
             </article>
             <article class="skill-card reveal">
               <div class="skill-number">06</div>
-              <h3 data-i18n="skills.peopleTitle">Liderança & Colaboração</h3>
+              <h3 data-i18n="skills.peopleTitle">Leadership &amp; Collaboration</h3>
               <p data-i18n="skills.peopleText">
-                Ownership, comunicação assertiva, priorização, facilitação de decisões e apoio
-                técnico a equipes.
+                Coordinating teams, prioritizing, presenting projects and supporting colleagues
+                technically.
               </p>
               <div class="tag-row">
-                <span>Leadership</span><span>Problem Solving</span><span>Product Thinking</span
+                <span>Leadership</span><span>Problem solving</span><span>Product thinking</span
                 ><span>English</span>
               </div>
             </article>
@@ -1077,126 +1262,254 @@
       <section class="section" id="conquistas">
         <div class="container achievements-layout">
           <div class="section-heading reveal">
-            <p class="eyebrow" data-i18n="achievements.eyebrow">CONQUISTAS</p>
-            <h2 data-i18n="achievements.title">
-              Resultados que mostram consistência dentro e fora do código.
-            </h2>
+            <p class="eyebrow" data-i18n="achievements.eyebrow">ACADEMIC ACHIEVEMENTS</p>
+            <h2 data-i18n="achievements.title">Olympiads and competitions, year after year.</h2>
             <p data-i18n="achievements.intro">
-              Competições acadêmicas, liderança e automobilismo desenvolveram a mesma habilidade
-              central: manter clareza e precisão sob pressão.
+              Mathematics, informatics, robotics and physics. The results matter, but so does the
+              continuity: most of these are competitions I came back to.
             </p>
           </div>
 
-          <div class="achievement-list">
-            <article class="achievement-item reveal">
-              <span class="achievement-rank">01</span>
-              <div>
-                <h3 data-i18n="achievements.obrTitle">
-                  Bronze Nacional — Olimpíada Brasileira de Robótica
-                </h3>
-                <p data-i18n="achievements.obrText">
-                  Top 4% entre aproximadamente 190 mil estudantes em engenharia e programação.
-                </p>
+          <div class="carousel achievements-carousel reveal" data-carousel>
+            <div
+              class="carousel-viewport"
+              id="achievementsTrack"
+              tabindex="0"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Academic achievements"
+              data-i18n-aria="achievements.carousel"
+            >
+              <ul class="carousel-track">
+                <li class="carousel-slide achievement-card">
+                  <span class="achievement-rank">01</span>
+                  <h3 data-i18n="achievements.obiTitle">Brazilian Olympiad in Informatics (OBI)</h3>
+                  <ol class="achievement-years">
+                    <li>
+                      <time>2026</time
+                      ><span data-i18n="achievements.obi2026"
+                        >National finalist · Programming, level 2 · 204/500 in the national phase, 5
+                        points below the 209 bronze cutoff.</span
+                      >
+                    </li>
+                    <li>
+                      <time>2025</time
+                      ><span data-i18n="achievements.obi2025">Took part · Programming.</span>
+                    </li>
+                    <li>
+                      <time>2024</time
+                      ><span data-i18n="achievements.obi2024"
+                        >Programming, level 1 · 422nd of 2,261 participants (about the top
+                        18.7%).</span
+                      >
+                    </li>
+                  </ol>
+                </li>
+                <li class="carousel-slide achievement-card">
+                  <span class="achievement-rank">02</span>
+                  <h3 data-i18n="achievements.obrTitle">Brazilian Robotics Olympiad (OBR)</h3>
+                  <ol class="achievement-years">
+                    <li>
+                      <time>2025</time
+                      ><span data-i18n="achievements.obr2025"
+                        >National bronze medal · theoretical modality, level 5.</span
+                      >
+                    </li>
+                  </ol>
+                </li>
+                <li class="carousel-slide achievement-card">
+                  <span class="achievement-rank">03</span>
+                  <h3 data-i18n="achievements.kangarooTitle">Kangaroo Mathematics</h3>
+                  <ol class="achievement-years">
+                    <li>
+                      <time>2026</time
+                      ><span data-i18n="achievements.kangaroo2026"
+                        >Took part · result not yet released.</span
+                      >
+                    </li>
+                    <li>
+                      <time>2025</time
+                      ><span data-i18n="achievements.kangaroo2025">Bronze medal.</span>
+                    </li>
+                    <li>
+                      <time>2024</time
+                      ><span data-i18n="achievements.kangaroo2024">Bronze medal.</span>
+                    </li>
+                    <li>
+                      <time>2020</time
+                      ><span data-i18n="achievements.kangaroo2020">Gold medal.</span>
+                    </li>
+                  </ol>
+                </li>
+                <li class="carousel-slide achievement-card">
+                  <span class="achievement-rank">04</span>
+                  <h3 data-i18n="achievements.omuTitle">Unicamp Mathematics Olympiad (OMU)</h3>
+                  <ol class="achievement-years">
+                    <li>
+                      <time>2026</time><span data-i18n="achievements.omu2026">Finalist.</span>
+                    </li>
+                  </ol>
+                </li>
+                <li class="carousel-slide achievement-card">
+                  <span class="achievement-rank">05</span>
+                  <h3 data-i18n="achievements.etapaTitle">
+                    ETAPA National Comparative Exam (ENAC 1)
+                  </h3>
+                  <ol class="achievement-years">
+                    <li>
+                      <time>2023</time
+                      ><span data-i18n="achievements.etapa2023"
+                        >Honra ao Mérito (honor of merit) for performance, awarded by Colégio
+                        Desafio.</span
+                      >
+                    </li>
+                  </ol>
+                </li>
+                <li class="carousel-slide achievement-card">
+                  <span class="achievement-rank">06</span>
+                  <h3 data-i18n="achievements.rocketTitle">PET-bottle rocket competition</h3>
+                  <ol class="achievement-years">
+                    <li>
+                      <time>2019</time
+                      ><span data-i18n="achievements.rocket2019"
+                        >Team gold medal · about 31 m of altitude and 127 m of range after
+                        successive prototypes (fins, stability, mass distribution).</span
+                      >
+                    </li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+            <div class="carousel-controls">
+              <button
+                class="carousel-button"
+                type="button"
+                data-carousel-prev
+                aria-controls="achievementsTrack"
+                aria-label="Previous"
+                data-i18n-aria="achievements.prev"
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <div class="carousel-dots"></div>
+              <button
+                class="carousel-button"
+                type="button"
+                data-carousel-next
+                aria-controls="achievementsTrack"
+                aria-label="Next"
+                data-i18n-aria="achievements.next"
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="lideranca">
+        <div class="container">
+          <div class="section-heading horizontal reveal">
+            <div>
+              <p class="eyebrow" data-i18n="leadership.eyebrow">LEADERSHIP &amp; COMMUNITIES</p>
+              <h2 data-i18n="leadership.title">Leading outside the job description.</h2>
+            </div>
+            <p data-i18n="leadership.intro">
+              Responsibility that does not come with a job title: a leadership community, a class
+              graduation and a startup.
+            </p>
+          </div>
+          <div class="leadership-grid">
+            <article class="leadership-card reveal">
+              <img
+                class="leadership-logo"
+                src="assets/LALA-LOGO-Yellow.png"
+                alt=""
+                width="120"
+                height="40"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 data-i18n="leadership.lalaRole">LALíder · since June 2026</h3>
+              <p data-i18n="leadership.lalaText">
+                Member of the Latin American Leadership Academy community: leadership development,
+                cultural exchange and social impact, working in English with young people from
+                across Latin America.
+              </p>
+              <div class="tag-row">
+                <span>LALA</span><span>Leadership</span><span>English</span>
               </div>
             </article>
-            <article class="achievement-item reveal">
-              <span class="achievement-rank">02</span>
-              <div>
-                <h3 data-i18n="achievements.obiTitle">Olimpíada Brasileira de Informática</h3>
-                <p data-i18n="achievements.obiText">
-                  Classificação nacional entre os melhores 19% na modalidade de programação.
-                </p>
+            <article class="leadership-card reveal">
+              <span class="leadership-mark" aria-hidden="true">2026</span>
+              <h3 data-i18n="leadership.committeeRole">Graduation committee</h3>
+              <p data-i18n="leadership.committeeText">
+                Financial planning, fundraising, sales, organization and decisions for my class
+                graduation. When the sales process needed a tool, I built one: the Germinatura
+                platform.
+              </p>
+              <div class="tag-row">
+                <span>Finance</span><span>Sales</span><span>Germinatura</span>
               </div>
             </article>
-            <article class="achievement-item reveal">
-              <span class="achievement-rank">03</span>
-              <div>
-                <h3 data-i18n="achievements.kangarooTitle">
-                  Bronze Nacional — Canguru de Matemática
-                </h3>
-                <p data-i18n="achievements.kangarooText">
-                  Reconhecimento por lógica, raciocínio e resolução de problemas.
-                </p>
-              </div>
-            </article>
-            <article class="achievement-item reveal">
-              <span class="achievement-rank">04</span>
-              <div>
-                <h3 data-i18n="achievements.rocketTitle">Foguete da OBA — Medalha de Ouro</h3>
-                <p data-i18n="achievements.rocketText">
-                  Projeto liderado desde protótipos que falharam até um lançamento estável baseado
-                  em aerodinâmica aplicada.
-                </p>
-              </div>
-            </article>
-            <article class="achievement-item reveal">
-              <span class="achievement-rank">05</span>
-              <div>
-                <h3 data-i18n="achievements.kartTitle">
-                  Campeão de temporada e 7 pódios no KWR Kart
-                </h3>
-                <p data-i18n="achievements.kartText">
-                  Competição financiada com recursos do próprio trabalho, combinando disciplina,
-                  análise e controle sob pressão.
-                </p>
-              </div>
-            </article>
-            <article class="achievement-item reveal">
-              <span class="achievement-rank">06</span>
-              <div>
-                <h3 data-i18n="achievements.schoolTitle">Destaque acadêmico</h3>
-                <p data-i18n="achievements.schoolText">
-                  GPA 9,21/10 e reconhecimento como melhor aluno do 9º ano entre 77 estudantes.
-                </p>
-              </div>
+            <article class="leadership-card reveal">
+              <span class="leadership-mark" aria-hidden="true">69</span>
+              <h3 data-i18n="leadership.hestiaRole">Co-founder · Héstia</h3>
+              <p data-i18n="leadership.hestiaText">
+                Co-founded a student housing startup, coordinating product, development and data
+                teams until we reached our first 69 users and decided to stop.
+              </p>
+              <div class="tag-row"><span>Product</span><span>Startup</span><span>Teams</span></div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section human-section">
+      <section class="section human-section" id="alem">
         <div class="container">
           <div class="section-heading horizontal reveal">
             <div>
-              <p class="eyebrow" data-i18n="human.eyebrow">ALÉM DO CÓDIGO</p>
-              <h2 data-i18n="human.title">O lado humano que sustenta a performance.</h2>
+              <p class="eyebrow" data-i18n="human.eyebrow">BEYOND ENGINEERING</p>
+              <h2 data-i18n="human.title">Speed, rockets and numbers.</h2>
             </div>
             <p data-i18n="human.intro">
-              Tecnologia é o meu meio. Curiosidade, responsabilidade e impacto são o que orientam
-              minhas escolhas.
+              The things I do outside work end up teaching the same lesson: measure, adjust, try
+              again.
             </p>
           </div>
           <div class="human-grid">
             <article class="human-card human-card-feature reveal">
               <img
                 src="assets/photo-kart.jpg"
-                alt="Theo pilotando um kart em pista"
+                alt="Karts racing side by side through a corner at KWR"
+                data-i18n-alt="human.kartAlt"
                 loading="lazy"
                 decoding="async"
               />
               <div>
-                <p class="eyebrow">MOTORSPORT</p>
-                <h3 data-i18n="human.kartTitle">Precisão em movimento</h3>
+                <p class="eyebrow">KWR · COTIA</p>
+                <h3 data-i18n="human.kartTitle">Kart racing at KWR</h3>
                 <p data-i18n="human.kartText">
-                  No kart, encontro calma em meio à velocidade. A pista me ensina a tomar decisões
-                  rápidas sem perder consistência — a mesma postura que levo para sistemas críticos.
+                  I race in the Kart Winner Race championship in Cotia, paid for with my own salary.
+                  A kart is a small physics lab: grip, braking points, weight transfer. Every
+                  session ends with lap times to analyze and a line to improve.
                 </p>
               </div>
             </article>
             <article class="human-card reveal">
-              <p class="eyebrow">LALA</p>
-              <h3 data-i18n="human.lalaTitle">Liderança que cria acesso</h3>
-              <p data-i18n="human.lalaText">
-                Acredito que talento está em todos os lugares, mas oportunidade não. Quero usar
-                tecnologia, educação e liderança para construir pontes.
+              <p class="eyebrow">2019</p>
+              <h3 data-i18n="human.rocketTitle">Rockets and physics</h3>
+              <p data-i18n="human.rocketText">
+                The 2019 rocket project was my first real engineering loop: build, launch, measure,
+                fail, change one variable, launch again.
               </p>
             </article>
             <article class="human-card reveal">
-              <p class="eyebrow">SCI-FI → ENGINEERING</p>
-              <h3 data-i18n="human.scifiTitle">Da ficção para a função</h3>
-              <p data-i18n="human.scifiText">
-                Ficção científica não é fuga da realidade: é uma lente para imaginar o que a
-                engenharia ainda pode tornar possível.
+              <p class="eyebrow">2020 — 2026</p>
+              <h3 data-i18n="human.mathTitle">Mathematics</h3>
+              <p data-i18n="human.mathText">
+                Kangaroo since elementary school, the Unicamp Mathematics Olympiad final in 2026.
+                Math is the part of engineering I want to understand best.
               </p>
             </article>
           </div>
@@ -1206,38 +1519,36 @@
       <section class="section section-alt" id="formacao">
         <div class="container education-grid">
           <div class="section-heading reveal">
-            <p class="eyebrow" data-i18n="education.eyebrow">FORMAÇÃO</p>
-            <h2 data-i18n="education.title">Base acadêmica forte, aprendizado aplicado.</h2>
+            <p class="eyebrow" data-i18n="education.eyebrow">EDUCATION</p>
+            <h2 data-i18n="education.title">Two schools, one habit: doing the work well.</h2>
           </div>
           <article class="education-card reveal">
-            <div class="education-year">2024 — 2026</div>
+            <div class="education-year" data-i18n="education.date">Feb 2024 — Dec 2026</div>
             <div>
               <h3 data-i18n="education.school">Instituto J&amp;F — Germinare Tech</h3>
               <p data-i18n="education.course">
-                Ensino Médio Técnico em Análise de Dados e Desenvolvimento de Sistemas
+                Technical High School in Systems Development and Data Analysis
               </p>
               <p data-i18n="education.description">
-                Bolsa integral por mérito. Formação orientada a resultados, projetos empresariais,
-                programação, dados, inteligência artificial e trabalho em equipe.
+                Full scholarship earned through a competitive selection. Programming, data, AI and
+                business projects alongside the regular high school curriculum, with the capstone
+                built for a real Seara challenge.
               </p>
               <div class="education-meta">
-                <span>GPA 9,21/10</span
-                ><span data-i18n="education.location">São Paulo, Brasil</span>
+                <span data-i18n="education.gpa">GPA 9.21/10</span
+                ><span data-i18n="education.location">São Paulo, Brazil</span>
               </div>
             </div>
           </article>
           <article class="education-card reveal">
-            <div class="education-year" data-i18n="education.continuous">Contínuo</div>
+            <div class="education-year" data-i18n="education.desafioDate">2020 — 2023</div>
             <div>
-              <h3 data-i18n="education.selfTitle">Formação complementar e estudo independente</h3>
-              <p data-i18n="education.selfText">
-                Aprofundamento em engenharia de software, bancos de dados, IA, DevOps, matemática,
-                física, liderança e inglês.
+              <h3 data-i18n="education.desafioSchool">Colégio Desafio</h3>
+              <p data-i18n="education.desafioCourse">Middle school (Ensino Fundamental II)</p>
+              <p data-i18n="education.desafioDescription">
+                Average grade 9.73/10. Best student in my class in the second term of 2023, and an
+                honor of merit for the ETAPA national comparative exam the same year.
               </p>
-              <div class="tag-row">
-                <span>AI</span><span>Databases</span><span>Cloud</span><span>Mathematics</span
-                ><span>Leadership</span>
-              </div>
             </div>
           </article>
         </div>
@@ -1247,51 +1558,119 @@
         <div class="container">
           <div class="section-heading horizontal reveal">
             <div>
-              <p class="eyebrow" data-i18n="gallery.eyebrow">GALERIA PROFISSIONAL</p>
-              <h2 data-i18n="gallery.title">
-                Momentos que conectam trajetória, equipe e execução.
-              </h2>
+              <p class="eyebrow" data-i18n="gallery.eyebrow">GALLERY</p>
+              <h2 data-i18n="gallery.title">People, projects and events behind the timeline.</h2>
             </div>
             <p data-i18n="gallery.intro">
-              Registros de apresentações, feiras de tecnologia e experiências que mostram como
-              construo e aprendo com outras pessoas.
+              Technology fairs, talks and days at the track. Use the arrows, swipe or the keyboard
+              to browse.
             </p>
           </div>
-          <div class="gallery-grid">
-            <figure class="gallery-card reveal">
-              <img
-                src="assets/photo-presentation.jpg"
-                loading="lazy"
-                decoding="async"
-                alt="Alunos da Germinare Tech acompanhando uma apresentação"
-              />
-              <figcaption data-i18n="gallery.caption1">
-                Apresentação da trajetória e as oportunidades dentro de uma carreira de T.I. Com
-                convidados como o Adriano Toro, Carlos Eduardo Gomes e Joacir Bavaresco.
-              </figcaption>
-            </figure>
-            <figure class="gallery-card reveal">
-              <img
-                src="assets/photo-team.jpg"
-                alt="Equipe do projeto Kronos em feira de tecnologia"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption data-i18n="gallery.caption2">
-                Feira de tecnologia com colegas da Germinare Tech, apresentando projeto o Kronos.
-              </figcaption>
-            </figure>
-            <figure class="gallery-card reveal">
-              <img
-                src="assets/photo-project.jpg"
-                alt="Equipe do projeto Hestia em feira de tecnologia"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption data-i18n="gallery.caption3">
-                Feira de tecnologia com colegas da Germinare Tech, apresentando projeto o Héstia.
-              </figcaption>
-            </figure>
+          <div class="carousel gallery-carousel reveal" data-carousel>
+            <div
+              class="carousel-viewport"
+              id="galleryTrack"
+              tabindex="0"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Photo gallery"
+              data-i18n-aria="gallery.carousel"
+            >
+              <ul class="carousel-track">
+                <li class="carousel-slide gallery-card">
+                  <figure>
+                    <img
+                      src="assets/photo-presentation.jpg"
+                      alt="Germinare Tech students watching a talk"
+                      data-i18n-alt="gallery.alt1"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption data-i18n="gallery.caption1">
+                      Talk on careers in technology at Germinare Tech, with Adriano Toro, Carlos
+                      Eduardo Gomes and Joacir Bavaresco.
+                    </figcaption>
+                  </figure>
+                </li>
+                <li class="carousel-slide gallery-card">
+                  <figure>
+                    <img
+                      src="assets/photo-team.jpg"
+                      alt="The Kronos team at the Germinare Tech technology fair"
+                      data-i18n-alt="gallery.alt2"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption data-i18n="gallery.caption2">
+                      The Kronos team at the Germinare Tech technology fair.
+                    </figcaption>
+                  </figure>
+                </li>
+                <li class="carousel-slide gallery-card">
+                  <figure>
+                    <img
+                      src="assets/photo-project.jpg"
+                      alt="The Héstia team at the Germinare Tech technology fair"
+                      data-i18n-alt="gallery.alt3"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption data-i18n="gallery.caption3">
+                      The Héstia team at the Germinare Tech technology fair.
+                    </figcaption>
+                  </figure>
+                </li>
+                <li class="carousel-slide gallery-card">
+                  <figure>
+                    <img
+                      src="assets/photo-work.jpg"
+                      alt="Germinare Tech students in front of the JBS headquarters"
+                      data-i18n-alt="gallery.alt4"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption data-i18n="gallery.caption4">
+                      Germinare Tech students at the JBS headquarters.
+                    </figcaption>
+                  </figure>
+                </li>
+                <li class="carousel-slide gallery-card">
+                  <figure>
+                    <img
+                      src="assets/photo-kart.jpg"
+                      alt="Two karts racing at the KWR track"
+                      data-i18n-alt="gallery.alt5"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption data-i18n="gallery.caption5">Racing at KWR, Cotia.</figcaption>
+                  </figure>
+                </li>
+              </ul>
+            </div>
+            <div class="carousel-controls">
+              <button
+                class="carousel-button"
+                type="button"
+                data-carousel-prev
+                aria-controls="galleryTrack"
+                aria-label="Previous photo"
+                data-i18n-aria="gallery.prev"
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <div class="carousel-dots"></div>
+              <button
+                class="carousel-button"
+                type="button"
+                data-carousel-next
+                aria-controls="galleryTrack"
+                aria-label="Next photo"
+                data-i18n-aria="gallery.next"
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1299,47 +1678,48 @@
       <section class="section contact-section" id="contato">
         <div class="container contact-grid">
           <div class="contact-copy reveal">
-            <p class="eyebrow" data-i18n="contact.eyebrow">VAMOS CONVERSAR</p>
-            <h2 data-i18n="contact.title">
-              Procuro problemas difíceis, times ambiciosos e espaço para construir.
-            </h2>
+            <p class="eyebrow" data-i18n="contact.eyebrow">CONTACT</p>
+            <h2 data-i18n="contact.title">Let’s talk about software, data or engineering.</h2>
             <p data-i18n="contact.text">
-              Estou aberto a oportunidades em desenvolvimento de software, backend, dados, IA,
-              automação e projetos de tecnologia com impacto real.
+              E-mail is the fastest way to reach me. I’m happy to talk about any project on this
+              page, collaborations or opportunities.
             </p>
             <div class="contact-buttons">
               <a class="button button-primary" href="mailto:martinstech.int@gmail.com"
-                ><span data-i18n="contact.emailCta">Enviar e-mail</span
+                ><span data-i18n="contact.emailCta">Send e-mail</span
                 ><span aria-hidden="true">↗</span></a
               >
               <button
                 class="button button-secondary"
                 id="copyEmail"
+                type="button"
                 data-email="martinstech.int@gmail.com"
               >
-                <span data-i18n="contact.copyCta">Copiar e-mail</span
+                <span data-i18n="contact.copyCta">Copy e-mail</span
                 ><span aria-hidden="true">⧉</span>
               </button>
             </div>
           </div>
           <div class="contact-panel reveal">
             <a href="mailto:martinstech.int@gmail.com"
-              ><span>E-mail</span><strong>martinstech.int@gmail.com</strong><b>↗</b></a
+              ><span>E-mail</span><strong>martinstech.int@gmail.com</strong
+              ><b aria-hidden="true">↗</b></a
             >
             <a
               href="https://www.linkedin.com/in/theo-shc-martins/"
               target="_blank"
               rel="noopener noreferrer"
-              ><span>LinkedIn</span><strong>/in/theo-shc-martins</strong><b>↗</b></a
+              ><span>LinkedIn</span><strong>/in/theo-shc-martins</strong
+              ><b aria-hidden="true">↗</b></a
             >
             <a href="https://github.com/TheoMGtech" target="_blank" rel="noopener noreferrer"
-              ><span>GitHub</span><strong>@TheoMGtech</strong><b>↗</b></a
+              ><span>GitHub</span><strong>@TheoMGtech</strong><b aria-hidden="true">↗</b></a
             >
             <a
               href="https://www.instagram.com/theteumartins__/"
               target="_blank"
               rel="noopener noreferrer"
-              ><span>Instagram</span><strong>@theteumartins__</strong><b>↗</b></a
+              ><span>Instagram</span><strong>@theteumartins__</strong><b aria-hidden="true">↗</b></a
             >
           </div>
         </div>
@@ -1349,27 +1729,48 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <strong>Theo Martins</strong>
-          <p data-i18n="footer.tagline">Software, dados, IA e engenharia aplicada.</p>
+          <strong>Theo Correia Martins</strong>
+          <p data-i18n="footer.tagline">Software, data and applied engineering.</p>
         </div>
         <p>
-          © <span id="currentYear">2026</span> Theo Martins.
-          <span data-i18n="footer.rights">Todos os direitos reservados.</span>
+          © <span id="currentYear">2026</span> Theo Correia Martins.
+          <span data-i18n="footer.rights">All rights reserved.</span>
         </p>
-        <a href="#topo" data-i18n="footer.backTop">Voltar ao topo ↑</a>
+        <a href="#topo" data-i18n="footer.backTop">Back to top ↑</a>
       </div>
     </footer>
 
-    <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</button>
+    <button
+      class="back-to-top"
+      id="backToTop"
+      type="button"
+      aria-label="Back to top"
+      data-i18n-aria="footer.backTopLabel"
+    >
+      ↑
+    </button>
 
     <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="Fechar">×</button>
+      <button
+        class="modal-close"
+        id="modalClose"
+        type="button"
+        aria-label="Close"
+        data-i18n-aria="modal.close"
+      >
+        ×
+      </button>
       <div class="modal-content" id="modalContent"></div>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <noscript>Este site funciona melhor com JavaScript habilitado.</noscript>
+    <noscript>
+      <p class="noscript-note">
+        Project details, filters and the Portuguese version need JavaScript. Everything else works
+        without it.
+      </p>
+    </noscript>
     <script src="script.js" async></script>
   </body>
 </html>
