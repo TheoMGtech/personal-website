@@ -8,7 +8,7 @@ test('home page loads core portfolio content', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: /real operations/i })).toBeVisible();
   await expect(page.locator('img.portrait')).toHaveAttribute('src', 'assets/profile-photo.jpg');
   await page.goto('/#projetos');
-  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(10);
+  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(11);
 });
 
 test('language toggle switches content without reloading and persists', async ({ page }) => {
@@ -65,10 +65,10 @@ test('project filters update visible project cards', async ({ page }) => {
 
   for (const [filter, count] of [
     ['engineering', 2],
-    ['ai', 4],
-    ['product', 4],
-    ['academic', 4],
-    ['all', 10]
+    ['ai', 5],
+    ['product', 5],
+    ['academic', 5],
+    ['all', 11]
   ]) {
     await page.locator(`[data-filter="${filter}"]`).click();
     await expect(page.locator('#projectsGrid .project-card')).toHaveCount(count);
@@ -95,7 +95,7 @@ test('case study modal keeps a consistent layout for every project', async ({ pa
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#projetos');
 
-  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(10);
+  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(11);
 
   const projectButtons = page.locator('#projectsGrid [data-project]');
   const totalProjects = await projectButtons.count();
@@ -351,12 +351,89 @@ test('duplicated marquee logos stay clickable and out of the tab order', async (
   await expect(page.locator('.tools-sequence[aria-hidden="true"] a.tool-logo')).toHaveCount(31);
 });
 
-test('AI section opens the related case studies', async ({ page }) => {
+test('AI areas expand and collapse with the keyboard', async ({ page }) => {
   await page.goto('/#ia');
 
-  await expect(page.locator('#ia .ai-card')).toHaveCount(4);
-  await page.locator('#ia [data-project="neuroanalytics"]').click();
-  await expect(page.locator('#modalTitle')).toHaveText(/NeuroAnalytics/);
+  await expect(page.locator('#ia .ai-area')).toHaveCount(4);
+  const area = page.locator('#ai-area-agentic');
+  const summary = area.locator('summary');
+  await expect(area.locator('.ai-more')).not.toHaveAttribute('open', '');
+  await expect(area.locator('.ai-concepts')).toBeHidden();
+
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(area.locator('.ai-more')).toHaveAttribute('open', '');
+  await expect(area.locator('.ai-concepts dt')).toHaveCount(6);
+  await expect(summary).toHaveText(/Close/);
+
+  await page.keyboard.press('Enter');
+  await expect(area.locator('.ai-concepts')).toBeHidden();
+  await expect(summary).toHaveText(/Explore/);
+});
+
+test('every AI case study opens with sections, links and a working diagram', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#ia');
+
+  const areas = page.locator('#ia .ai-more');
+  for (let index = 0; index < 4; index += 1) {
+    await areas.nth(index).locator('summary').click();
+  }
+
+  const buttons = page.locator('#ia [data-case]');
+  await expect(buttons).toHaveCount(5);
+  const ids = await buttons.evaluateAll((items) => items.map((item) => item.dataset.case));
+
+  for (const id of ids) {
+    await page.locator(`#ia [data-case="${id}"]`).click();
+    const modal = page.locator('#projectModal');
+    await expect(modal).toBeVisible();
+    await expect(page.locator('#modalClose')).toBeFocused();
+    await expect(modal.locator('.case-evidence li').first()).toBeVisible();
+    await expect(modal.locator('.case-section').first()).toBeVisible();
+
+    const repo = modal.locator('a', { hasText: 'Repository' });
+    await expect(repo).toHaveAttribute('href', /^https:\/\/github\.com\/[\w-]+\/[\w.-]+$/);
+
+    const nodes = modal.locator('.flow-node');
+    if ((await nodes.count()) > 1) {
+      await expect(nodes.first()).toHaveAttribute('aria-pressed', 'true');
+      await nodes.nth(1).click();
+      await expect(nodes.nth(1)).toHaveAttribute('aria-pressed', 'true');
+      await expect(nodes.first()).toHaveAttribute('aria-pressed', 'false');
+      const title = (await nodes.nth(1).locator('.flow-node-title').textContent()).trim();
+      await expect(modal.locator('.flow-detail strong')).toHaveText(title);
+
+      await nodes.nth(1).focus();
+      await page.keyboard.press('ArrowDown');
+      await expect(nodes.nth(2)).toBeFocused();
+      await expect(nodes.nth(2)).toHaveAttribute('aria-pressed', 'true');
+    }
+
+    const overflow = await page.evaluate(() => {
+      const modal = document.querySelector('#projectModal');
+      return modal.scrollHeight - modal.clientHeight;
+    });
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    await page.keyboard.press('Escape');
+    await expect(modal).not.toBeVisible();
+    await expect(page.locator(`#ia [data-case="${id}"]`)).toBeFocused();
+  }
+});
+
+test('an open AI case study follows the language toggle', async ({ page }) => {
+  await page.goto('/#ia');
+
+  await page.locator('#ai-area-ml summary').click();
+  await page.locator('[data-case="neuroanalytics"]').click();
+  await expect(page.locator('#modalTitle')).toHaveText(/Review classification/);
+  await expect(page.locator('.case-section h3').first()).toHaveText('Problem');
+
+  await page.evaluate(() => document.querySelector('#languageToggle').click());
+  await expect(page.locator('#modalTitle')).toHaveText(/Classificação de avaliações/);
+  await expect(page.locator('.case-section h3').first()).toHaveText('Problema');
+  await expect(page.locator('#ai-area-ml summary')).toHaveText(/Fechar/);
 });
 
 test('opening screen fades out on its own and never blocks clicks', async ({ page }) => {
