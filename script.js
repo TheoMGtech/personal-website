@@ -1,4 +1,4 @@
-﻿let portfolioAppPromise;
+let portfolioAppPromise;
 let portfolioAppReady = false;
 let replayingClick = false;
 
@@ -26,7 +26,7 @@ document.addEventListener(
     if (portfolioAppReady || replayingClick) return;
 
     const target = event.target.closest(
-      '#menuToggle, #languageToggle, #themeToggle, #copyEmail, .filter-button, [data-project]'
+      '#menuToggle, #languageToggle, #themeToggle, #copyEmail, #marqueeToggle, .filter-button, .carousel-button, [data-project]'
     );
     if (!target) return;
 
@@ -60,6 +60,6 @@ window.addEventListener('hashchange', () => {
   if (window.location.hash) loadPortfolioApp();
 });
 
-if (window.location.hash) {
+if (window.location.hash || document.documentElement.classList.contains('i18n-pending')) {
   loadPortfolioApp();
 }
