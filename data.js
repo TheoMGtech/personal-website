@@ -633,6 +633,11 @@ export const projects = [
     accent: 'rgba(255,122,51,.20)',
     private: true,
     visual: {
+      image: 'assets/project-fleet.jpg',
+      alt: {
+        en: 'Illustration of a driver at the wheel, used as the project cover',
+        pt: 'Ilustração de um motorista ao volante, usada como capa do projeto'
+      },
       spec: [
         ['client', 'Seara · JBS group'],
         ['database', 'Oracle → SQL Server'],
@@ -644,8 +649,8 @@ export const projects = [
       pt: 'As corridas de frota contratada envolviam muitos perfis, aprovações e fornecedores, com exigência de rastreabilidade. Na reta final, o requisito de banco de dados mudou.'
     },
     solution: {
-      en: 'A modular architecture with web, mobile and API layers, access control and permissions, integrations and real-time communication, plus the migration from Oracle to SQL Server without restarting the project.',
-      pt: 'Arquitetura modular com camadas web, mobile e API, controle de acesso e permissões, integrações e comunicação em tempo real, além da migração de Oracle para SQL Server sem recomeçar o projeto.'
+      en: 'A modular architecture with web, mobile and API layers, access control and permissions, integrations and real-time communication, plus the migration from Oracle to SQL Server without restarting the project. Work was organized in Azure DevOps.',
+      pt: 'Arquitetura modular com camadas web, mobile e API, controle de acesso e permissões, integrações e comunicação em tempo real, além da migração de Oracle para SQL Server sem recomeçar o projeto. O trabalho foi organizado no Azure DevOps.'
     },
     learning: {
       en: 'Architectural adaptation when requirements change, infrastructure and DevOps for a team, and how to present a technical solution to a real business. The project was presented at ExpoTech 2026; it is not described here as running in production.',
@@ -669,9 +674,14 @@ export const projects = [
       en: 'In a comparative simulation, after six hours the inner wall surface reached 25.77 °C with YBY versus 35.81 °C for a conventional wall: 10.04 °C lower. These are simulation results, not yet validated in a real classroom.',
       pt: 'Em uma simulação comparativa, após seis horas a superfície interna da parede ficou em 25,77 °C com o YBY contra 35,81 °C na parede convencional: 10,04 °C a menos. São resultados de simulação, ainda não validados em uma sala de aula real.'
     },
-    tags: ['Thermodynamics', 'Materials', 'Simulation', 'IoT', 'Sustainability'],
+    tags: ['Thermodynamics', 'Materials', 'SimScale', 'IoT', 'Sustainability'],
     accent: 'rgba(87,212,155,.22)',
     visual: {
+      image: 'assets/project-yby.jpg',
+      alt: {
+        en: 'Technical drawing of the modular bio-insulating panel and its layers',
+        pt: 'Desenho técnico do painel bioisolante modular e suas camadas'
+      },
       bars: {
         unit: '°C',
         label: {
@@ -689,8 +699,8 @@ export const projects = [
       pt: 'Salas de aula em climas quentes ficam desconfortáveis rápido. A pergunta era se um painel modular e sustentável conseguiria reduzir de forma mensurável a temperatura da superfície interna de uma parede.'
     },
     solution: {
-      en: 'Panel design with technical drawings, thermal modeling and a comparative simulation against a conventional wall, with IoT monitoring planned for real measurements. Part of my participation in the Climate Change Challenge 2026.',
-      pt: 'Projeto do painel com desenhos técnicos, modelagem térmica e simulação comparativa contra uma parede convencional, com monitoramento IoT planejado para medições reais. Parte da minha participação no Climate Change Challenge 2026.'
+      en: 'Panel concept combining reflective surfaces, air gaps, recycled PET and protective layers; technical drawings, material selection and a comparative thermal simulation in SimScale against a conventional wall, with IoT monitoring planned for real measurements. Part of my participation in the Climate Change Challenge 2026.',
+      pt: 'Conceito de painel que combina superfícies refletivas, câmaras de ar, PET reciclado e camadas de proteção; desenhos técnicos, seleção de materiais e simulação térmica comparativa no SimScale contra uma parede convencional, com monitoramento IoT planejado para medições reais. Parte da minha participação no Climate Change Challenge 2026.'
     },
     learning: {
       en: 'Applying thermodynamics and materials science outside a textbook, and being precise about the difference between a simulation and an experimental validation.',
@@ -747,8 +757,8 @@ export const projects = [
       pt: 'Germinatura · Plataforma de Vendas e Pagamentos'
     },
     description: {
-      en: 'Web system built to run sales and fundraising for my class graduation committee: product catalog, sales management, payment flows with PicPay and operational control.',
-      pt: 'Sistema web criado para as vendas e a arrecadação da comissão de formatura da minha turma: catálogo de produtos, gestão de vendas, fluxos de pagamento com PicPay e controle operacional.'
+      en: 'Web system built to run sales and fundraising for my class graduation committee: product catalog, sales management, inventory tracking, payment flows with PicPay and operational control.',
+      pt: 'Sistema web criado para as vendas e a arrecadação da comissão de formatura da minha turma: catálogo de produtos, gestão de vendas, controle de estoque, fluxos de pagamento com PicPay e controle operacional.'
     },
     impact: {
       en: 'Software engineering applied to a real commercial operation, from backend and database to infrastructure, deployment and automations.',
@@ -758,6 +768,9 @@ export const projects = [
     accent: 'rgba(147,112,255,.22)',
     private: true,
     visual: {
+      image: 'assets/project-germinatura.png',
+      fit: 'contain',
+      alt: { en: 'Germinatura logo', pt: 'Logo do Germinatura' },
       spec: [
         ['for', 'graduation committee'],
         ['payments', 'PicPay integration'],

@@ -1878,6 +1878,24 @@ html.i18n-pending body {
   transform: scale(1.03);
 }
 
+.project-visual.is-logo {
+  background: #ffffff;
+}
+
+.project-visual.is-logo img {
+  inset: 18%;
+  width: 64%;
+  height: 64%;
+  object-fit: contain;
+  filter: none;
+}
+
+.modal-image.is-logo {
+  padding: 18%;
+  background: #ffffff;
+  object-fit: contain;
+}
+
 .code-string {
   color: var(--text);
 }

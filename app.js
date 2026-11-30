@@ -135,14 +135,15 @@ function renderChart(bars) {
 function renderVisual(project) {
   const visual = project.visual ?? {};
 
-  if (visual.image) {
-    return `<div class="project-visual has-image" aria-hidden="true"><img src="${visual.image}" alt="" loading="lazy" decoding="async" /></div>`;
-  }
-
   if (visual.bars) {
     return `<div class="project-visual has-chart" role="img" aria-label="${escapeHtml(
       `${visual.bars.label[state.lang]}. ${chartSummary(visual.bars)}`
     )}">${renderChart(visual.bars)}</div>`;
+  }
+
+  if (visual.image) {
+    const fit = visual.fit === 'contain' ? ' is-logo' : '';
+    return `<div class="project-visual has-image${fit}" aria-hidden="true"><img src="${visual.image}" alt="" loading="lazy" decoding="async" /></div>`;
   }
 
   const lines = (visual.spec ?? [])
@@ -230,9 +231,11 @@ function openProject(id) {
   const visual = project.visual ?? {};
   let media = '';
   if (visual.image) {
-    media = `<img class="modal-image" src="${visual.image}" alt="${escapeHtml(visual.alt?.[state.lang] ?? '')}" loading="lazy" decoding="async" />`;
-  } else if (visual.bars) {
-    media = `<div class="modal-chart" role="img" aria-label="${escapeHtml(
+    const fit = visual.fit === 'contain' ? ' is-logo' : '';
+    media += `<img class="modal-image${fit}" src="${visual.image}" alt="${escapeHtml(visual.alt?.[state.lang] ?? '')}" loading="lazy" decoding="async" />`;
+  }
+  if (visual.bars) {
+    media += `<div class="modal-chart" role="img" aria-label="${escapeHtml(
       `${visual.bars.label[state.lang]}. ${chartSummary(visual.bars)}`
     )}">${renderChart(visual.bars)}</div>`;
   }
