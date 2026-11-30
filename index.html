@@ -73,6 +73,7 @@
           var lang =
             param === 'pt' || param === 'en' ? param : localStorage.getItem('portfolio-lang');
           if (lang === 'pt') {
+            root.dataset.introLang = 'pt';
             root.classList.add('i18n-pending');
             window.setTimeout(function () {
               root.classList.remove('i18n-pending');
@@ -139,6 +140,26 @@
   </head>
   <body>
     <a class="skip-link" href="#conteudo" data-i18n="skip.link">Skip to content</a>
+    <div class="intro" aria-hidden="true">
+      <div class="intro-inner">
+        <p class="intro-kicker">
+          <span class="intro-dot"></span>
+          <span class="intro-en">Welcome</span
+          ><span class="intro-pt" lang="pt-BR">Boas-vindas</span>
+        </p>
+        <p class="intro-name">Theo Correia Martins</p>
+        <p class="intro-role">
+          <span class="intro-en">Software, data &amp; applied engineering</span
+          ><span class="intro-pt" lang="pt-BR">Software, dados e engenharia aplicada</span>
+        </p>
+        <div class="intro-bar"><span></span></div>
+        <ul class="intro-contacts">
+          <li>martinstech.int@gmail.com</li>
+          <li>linkedin.com/in/theo-shc-martins</li>
+          <li>github.com/TheoMGtech</li>
+        </ul>
+      </div>
+    </div>
 
     <header class="site-header" id="topo">
       <div class="container nav-wrap">

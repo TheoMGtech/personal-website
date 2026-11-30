@@ -358,3 +358,23 @@ test('AI section opens the related case studies', async ({ page }) => {
   await page.locator('#ia [data-project="neuroanalytics"]').click();
   await expect(page.locator('#modalTitle')).toHaveText(/NeuroAnalytics/);
 });
+
+test('opening screen fades out on its own and never blocks clicks', async ({ page }) => {
+  await page.goto('/');
+  const intro = page.locator('.intro');
+  await expect(intro).toHaveAttribute('aria-hidden', 'true');
+  await expect(intro).toHaveCSS('pointer-events', 'none');
+  await expect(intro).toBeHidden({ timeout: 4000 });
+});
+
+test('opening screen follows the selected language and respects reduced motion', async ({
+  page
+}) => {
+  await page.goto('/?lang=pt');
+  await expect(page.locator('.intro-kicker .intro-pt')).toHaveText('Boas-vindas');
+  await expect(page.locator('.intro-kicker .intro-en')).toHaveCSS('display', 'none');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.locator('.intro')).toBeHidden();
+});

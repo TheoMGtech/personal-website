@@ -502,7 +502,7 @@ h3 {
   display: grid;
   align-items: center;
   overflow: clip;
-  padding: calc(var(--header-height) + var(--space-8)) 0 var(--space-9);
+  padding: calc(var(--header-height) + var(--space-6)) 0 var(--space-8);
   background: #080808;
   color: var(--text-light);
   isolation: isolate;
@@ -559,15 +559,21 @@ h3 {
   transform: translateY(-50%);
 }
 
+@media (max-width: 1599px) {
+  .edge-label {
+    display: none;
+  }
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 8fr) minmax(280px, 4fr);
   gap: var(--space-9);
-  align-items: end;
+  align-items: center;
 }
 
 .hero-copy {
-  padding-top: 8vh;
+  padding-top: 0;
 }
 
 .status-badge {
@@ -1814,6 +1820,151 @@ html.reveal-ready .reveal:not(.visible) {
   outline-offset: 4px;
 }
 
+/* Opening screen: plays once per page load, never blocks input. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: #080808;
+  color: #f5f5f3;
+  pointer-events: none;
+  visibility: visible;
+  animation: intro-out 0.5s cubic-bezier(0.65, 0, 0.35, 1) 1.35s forwards;
+}
+
+.intro-inner {
+  width: min(560px, 100%);
+}
+
+.intro-inner > * {
+  margin: 0;
+}
+
+.intro-kicker,
+.intro-contacts {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.intro-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--accent);
+}
+
+.intro-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px rgba(255, 157, 0, 0.12);
+}
+
+.intro-name {
+  --intro-delay: 0.08s;
+  margin-top: var(--space-4);
+  font-size: clamp(2.1rem, 7vw, 3.6rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.intro-role {
+  --intro-delay: 0.16s;
+  margin-top: var(--space-3);
+  color: rgba(245, 245, 243, 0.68);
+  font-size: 1rem;
+}
+
+.intro-bar {
+  height: 2px;
+  margin: var(--space-6) 0 var(--space-5);
+  overflow: hidden;
+  background: rgba(245, 245, 243, 0.12);
+}
+
+.intro-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: intro-bar 1.15s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards;
+}
+
+.intro-contacts {
+  --intro-delay: 0.3s;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding: 0;
+  color: rgba(245, 245, 243, 0.55);
+  list-style: none;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.intro-kicker,
+.intro-name,
+.intro-role,
+.intro-contacts {
+  opacity: 0;
+  animation: intro-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--intro-delay, 0s);
+}
+
+.intro-pt,
+html[data-intro-lang='pt'] .intro-en {
+  display: none;
+}
+
+html[data-intro-lang='pt'] .intro-pt {
+  display: inline;
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+@media print {
+  .intro {
+    display: none;
+  }
+}
+
 /* Language swap: hide the English text briefly while the Portuguese version loads. */
 html.i18n-pending body {
   visibility: hidden;
@@ -2303,7 +2454,7 @@ html.i18n-pending body {
   }
 
   .hero-copy {
-    padding-top: var(--space-7);
+    padding-top: 0;
   }
 
   .hero-visual {
