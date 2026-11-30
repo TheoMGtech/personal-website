@@ -381,7 +381,9 @@ test('every AI case study opens with sections, links and a working diagram', asy
   }
 
   const buttons = page.locator('#ia [data-case]');
-  await expect(buttons).toHaveCount(5);
+  await expect(buttons).toHaveCount(6);
+  await expect(page.locator('#ai-area-agentic [data-case="empresti"]')).toHaveCount(1);
+  await expect(page.locator('#ai-area-agentic [data-case="enterprise-harness"]')).toHaveCount(1);
   const ids = await buttons.evaluateAll((items) => items.map((item) => item.dataset.case));
 
   for (const id of ids) {
@@ -393,7 +395,13 @@ test('every AI case study opens with sections, links and a working diagram', asy
     await expect(modal.locator('.case-section').first()).toBeVisible();
 
     const repo = modal.locator('a', { hasText: 'Repository' });
-    await expect(repo).toHaveAttribute('href', /^https:\/\/github\.com\/[\w-]+\/[\w.-]+$/);
+    if (id === 'enterprise-harness') {
+      await expect(repo).toHaveCount(0);
+      await expect(modal.locator('a[href*="github.com"]')).toHaveCount(0);
+      await expect(modal.locator('.case-note')).toBeVisible();
+    } else {
+      await expect(repo).toHaveAttribute('href', /^https:\/\/github\.com\/[\w-]+\/[\w.-]+$/);
+    }
 
     const nodes = modal.locator('.flow-node');
     if ((await nodes.count()) > 1) {
