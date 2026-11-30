@@ -1,6 +1,31 @@
+const LANGUAGES = ['en', 'pt'];
+
+function storageGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function storageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Storage can be unavailable (private mode, blocked cookies); the choice lasts for this visit.
+  }
+}
+
+function initialLanguage() {
+  const param = new URLSearchParams(window.location.search).get('lang');
+  if (LANGUAGES.includes(param)) return param;
+  const stored = storageGet('portfolio-lang');
+  return LANGUAGES.includes(stored) ? stored : 'en';
+}
+
 const state = {
-  lang: localStorage.getItem('portfolio-lang') || 'pt',
-  theme: localStorage.getItem('portfolio-theme') || 'dark',
+  lang: initialLanguage(),
+  theme: storageGet('portfolio-theme') === 'light' ? 'light' : 'dark',
   filter: 'all'
 };
 
@@ -8,7 +33,7 @@ let translations;
 let projects;
 let dataPromise;
 
-async function ensureData() {
+function ensureData() {
   if (!dataPromise) {
     dataPromise = import('./data.js').then((module) => {
       translations = module.translations;
@@ -21,34 +46,127 @@ async function ensureData() {
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+const t = (key) => translations?.[state.lang]?.[key] ?? translations?.en?.[key] ?? key;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const escapeHtml = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
 let projectsRendered = false;
-const t = (key) => translations?.[state.lang]?.[key] || key;
+let renderedLang = 'en';
 let lastFocusedElement = null;
-let renderedLang = 'pt';
+const carousels = [];
+
+function updateLanguageUrl() {
+  const url = new URL(window.location.href);
+  if (state.lang === 'en') url.searchParams.delete('lang');
+  else url.searchParams.set('lang', state.lang);
+  window.history.replaceState(window.history.state, '', url);
+}
 
 function applyLanguage() {
-  document.documentElement.lang = state.lang === 'pt' ? 'pt-BR' : 'en';
-  if (state.lang !== renderedLang) {
+  const root = document.documentElement;
+  root.lang = state.lang === 'pt' ? 'pt-BR' : 'en';
+
+  if (state.lang !== renderedLang && translations) {
     $$('[data-i18n]').forEach((el) => {
       const value = translations[state.lang][el.dataset.i18n];
       if (value) el.textContent = value;
     });
+    $$('[data-i18n-aria]').forEach((el) => {
+      const value = translations[state.lang][el.dataset.i18nAria];
+      if (value) el.setAttribute('aria-label', value);
+    });
+    $$('[data-i18n-alt]').forEach((el) => {
+      const value = translations[state.lang][el.dataset.i18nAlt];
+      if (value) el.setAttribute('alt', value);
+    });
+    document.title = t('meta.title');
+    $('meta[name="description"]')?.setAttribute('content', t('meta.description'));
     renderedLang = state.lang;
+    updateMarqueeLabel();
+    carousels.forEach((carousel) => carousel.relabel());
+    if (projectsRendered) renderProjects();
   }
-  $('#languageToggle').textContent = state.lang === 'pt' ? 'EN' : 'PT';
-  document.title =
-    state.lang === 'pt'
-      ? 'Theo Martins | Software, Dados & IA'
-      : 'Theo Martins | Software, Data & AI';
+
+  const toggle = $('#languageToggle');
+  toggle.textContent = state.lang === 'pt' ? 'EN' : 'PT';
+  toggle.lang = state.lang === 'pt' ? 'en' : 'pt-BR';
   $('#resumeLink').href = `curriculo.html?lang=${state.lang}`;
-  if (projectsRendered) renderProjects();
+  root.classList.remove('i18n-pending');
 }
 
 function applyTheme() {
-  if (document.documentElement.dataset.theme !== state.theme) {
-    document.documentElement.dataset.theme = state.theme;
-  }
+  document.documentElement.dataset.theme = state.theme;
   $('#themeIcon').textContent = state.theme === 'dark' ? '☼' : '☾';
+}
+
+function formatNumber(value) {
+  return value.toLocaleString(state.lang === 'pt' ? 'pt-BR' : 'en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function chartSummary(bars) {
+  return bars.items
+    .map((item) => `${item.label[state.lang]}: ${formatNumber(item.value)} ${bars.unit}`)
+    .join(', ');
+}
+
+function renderChart(bars) {
+  const max = Math.max(...bars.items.map((item) => item.value));
+  const rows = bars.items
+    .map(
+      (item) => `
+        <div class="chart-row">
+          <span class="chart-name">${escapeHtml(item.label[state.lang])}</span>
+          <span class="chart-bar" style="--value:${((item.value / max) * 100).toFixed(1)}%"></span>
+          <strong class="chart-value">${formatNumber(item.value)} ${escapeHtml(bars.unit)}</strong>
+        </div>`
+    )
+    .join('');
+  return `<div class="project-chart"><p class="chart-label">${escapeHtml(bars.label[state.lang])}</p>${rows}</div>`;
+}
+
+function renderVisual(project) {
+  const visual = project.visual ?? {};
+
+  if (visual.bars) {
+    return `<div class="project-visual has-chart" role="img" aria-label="${escapeHtml(
+      `${visual.bars.label[state.lang]}. ${chartSummary(visual.bars)}`
+    )}">${renderChart(visual.bars)}</div>`;
+  }
+
+  if (visual.image) {
+    const fit = visual.fit === 'contain' ? ' is-logo' : '';
+    return `<div class="project-visual has-image${fit}" aria-hidden="true"><img src="${visual.image}" alt="" loading="lazy" decoding="async" /></div>`;
+  }
+
+  const lines = (visual.spec ?? [])
+    .map(
+      ([key, value]) =>
+        `&nbsp;&nbsp;${escapeHtml(key)}: <span class="code-string">"${escapeHtml(value)}"</span>,<br>`
+    )
+    .join('');
+  return `
+    <div class="project-visual" aria-hidden="true">
+      <div class="project-code"><span class="code-accent">${escapeHtml(project.id)}</span> = {<br>${lines}}</div>
+    </div>`;
+}
+
+function projectLinks(project, linkClass) {
+  return [
+    project.github
+      ? `<a class="${linkClass}" href="${project.github}" target="_blank" rel="noopener noreferrer">${t('project.github')} <span aria-hidden="true">↗</span></a>`
+      : '',
+    project.demo
+      ? `<a class="${linkClass}" href="${project.demo}" target="_blank" rel="noopener noreferrer">${t('project.demo')} <span aria-hidden="true">↗</span></a>`
+      : ''
+  ].join('');
 }
 
 async function renderProjects() {
@@ -56,45 +174,32 @@ async function renderProjects() {
   projectsRendered = true;
   const grid = $('#projectsGrid');
   const visible = projects.filter(
-    (p) => state.filter === 'all' || p.category.includes(state.filter)
+    (project) => state.filter === 'all' || project.category.includes(state.filter)
   );
+
   grid.innerHTML = visible
     .map((project, index) => {
-      const actions = [
-        `<button class="project-link" data-project="${project.id}">${t('project.case')} ↗</button>`,
-        project.github
-          ? `<a class="project-link" href="${project.github}" target="_blank" rel="noopener noreferrer">${t('project.github')} ↗</a>`
-          : '',
-        project.demo
-          ? `<a class="project-link" href="${project.demo}" target="_blank" rel="noopener noreferrer">${t('project.demo')} ↗</a>`
-          : ''
-      ].join('');
+      const privateNote = project.private
+        ? `<span class="project-private">${t('project.private')}</span>`
+        : '';
       return `
-      <article class="project-card ${project.featured ? 'featured' : ''} reveal visible" style="--project-accent:${project.accent}" data-index="${String(index + 1).padStart(2, '0')}" data-category="${project.category.join(' ')}">
+      <article class="project-card ${project.featured ? 'featured' : ''}" style="--project-accent:${project.accent}" data-index="${String(index + 1).padStart(2, '0')}" data-category="${project.category.join(' ')}">
         <div class="project-body">
           <div class="project-meta"><span>${project.year}</span><span class="project-status">${t(project.statusKey)}</span></div>
           <h3>${project.title[state.lang]}</h3>
           <p>${project.description[state.lang]}</p>
           <p class="project-impact">${project.impact[state.lang]}</p>
-          <div class="tag-row">${project.tags.map((tag) => `<span>${tag}</span>`).join('')}</div>
-          <div class="project-actions">${actions}</div>
-        </div>
-        <div class="project-visual" aria-hidden="true">
-          <div class="project-code">
-            <span class="code-accent">project</span> = {<br>
-            &nbsp;&nbsp;problem: "complex",<br>
-            &nbsp;&nbsp;approach: "systems thinking",<br>
-            &nbsp;&nbsp;delivery: <span class="code-accent">"working software"</span><br>
-            }
+          <div class="tag-row">${project.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
+          <div class="project-actions">
+            <button class="project-link" type="button" data-project="${project.id}">${t('project.case')} <span aria-hidden="true">↗</span></button>
+            ${projectLinks(project, 'project-link')}
+            ${privateNote}
           </div>
         </div>
+        ${renderVisual(project)}
       </article>`;
     })
     .join('');
-
-  $$('[data-project]').forEach((btn) =>
-    btn.addEventListener('click', () => openProject(btn.dataset.project))
-  );
 }
 
 function initProjectRendering() {
@@ -119,26 +224,31 @@ function initProjectRendering() {
 }
 
 function openProject(id) {
-  const project = projects.find((p) => p.id === id);
+  const project = projects.find((item) => item.id === id);
   if (!project) return;
   lastFocusedElement = document.activeElement;
-  const projectLinks = [
-    project.github
-      ? `<a class="button button-secondary" href="${project.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
-      : '',
-    project.demo
-      ? `<a class="button button-primary" href="${project.demo}" target="_blank" rel="noopener noreferrer">${t('project.demo')} ↗</a>`
-      : ''
-  ].join('');
+  const links = projectLinks(project, 'button button-secondary');
+  const visual = project.visual ?? {};
+  let media = '';
+  if (visual.image) {
+    const fit = visual.fit === 'contain' ? ' is-logo' : '';
+    media += `<img class="modal-image${fit}" src="${visual.image}" alt="${escapeHtml(visual.alt?.[state.lang] ?? '')}" loading="lazy" decoding="async" />`;
+  }
+  if (visual.bars) {
+    media += `<div class="modal-chart" role="img" aria-label="${escapeHtml(
+      `${visual.bars.label[state.lang]}. ${chartSummary(visual.bars)}`
+    )}">${renderChart(visual.bars)}</div>`;
+  }
 
   $('#modalContent').innerHTML = `
     <div class="modal-inner">
       <article class="modal-hero">
-        <p class="eyebrow">CASE STUDY • ${project.year}</p>
+        <p class="eyebrow">${t('modal.caseStudy')} • ${project.year}</p>
         <h2 id="modalTitle">${project.title[state.lang]}</h2>
         <p class="modal-summary">${project.description[state.lang]}</p>
-        <div class="tag-row">${project.tags.map((tag) => `<span>${tag}</span>`).join('')}</div>
-        ${projectLinks ? `<div class="project-actions modal-actions">${projectLinks}</div>` : ''}
+        <div class="tag-row">${project.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
+        ${links ? `<div class="project-actions modal-actions">${links}</div>` : ''}
+        ${media}
       </article>
       <div class="modal-sections">
         <section class="modal-section"><h3>${t('modal.challenge')}</h3><p>${project.challenge[state.lang]}</p></section>
@@ -152,7 +262,8 @@ function openProject(id) {
 }
 
 function closeModal() {
-  $('#projectModal').close();
+  const modal = $('#projectModal');
+  if (modal.open) modal.close();
   document.body.style.overflow = '';
   lastFocusedElement?.focus?.();
   lastFocusedElement = null;
@@ -166,10 +277,122 @@ function showToast(message) {
   showToast.timer = setTimeout(() => toast.classList.remove('show'), 2300);
 }
 
+function updateMarqueeLabel() {
+  const button = $('#marqueeToggle');
+  if (!button) return;
+  const paused = button.getAttribute('aria-pressed') === 'true';
+  $('.marquee-toggle-text', button).textContent = t(paused ? 'tools.play' : 'tools.pause');
+}
+
+function initMarqueeToggle() {
+  const button = $('#marqueeToggle');
+  if (!button) return;
+  button.addEventListener('click', () => {
+    const paused = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(paused));
+    document.documentElement.classList.toggle('marquee-paused', paused);
+    storageSet('portfolio-marquee', paused ? 'paused' : 'running');
+    ensureData().then(updateMarqueeLabel);
+  });
+
+  if (storageGet('portfolio-marquee') === 'paused') {
+    button.setAttribute('aria-pressed', 'true');
+    document.documentElement.classList.add('marquee-paused');
+    ensureData().then(updateMarqueeLabel);
+  }
+}
+
+function initCarousel(root) {
+  const viewport = $('.carousel-viewport', root);
+  const slides = $$('.carousel-slide', root);
+  const prev = $('[data-carousel-prev]', root);
+  const next = $('[data-carousel-next]', root);
+  const dotsWrap = $('.carousel-dots', root);
+  if (!viewport || !slides.length) return;
+
+  dotsWrap.innerHTML = slides
+    .map(
+      (_, index) =>
+        `<button class="carousel-dot" type="button" data-index="${index}" aria-controls="${viewport.id}"></button>`
+    )
+    .join('');
+  const dots = $$('.carousel-dot', dotsWrap);
+  const offset = (index) => slides[index].offsetLeft - slides[0].offsetLeft;
+  const maxScroll = () => viewport.scrollWidth - viewport.clientWidth;
+
+  const currentIndex = () => {
+    if (viewport.scrollLeft >= maxScroll() - 4) return slides.length - 1;
+    let best = 0;
+    let distance = Infinity;
+    slides.forEach((_, index) => {
+      const delta = Math.abs(offset(index) - viewport.scrollLeft);
+      if (delta < distance) {
+        distance = delta;
+        best = index;
+      }
+    });
+    return best;
+  };
+
+  const goTo = (index) => {
+    const target = Math.max(0, Math.min(slides.length - 1, index));
+    viewport.scrollTo({
+      left: Math.min(offset(target), maxScroll()),
+      behavior: reducedMotion.matches ? 'auto' : 'smooth'
+    });
+  };
+
+  const update = () => {
+    const active = currentIndex();
+    dots.forEach((dot, index) => {
+      if (index === active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    prev.disabled = viewport.scrollLeft <= 4;
+    next.disabled = viewport.scrollLeft >= maxScroll() - 4;
+  };
+
+  let frame = 0;
+  const scheduleUpdate = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(update);
+  };
+
+  prev.addEventListener('click', () => goTo(currentIndex() - 1));
+  next.addEventListener('click', () => {
+    const index = currentIndex();
+    goTo(offset(index) > viewport.scrollLeft + 4 ? index : index + 1);
+  });
+  dots.forEach((dot) => dot.addEventListener('click', () => goTo(Number(dot.dataset.index))));
+  viewport.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  viewport.addEventListener('keydown', (event) => {
+    const keys = {
+      ArrowLeft: () => goTo(currentIndex() - 1),
+      ArrowRight: () => goTo(currentIndex() + 1),
+      Home: () => goTo(0),
+      End: () => goTo(slides.length - 1)
+    };
+    if (event.target !== viewport || !keys[event.key]) return;
+    event.preventDefault();
+    keys[event.key]();
+  });
+
+  const relabel = () =>
+    dots.forEach((dot, index) =>
+      dot.setAttribute('aria-label', `${t('carousel.goTo')} ${index + 1} / ${slides.length}`)
+    );
+
+  relabel();
+  update();
+  carousels.push({ relabel });
+  root.classList.add('carousel-ready');
+}
+
 function initReveal() {
   document.documentElement.classList.add('reveal-ready');
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) {
     $$('.reveal').forEach((el) => el.classList.add('visible'));
     return;
   }
@@ -191,16 +414,19 @@ function initReveal() {
 }
 
 function initSectionObserver() {
+  if (!('IntersectionObserver' in window)) return;
   const sections = $$('main section[id]');
-  const navLinks = $$('#mainNav a');
+  const navLinks = $$('#mainNav > a');
   const sectionObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) =>
-            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`)
-          );
-        }
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          const active = link.getAttribute('href') === `#${entry.target.id}`;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
       });
     },
     { rootMargin: '-35% 0px -55% 0px' }
@@ -243,8 +469,14 @@ function scrollToCurrentHash() {
 }
 
 function init() {
-  if (state.theme !== 'dark') applyTheme();
-  if (state.lang !== 'pt') ensureData().then(applyLanguage);
+  applyTheme();
+  if (state.lang !== 'en') {
+    ensureData()
+      .then(applyLanguage)
+      .catch(() => document.documentElement.classList.remove('i18n-pending'));
+  } else {
+    document.documentElement.classList.remove('i18n-pending');
+  }
 
   const currentYear = String(new Date().getFullYear());
   if ($('#currentYear').textContent !== currentYear) {
@@ -254,13 +486,14 @@ function init() {
   $('#languageToggle').addEventListener('click', async () => {
     await ensureData();
     state.lang = state.lang === 'pt' ? 'en' : 'pt';
-    localStorage.setItem('portfolio-lang', state.lang);
+    storageSet('portfolio-lang', state.lang);
+    updateLanguageUrl();
     applyLanguage();
   });
 
   $('#themeToggle').addEventListener('click', () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('portfolio-theme', state.theme);
+    storageSet('portfolio-theme', state.theme);
     applyTheme();
   });
 
@@ -276,25 +509,33 @@ function init() {
     menuToggle.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('menu-open', open);
   });
-  $$('#mainNav a').forEach((link) =>
-    link.addEventListener('click', () => {
-      closeMenu();
-    })
-  );
+  $$('#mainNav a').forEach((link) => link.addEventListener('click', closeMenu));
 
   $$('.filter-button').forEach((button) =>
     button.addEventListener('click', async () => {
       await ensureData();
-      $$('.filter-button').forEach((b) => b.classList.remove('active'));
-      button.classList.add('active');
+      $$('.filter-button').forEach((other) => {
+        other.classList.toggle('active', other === button);
+        other.setAttribute('aria-pressed', String(other === button));
+      });
       state.filter = button.dataset.filter;
       renderProjects();
     })
   );
 
+  document.addEventListener('click', async (event) => {
+    const trigger = event.target.closest('[data-project]');
+    if (!trigger) return;
+    await ensureData();
+    openProject(trigger.dataset.project);
+  });
+
   $('#modalClose').addEventListener('click', closeModal);
   $('#projectModal').addEventListener('click', (event) => {
     if (event.target === $('#projectModal')) closeModal();
+  });
+  $('#projectModal').addEventListener('close', () => {
+    document.body.style.overflow = '';
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && $('#projectModal').open) closeModal();
@@ -313,6 +554,7 @@ function init() {
       document.execCommand('copy');
       area.remove();
     }
+    await ensureData();
     showToast(t('toast.copied'));
   });
 
@@ -326,7 +568,14 @@ function init() {
     },
     { passive: true }
   );
-  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    $('.brand')?.focus({ preventScroll: true });
+  });
+
+  initMarqueeToggle();
+  $$('[data-carousel]').forEach(initCarousel);
+  if (state.lang === 'en') ensureData().then(() => carousels.forEach((c) => c.relabel()));
 
   scheduleDeferredEnhancements();
   if (window.location.hash) {

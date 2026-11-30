@@ -11,12 +11,15 @@
     "lint:html": "html-validate index.html curriculo.html",
     "lint:css": "stylelint \"**/*.css\"",
     "lint:js": "eslint .",
+    "i18n:check": "node tools/i18n.mjs check",
+    "i18n:sync": "node tools/i18n.mjs sync && prettier --write index.html",
     "check:links": "start-server-and-test serve http://127.0.0.1:4173 check:links:run",
     "check:links:run": "linkinator http://127.0.0.1:4173 --recurse --skip \"^(mailto:|https?://(?!127[.]0[.]0[.]1:4173))\"",
     "check:pages-artifact": "node tools/prepare-pages-artifact.mjs .tmp/pages-artifact-check",
     "test": "playwright test",
     "lighthouse": "node tools/run-lighthouse.mjs",
-    "validate": "npm run format:check && npm run lint:html && npm run lint:css && npm run lint:js && npm run check:links && npm run check:pages-artifact && npm run lighthouse && npm run test"
+    "validate": "npm run format:check && npm run lint:html && npm run lint:css && npm run lint:js && npm run i18n:check && npm run check:links && npm run check:pages-artifact && npm run lighthouse && npm run test",
+    "og:image": "node tools/og/render-og-image.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",

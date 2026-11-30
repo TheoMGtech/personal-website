@@ -3,19 +3,46 @@ import { expect, test } from '@playwright/test';
 test('home page loads core portfolio content', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page).toHaveTitle(/Theo Martins/);
-  await expect(page.getByRole('heading', { name: /problemas complexos/i })).toBeVisible();
+  await expect(page).toHaveTitle(/Theo Correia Martins/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('heading', { level: 1, name: /real operations/i })).toBeVisible();
+  await expect(page.locator('img.portrait')).toHaveAttribute('src', 'assets/profile-photo.jpg');
   await page.goto('/#projetos');
-  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(8);
+  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(10);
 });
 
-test('language toggle switches visible content', async ({ page }) => {
+test('language toggle switches content without reloading and persists', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('#languageToggle')).toHaveText('PT');
+  await page.evaluate(() => {
+    window.__sameDocument = true;
+  });
 
   await page.locator('#languageToggle').click();
 
-  await expect(page.getByRole('heading', { name: /complex problems/i })).toBeVisible();
-  await expect(page.locator('#languageToggle')).toHaveText('PT');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page.getByRole('heading', { level: 1, name: /operações reais/i })).toBeVisible();
+  await expect(page.locator('#languageToggle')).toHaveText('EN');
+  await expect(page).toHaveURL(/[?&]lang=pt/);
+  await expect(page).toHaveTitle(/Engenharia Aplicada/);
+  expect(await page.evaluate(() => window.__sameDocument)).toBe(true);
+
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page.getByRole('heading', { level: 1, name: /operações reais/i })).toBeVisible();
+
+  await page.locator('#languageToggle').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page).not.toHaveURL(/lang=/);
+});
+
+test('lang query parameter selects Portuguese', async ({ page }) => {
+  await page.goto('/?lang=pt');
+
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page.locator('#sobre h2')).toHaveText(/Curioso/);
+  await expect(page.locator('img.portrait')).toHaveAttribute('alt', /Retrato/);
+  await expect(page.locator('#menuToggle')).toHaveAttribute('aria-label', 'Abrir menu');
 });
 
 test('theme toggle changes persisted theme', async ({ page }) => {
@@ -33,13 +60,19 @@ test('project filters update visible project cards', async ({ page }) => {
   await page.locator('[data-filter="enterprise"]').click();
 
   await expect(page.locator('[data-filter="enterprise"]')).toHaveClass(/active/);
-  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(3);
+  await expect(page.locator('[data-filter="enterprise"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(2);
 
-  await page.locator('[data-filter="ai"]').click();
-  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(6);
-
-  await page.locator('[data-filter="all"]').click();
-  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(8);
+  for (const [filter, count] of [
+    ['engineering', 2],
+    ['ai', 4],
+    ['product', 4],
+    ['academic', 4],
+    ['all', 10]
+  ]) {
+    await page.locator(`[data-filter="${filter}"]`).click();
+    await expect(page.locator('#projectsGrid .project-card')).toHaveCount(count);
+  }
 });
 
 test('project modal opens and closes', async ({ page }) => {
@@ -62,7 +95,7 @@ test('case study modal keeps a consistent layout for every project', async ({ pa
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#projetos');
 
-  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(8);
+  await expect(page.locator('#projectsGrid .project-card')).toHaveCount(10);
 
   const projectButtons = page.locator('#projectsGrid [data-project]');
   const totalProjects = await projectButtons.count();
@@ -131,11 +164,11 @@ test('trajectory strip uses logo carousel without scroll button', async ({ page 
   await expect(page.locator('.trust-sequence:not([aria-hidden]) .trust-logo')).toHaveCount(5);
 
   const expectedLinks = [
-    'https://kartwinnerrace.com.br/',
-    'https://latinamericanleadershipacademy.org/',
     'https://www.jbs.com.br/',
     'https://institutojef.org.br/',
-    'https://etapa.com.br/grupo-etapa'
+    'https://latinamericanleadershipacademy.org/',
+    'https://etapa.com.br/grupo-etapa',
+    'https://kartwinnerrace.com.br/'
   ];
   await expect(
     page.locator('.trust-sequence:not([aria-hidden]) .trust-logo').first()
@@ -159,7 +192,7 @@ test('tools carousel shows technology logos', async ({ page }) => {
   await page.goto('/#competencias');
 
   await expect(page.locator('.tools-showcase')).toBeVisible();
-  await expect(page.locator('.tools-sequence:not([aria-hidden]) .tool-logo')).toHaveCount(30);
+  await expect(page.locator('.tools-sequence:not([aria-hidden]) .tool-logo')).toHaveCount(31);
   await expect(page.locator('.tools-sequence:not([aria-hidden]) .tool-logo').first()).toHaveText(
     'Python'
   );
@@ -179,7 +212,12 @@ test('content below trajectory remains visible if app script is delayed', async 
 test('resume page is linked and loads', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.locator('a[href="curriculo.html?lang=pt"]')).toBeVisible();
+  await expect(page.locator('a[href="curriculo.html?lang=en"]')).toBeVisible();
+
+  await page.goto('/curriculo.html');
+  await expect(page).toHaveTitle(/Résumé/);
+  await expect(page.locator('#resumeEn')).toBeVisible();
+  await expect(page.locator('#resumePt')).toBeHidden();
 
   await page.goto('/curriculo.html?lang=pt');
   await expect(page).toHaveTitle(/Curr/i);
@@ -187,16 +225,97 @@ test('resume page is linked and loads', async ({ page }) => {
   await expect(page.locator('#resumeEn')).toBeHidden();
 });
 
-test('resume follows the current English language selection', async ({ page }) => {
+test('resume follows the current Portuguese language selection', async ({ page }) => {
   await page.goto('/');
 
   await page.locator('#languageToggle').click();
-  await expect(page.locator('#resumeLink')).toHaveAttribute('href', 'curriculo.html?lang=en');
+  await expect(page.locator('#resumeLink')).toHaveAttribute('href', 'curriculo.html?lang=pt');
 
-  await page.goto('/curriculo.html?lang=en');
-  await expect(page).toHaveTitle(/Resume/i);
-  await expect(page.locator('#resumeEn')).toBeVisible();
-  await expect(page.locator('#resumePt')).toBeHidden();
+  await page.goto('/curriculo.html');
+  await expect(page).toHaveTitle(/Currículo/);
+  await expect(page.locator('#resumePt')).toBeVisible();
+  await expect(page.locator('#resumeEn')).toBeHidden();
+});
+
+test('achievements carousel moves with buttons, dots and keyboard', async ({ page }) => {
+  await page.goto('/#conquistas');
+
+  const carousel = page.locator('.achievements-carousel');
+  const viewport = carousel.locator('.carousel-viewport');
+  const prev = carousel.locator('[data-carousel-prev]');
+  const next = carousel.locator('[data-carousel-next]');
+  const dots = carousel.locator('.carousel-dot');
+
+  await expect(carousel.locator('.carousel-slide')).toHaveCount(6);
+  await expect(dots).toHaveCount(6);
+  await expect(prev).toBeDisabled();
+  await expect(dots.first()).toHaveAttribute('aria-current', 'true');
+
+  await next.click();
+  await expect.poll(() => viewport.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  await expect(prev).toBeEnabled();
+
+  await dots.last().click();
+  await expect(next).toBeDisabled();
+  await expect(dots.last()).toHaveAttribute('aria-current', 'true');
+
+  await viewport.focus();
+  await page.keyboard.press('Home');
+  await expect.poll(() => viewport.evaluate((el) => el.scrollLeft)).toBeLessThanOrEqual(1);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => viewport.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+});
+
+test('gallery carousel shows five labelled photos', async ({ page }) => {
+  await page.goto('/#galeria');
+
+  const slides = page.locator('.gallery-carousel .carousel-slide');
+  await expect(slides).toHaveCount(5);
+  for (const alt of await slides.locator('img').evaluateAll((imgs) => imgs.map((i) => i.alt))) {
+    expect(alt.length).toBeGreaterThan(10);
+  }
+  await expect(page.locator('.gallery-carousel .carousel-viewport')).toHaveAttribute(
+    'aria-roledescription',
+    'carousel'
+  );
+});
+
+test('logo animations can be paused and the choice is kept', async ({ page }) => {
+  await page.goto('/');
+
+  const toggle = page.locator('#marqueeToggle');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).toHaveClass(/marquee-paused/);
+  await expect(page.locator('.tools-track')).toHaveCSS('animation-play-state', 'paused');
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/marquee-paused/);
+});
+
+test('reduced motion stops the logo marquees', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+
+  await expect(page.locator('.trust-track')).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.trust-sequence[aria-hidden="true"]')).toBeHidden();
+});
+
+test('page exposes SEO metadata', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://theomgtech.github.io/personal-website/'
+  );
+  await expect(page.locator('link[hreflang="pt-BR"]')).toHaveCount(1);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    /og-image\.png$/
+  );
+  const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(jsonLd).mainEntity.name).toBe('Theo Correia Martins');
 });
 
 for (const viewport of [
@@ -219,3 +338,43 @@ for (const viewport of [
     expect(overflow).toBeLessThanOrEqual(1);
   });
 }
+
+test('duplicated marquee logos stay clickable and out of the tab order', async ({ page }) => {
+  await page.goto('/');
+
+  const hiddenLinks = page.locator('.trust-sequence[aria-hidden="true"] a.trust-logo');
+  await expect(hiddenLinks).toHaveCount(5);
+  for (const link of await hiddenLinks.all()) {
+    await expect(link).toHaveAttribute('tabindex', '-1');
+    await expect(link).toHaveAttribute('href', /^https:\/\//);
+  }
+  await expect(page.locator('.tools-sequence[aria-hidden="true"] a.tool-logo')).toHaveCount(31);
+});
+
+test('AI section opens the related case studies', async ({ page }) => {
+  await page.goto('/#ia');
+
+  await expect(page.locator('#ia .ai-card')).toHaveCount(4);
+  await page.locator('#ia [data-project="neuroanalytics"]').click();
+  await expect(page.locator('#modalTitle')).toHaveText(/NeuroAnalytics/);
+});
+
+test('opening screen fades out on its own and never blocks clicks', async ({ page }) => {
+  await page.goto('/');
+  const intro = page.locator('.intro');
+  await expect(intro).toHaveAttribute('aria-hidden', 'true');
+  await expect(intro).toHaveCSS('pointer-events', 'none');
+  await expect(intro).toBeHidden({ timeout: 4000 });
+});
+
+test('opening screen follows the selected language and respects reduced motion', async ({
+  page
+}) => {
+  await page.goto('/?lang=pt');
+  await expect(page.locator('.intro-kicker .intro-pt')).toHaveText('Boas-vindas');
+  await expect(page.locator('.intro-kicker .intro-en')).toHaveCSS('display', 'none');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.locator('.intro')).toBeHidden();
+});

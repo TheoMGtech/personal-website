@@ -1,9 +1,11 @@
 {
-  "name": "Theo Martins — Portfólio",
+  "name": "Theo Correia Martins | Portfolio",
   "short_name": "Theo Martins",
+  "description": "Software, data and applied engineering portfolio of Theo Correia Martins.",
+  "lang": "en",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#08101d",
-  "theme_color": "#08101d",
+  "background_color": "#080808",
+  "theme_color": "#080808",
   "icons": [{ "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
