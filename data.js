@@ -63,7 +63,7 @@ export const translations = {
     'about.p1':
       'It started with physics, not software. In 2019 my team built PET-bottle rockets and kept changing fins, nose cones and mass distribution until one flew about 31 metres high and 127 metres downrange and won a gold medal. Around the same time I started the Kangaroo Mathematics contest, and I still take part every year.',
     'about.p2':
-      'In 2024 I joined Germinare Tech, a technical high school run by Instituto J&F, on a full scholarship earned through a competitive selection. A Python hackathon during the course is where programming stopped being a subject and became a tool. In July 2024 I started as a part-time development intern at JBS.',
+      'In 2024 I joined Germinare Tech, a technical high school run by Instituto J&F, on a full scholarship earned through a competitive selection. A Python hackathon during the course is where programming stopped being a subject and became a tool. In August 2024 I started as a part-time development intern at JBS.',
     'about.p3':
       'Since February 2026 I have been a full-time Development Analyst, working where a business rule, a database transaction and a physical process on the factory floor have to agree. It taught me that getting code to work is the easy part; getting it to hold up in production is the real job. Next, I want to build AI and data systems that run in the real world, with mathematics and physics as the foundation.',
     'about.principle1': 'Backend & databases',
@@ -89,7 +89,7 @@ export const translations = {
       'C#, .NET, SQL Server, T-SQL and stored procedures, with attention to transaction control, validations and data consistency.',
     'experience.analystBullet3':
       'Investigating issues in business logic, inventory discrepancies and integrations, and taking part in solution design, code reviews, testing and deployment with Git and Azure DevOps.',
-    'experience.internDate': 'Jul 2024 — Jan 2026',
+    'experience.internDate': 'Aug 2024 — Jan 2026',
     'experience.internRole': 'Software Development Intern · part-time',
     'experience.internText':
       'Part-time internship alongside Germinare Tech classes, in the same ERP context, learning C#, .NET and SQL Server on systems that run industrial operations.',
@@ -327,7 +327,7 @@ export const translations = {
     'about.p1':
       'Começou pela física, não pelo software. Em 2019 minha equipe construiu foguetes de garrafa PET e foi mudando aletas, coifa e distribuição de massa até um deles subir cerca de 31 metros, alcançar 127 metros de distância e ganhar medalha de ouro. Na mesma época comecei a participar do Canguru de Matemática, e participo até hoje.',
     'about.p2':
-      'Em 2024 entrei na Germinare Tech, escola técnica do Instituto J&F, com bolsa integral conquistada em um processo seletivo concorrido. Foi num hackathon de Python durante o curso que programação deixou de ser matéria e virou ferramenta. Em julho de 2024 comecei como estagiário de desenvolvimento, em meio período, na JBS.',
+      'Em 2024 entrei na Germinare Tech, escola técnica do Instituto J&F, com bolsa integral conquistada em um processo seletivo concorrido. Foi num hackathon de Python durante o curso que programação deixou de ser matéria e virou ferramenta. Em agosto de 2024 comecei como estagiário de desenvolvimento, em meio período, na JBS.',
     'about.p3':
       'Desde fevereiro de 2026 sou Analista de Desenvolvimento em tempo integral, trabalhando onde uma regra de negócio, uma transação no banco e um processo físico na fábrica precisam concordar. Aprendi que fazer o código funcionar é a parte fácil; fazer ele aguentar a produção é o trabalho de verdade. O próximo passo é construir sistemas de IA e dados que funcionem no mundo real, com matemática e física como base.',
     'about.principle1': 'Backend e bancos de dados',
@@ -353,7 +353,7 @@ export const translations = {
       'C#, .NET, SQL Server, T-SQL e stored procedures, com atenção a controle transacional, validações e consistência de dados.',
     'experience.analystBullet3':
       'Investigação de problemas de regra de negócio, divergências de estoque e integrações, e participação em desenho de soluções, code review, testes e deploy com Git e Azure DevOps.',
-    'experience.internDate': 'jul. 2024 — jan. 2026',
+    'experience.internDate': 'ago. 2024 — jan. 2026',
     'experience.internRole': 'Estagiário de Desenvolvimento · meio período',
     'experience.internText':
       'Estágio em meio período junto com as aulas da Germinare Tech, no mesmo contexto de ERP, aprendendo C#, .NET e SQL Server em sistemas que sustentam operações industriais.',
