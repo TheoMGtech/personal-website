@@ -64,6 +64,7 @@ personal-website/
 ├── index.html               # página principal (texto estático em inglês)
 ├── curriculo.html           # currículo em inglês e português, pronto para impressão
 ├── data.js                  # traduções (en/pt) e dados dos projetos
+├── ai-cases.js              # estudos de caso técnicos da seção de IA (carregados sob demanda)
 ├── script.js                # carregador leve que importa app.js sob demanda
 ├── app.js                   # idioma, tema, projetos, modal, carrosséis e menu
 ├── styles.css
@@ -170,6 +171,14 @@ Os cards e estudos de caso são gerados pelo array `projects`, também em `data.
 - `image`: foto do projeto;
 - `spec`: bloco em estilo de código com dados técnicos;
 - `bars`: gráfico de barras simples (por exemplo, a simulação do YBY).
+
+### Seção de IA
+
+A seção `#ia` tem quatro áreas em `index.html`. Cada área abre com `<details>` (funciona sem JavaScript e com teclado) e mostra conceitos e botões `data-case="<id>"`. Os textos das áreas ficam em `translations` (`ai.*`), como o resto do site.
+
+Os estudos de caso ficam em `ai-cases.js`, carregado só quando alguém abre um caso. Cada caso tem `id`, `area`, `year`, `title`, `summary`, `evidence` (chaves de `case.evidence.*`), `stack`, `links` públicos, um `diagram` opcional (etapas com nós em paralelo) e `sections` na ordem `overview`, `problem`, `role`, `architecture`, `decisions`, `challenges`, `validation`, `outcomes` e `limitations`. Seções ausentes não aparecem. Linhas que começam com `• ` viram lista.
+
+Para adicionar um caso: inclua o objeto em `ai-cases.js` e um botão `data-case` na área certa do `index.html`, com a linha de descrição em `translations`. Só publique o que estiver comprovado no repositório público do projeto.
 
 ### Imagem de compartilhamento
 

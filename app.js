@@ -32,6 +32,8 @@ const state = {
 let translations;
 let projects;
 let dataPromise;
+let aiCases;
+let casesPromise;
 
 function ensureData() {
   if (!dataPromise) {
@@ -42,6 +44,16 @@ function ensureData() {
   }
 
   return dataPromise;
+}
+
+function ensureCases() {
+  if (!casesPromise) {
+    casesPromise = Promise.all([ensureData(), import('./ai-cases.js')]).then(([, module]) => {
+      aiCases = module.aiCases;
+    });
+  }
+
+  return casesPromise;
 }
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -58,6 +70,7 @@ const escapeHtml = (value) =>
 let projectsRendered = false;
 let renderedLang = 'en';
 let lastFocusedElement = null;
+let openCaseId = null;
 const carousels = [];
 
 function updateLanguageUrl() {
@@ -90,6 +103,7 @@ function applyLanguage() {
     updateMarqueeLabel();
     carousels.forEach((carousel) => carousel.relabel());
     if (projectsRendered) renderProjects();
+    if (openCaseId && aiCases && $('#projectModal').open) renderCase(openCaseId);
   }
 
   const toggle = $('#languageToggle');
@@ -226,6 +240,7 @@ function initProjectRendering() {
 function openProject(id) {
   const project = projects.find((item) => item.id === id);
   if (!project) return;
+  openCaseId = null;
   lastFocusedElement = document.activeElement;
   const links = projectLinks(project, 'button button-secondary');
   const visual = project.visual ?? {};
@@ -256,6 +271,163 @@ function openProject(id) {
         <section class="modal-section"><h3>${t('modal.impact')}</h3><p>${project.learning[state.lang]}</p><p class="modal-impact">${project.impact[state.lang]}</p></section>
       </div>
     </div>`;
+  $('#projectModal').showModal();
+  document.body.style.overflow = 'hidden';
+  $('#modalClose').focus();
+}
+
+const caseSectionOrder = [
+  'overview',
+  'problem',
+  'role',
+  'architecture',
+  'decisions',
+  'challenges',
+  'validation',
+  'outcomes',
+  'limitations'
+];
+
+function renderParagraphs(lines) {
+  const html = [];
+  let list = [];
+  const flush = () => {
+    if (list.length) html.push(`<ul class="case-list">${list.join('')}</ul>`);
+    list = [];
+  };
+  lines.forEach((line) => {
+    if (line.startsWith('• ')) {
+      list.push(`<li>${escapeHtml(line.slice(2))}</li>`);
+    } else {
+      flush();
+      html.push(`<p>${escapeHtml(line)}</p>`);
+    }
+  });
+  flush();
+  return html.join('');
+}
+
+function renderFlow(diagram) {
+  const lang = state.lang;
+  const kinds = new Set();
+  let index = 0;
+  const steps = diagram.steps
+    .map((step) => {
+      const nodes = step
+        .map((item) => {
+          kinds.add(item.kind);
+          const current = index++;
+          return `<button class="flow-node kind-${item.kind}" type="button" data-node="${current}" aria-pressed="${current === 0}" aria-controls="flowDetail">
+              <span class="flow-node-kind">${t(`case.kind.${item.kind}`)}</span>
+              <span class="flow-node-title">${escapeHtml(item.title[lang])}</span>
+            </button>`;
+        })
+        .join('');
+      return `<li class="flow-step${step.length > 1 ? ' is-parallel' : ''}">${nodes}</li>`;
+    })
+    .join('');
+  const first = diagram.steps[0][0];
+  const legend = [...kinds]
+    .map(
+      (kind) =>
+        `<li><span class="flow-dot kind-${kind}" aria-hidden="true"></span>${t(`case.kind.${kind}`)}</li>`
+    )
+    .join('');
+  return `
+    <figure class="flow" aria-labelledby="flowCaption">
+      <figcaption id="flowCaption" class="flow-caption">${escapeHtml(diagram.label[lang])}</figcaption>
+      <p class="flow-hint">${t('case.flowHint')}</p>
+      <ol class="flow-steps">${steps}</ol>
+      <div class="flow-detail" id="flowDetail" aria-live="polite">
+        <strong>${escapeHtml(first.title[lang])}</strong>
+        <p>${escapeHtml(first.text[lang])}</p>
+      </div>
+      <ul class="flow-legend" aria-label="${t('case.legend')}">${legend}</ul>
+    </figure>`;
+}
+
+function selectFlowNode(button) {
+  const figure = button.closest('.flow');
+  const caseData = aiCases.find((item) => item.id === openCaseId);
+  if (!figure || !caseData?.diagram) return;
+  const nodes = caseData.diagram.steps.flat();
+  const item = nodes[Number(button.dataset.node)];
+  $$('.flow-node', figure).forEach((other) =>
+    other.setAttribute('aria-pressed', String(other === button))
+  );
+  $('.flow-detail', figure).innerHTML =
+    `<strong>${escapeHtml(item.title[state.lang])}</strong><p>${escapeHtml(item.text[state.lang])}</p>`;
+}
+
+function initFlowKeyboard(scope) {
+  scope.addEventListener('keydown', (event) => {
+    const current = event.target.closest('.flow-node');
+    if (!current) return;
+    const nodes = $$('.flow-node', current.closest('.flow'));
+    const position = nodes.indexOf(current);
+    const moves = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    let next = null;
+    if (event.key in moves) next = nodes[position + moves[event.key]];
+    if (event.key === 'Home') next = nodes[0];
+    if (event.key === 'End') next = nodes[nodes.length - 1];
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+    selectFlowNode(next);
+  });
+}
+
+function renderCase(id) {
+  const caseData = aiCases.find((item) => item.id === id);
+  if (!caseData) return false;
+  const lang = state.lang;
+  const links = [
+    caseData.links.repo
+      ? `<a class="button button-secondary" href="${caseData.links.repo}" target="_blank" rel="noopener noreferrer">${t('case.repo')} <span aria-hidden="true">↗</span></a>`
+      : '',
+    caseData.links.demo
+      ? `<a class="button button-secondary" href="${caseData.links.demo}" target="_blank" rel="noopener noreferrer">${t('case.demo')} <span aria-hidden="true">↗</span></a>`
+      : ''
+  ].join('');
+  const demoNote = caseData.links.demoNote
+    ? `<p class="case-note">${escapeHtml(caseData.links.demoNote[lang])}</p>`
+    : '';
+  const evidence = caseData.evidence
+    .map((key) => `<li class="evidence-${key}">${t(`case.evidence.${key}`)}</li>`)
+    .join('');
+  const sections = caseSectionOrder
+    .map((key) => {
+      const section = caseData.sections.find((item) => item.key === key);
+      const diagram =
+        key === 'architecture' && caseData.diagram ? renderFlow(caseData.diagram) : '';
+      if (!section && !diagram) return '';
+      const body = section ? renderParagraphs(section[lang]) : '';
+      return `<section class="modal-section case-section"><h3>${t(`case.${key}`)}</h3>${body}${diagram}</section>`;
+    })
+    .join('');
+
+  $('#modalContent').innerHTML = `
+    <div class="modal-inner case-inner">
+      <article class="modal-hero">
+        <p class="eyebrow">${t('case.label')} • ${caseData.year}</p>
+        <h2 id="modalTitle">${escapeHtml(caseData.title[lang])}</h2>
+        <p class="modal-summary">${escapeHtml(caseData.summary[lang])}</p>
+        <h3 class="case-meta-title">${t('case.evidence')}</h3>
+        <ul class="case-evidence">${evidence}</ul>
+        <h3 class="case-meta-title">${t('case.stack')}</h3>
+        <div class="tag-row">${caseData.stack.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
+        ${links ? `<div class="project-actions modal-actions">${links}</div>` : ''}
+        ${demoNote}
+      </article>
+      <div class="modal-sections">${sections}</div>
+    </div>`;
+  openCaseId = id;
+  return true;
+}
+
+function openCase(id) {
+  lastFocusedElement = document.activeElement;
+  if (!renderCase(id)) return;
   $('#projectModal').showModal();
   document.body.style.overflow = 'hidden';
   $('#modalClose').focus();
@@ -530,12 +702,26 @@ function init() {
     openProject(trigger.dataset.project);
   });
 
+  document.addEventListener('click', async (event) => {
+    const trigger = event.target.closest('[data-case]');
+    if (!trigger) return;
+    await ensureCases();
+    openCase(trigger.dataset.case);
+  });
+
+  $('#modalContent').addEventListener('click', (event) => {
+    const button = event.target.closest('.flow-node');
+    if (button) selectFlowNode(button);
+  });
+  initFlowKeyboard($('#modalContent'));
+
   $('#modalClose').addEventListener('click', closeModal);
   $('#projectModal').addEventListener('click', (event) => {
     if (event.target === $('#projectModal')) closeModal();
   });
   $('#projectModal').addEventListener('close', () => {
     document.body.style.overflow = '';
+    openCaseId = null;
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && $('#projectModal').open) closeModal();
