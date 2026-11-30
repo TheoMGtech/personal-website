@@ -14,7 +14,7 @@ export const translations = {
     'ai.eyebrow': 'ARTIFICIAL INTELLIGENCE',
     'ai.title': 'Using AI, building with it and asking what it does to us.',
     'ai.intro':
-      'My first structured contact was an introductory AI course with the GEDAI group in 2024. Since then I have trained neural networks, wired language models into real-time apps and studied what relying on them costs our thinking.',
+      'My first structured contact was an introductory AI course with the GEDAI group in 2024. Since then I have trained neural networks, wired language models into real-time apps and studied what relying on them costs our thinking. What I want next is AI and data systems that run in the real world, not just on a screen.',
     'ai.card1Label': 'Neural networks',
     'ai.card1Text':
       'Two neural networks classify the sentiment and the category of store, product and customer-service reviews, served through a FastAPI API and a React interface.',
@@ -65,7 +65,7 @@ export const translations = {
     'about.p2':
       'In 2024 I joined Germinare Tech, a technical high school run by Instituto J&F, on a full scholarship earned through a competitive selection. A Python hackathon during the course is where programming stopped being a subject and became a tool. In July 2024 I started as a part-time development intern at JBS.',
     'about.p3':
-      'Since February 2026 I have been a full-time Development Analyst, working where a business rule, a database transaction and a physical process on the factory floor have to agree. Next, I want to go deeper into computing and engineering, with mathematics and physics as the foundation.',
+      'Since February 2026 I have been a full-time Development Analyst, working where a business rule, a database transaction and a physical process on the factory floor have to agree. It taught me that getting code to work is the easy part; getting it to hold up in production is the real job. Next, I want to build AI and data systems that run in the real world, with mathematics and physics as the foundation.',
     'about.principle1': 'Backend & databases',
     'about.principle2': 'Data engineering',
     'about.principle3': 'Applied math & physics',
@@ -88,7 +88,7 @@ export const translations = {
     'experience.analystBullet2':
       'C#, .NET, SQL Server, T-SQL and stored procedures, with attention to transaction control, validations and data consistency.',
     'experience.analystBullet3':
-      'Turning business rules from industrial users into system behavior and test scenarios.',
+      'Investigating issues in business logic, inventory discrepancies and integrations, and taking part in solution design, code reviews, testing and deployment with Git and Azure DevOps.',
     'experience.internDate': 'Jul 2024 — Jan 2026',
     'experience.internRole': 'Software Development Intern · part-time',
     'experience.internText':
@@ -154,7 +154,7 @@ export const translations = {
     'achievements.obr2025': 'National bronze medal · theoretical modality, level 5.',
     'achievements.omuTitle': 'Unicamp Mathematics Olympiad (OMU)',
     'achievements.omu2026': 'Finalist.',
-    'achievements.rocketTitle': 'PET-bottle rocket competition',
+    'achievements.rocketTitle': 'Brazilian Rocket Exhibition (MOBFOG)',
     'achievements.rocket2019':
       'Team gold medal · about 31 m of altitude and 127 m of range after successive prototypes (fins, stability, mass distribution).',
     'achievements.etapaTitle': 'ETAPA National Comparative Exam (ENAC 1)',
@@ -171,6 +171,10 @@ export const translations = {
       'Full scholarship earned through a competitive selection. Programming, data, AI and business projects alongside the regular high school curriculum, with the capstone built for a real Seara challenge.',
     'education.gpa': 'GPA 9.21/10',
     'education.location': 'São Paulo, Brazil',
+    'education.languagesLabel': 'Languages',
+    'education.languagesTitle': 'Portuguese · English · French',
+    'education.languagesText':
+      'Portuguese (native), English (professional working proficiency) and French (elementary).',
     'education.desafioSchool': 'Colégio Desafio',
     'education.desafioCourse': 'Middle school (Ensino Fundamental II)',
     'education.desafioDate': '2020 — 2023',
@@ -180,7 +184,7 @@ export const translations = {
     'leadership.title': 'Leading outside the job description.',
     'leadership.lalaRole': 'LALíder · since June 2026',
     'leadership.lalaText':
-      'Member of the Latin American Leadership Academy community: leadership development, cultural exchange and social impact, working in English with young people from across Latin America.',
+      'Selected through a competitive application and interview process to join the Latin American Leadership Academy community: leadership development, cultural exchange and social impact, working in English with young people from across Latin America.',
     'leadership.committeeRole': 'Graduation committee',
     'leadership.committeeText':
       'Financial planning, fundraising, sales, organization and decisions for my class graduation. When the sales process needed a tool, I built one: the Germinatura platform.',
@@ -274,7 +278,7 @@ export const translations = {
     'ai.eyebrow': 'INTELIGÊNCIA ARTIFICIAL',
     'ai.title': 'Usar IA, construir com ela e perguntar o que ela faz com a gente.',
     'ai.intro':
-      'Meu primeiro contato estruturado foi um curso de introdução à IA do grupo GEDAI, em 2024. Desde então treinei redes neurais, integrei modelos de linguagem a aplicações em tempo real e estudei o custo de depender deles para pensar.',
+      'Meu primeiro contato estruturado foi um curso de introdução à IA do grupo GEDAI, em 2024. Desde então treinei redes neurais, integrei modelos de linguagem a aplicações em tempo real e estudei o custo de depender deles para pensar. O que quero agora são sistemas de IA e dados que funcionem no mundo real, não só na tela.',
     'ai.card1Label': 'Redes neurais',
     'ai.card1Text':
       'Duas redes neurais classificam o sentimento e a categoria de avaliações de lojas, produtos e atendimento, servidas por uma API em FastAPI e uma interface em React.',
@@ -325,7 +329,7 @@ export const translations = {
     'about.p2':
       'Em 2024 entrei na Germinare Tech, escola técnica do Instituto J&F, com bolsa integral conquistada em um processo seletivo concorrido. Foi num hackathon de Python durante o curso que programação deixou de ser matéria e virou ferramenta. Em julho de 2024 comecei como estagiário de desenvolvimento, em meio período, na JBS.',
     'about.p3':
-      'Desde fevereiro de 2026 sou Analista de Desenvolvimento em tempo integral, trabalhando onde uma regra de negócio, uma transação no banco e um processo físico na fábrica precisam concordar. O próximo passo é me aprofundar em computação e engenharia, com matemática e física como base.',
+      'Desde fevereiro de 2026 sou Analista de Desenvolvimento em tempo integral, trabalhando onde uma regra de negócio, uma transação no banco e um processo físico na fábrica precisam concordar. Aprendi que fazer o código funcionar é a parte fácil; fazer ele aguentar a produção é o trabalho de verdade. O próximo passo é construir sistemas de IA e dados que funcionem no mundo real, com matemática e física como base.',
     'about.principle1': 'Backend e bancos de dados',
     'about.principle2': 'Engenharia de dados',
     'about.principle3': 'Matemática e física aplicadas',
@@ -348,7 +352,7 @@ export const translations = {
     'experience.analystBullet2':
       'C#, .NET, SQL Server, T-SQL e stored procedures, com atenção a controle transacional, validações e consistência de dados.',
     'experience.analystBullet3':
-      'Transformo regras de negócio dos usuários industriais em comportamento do sistema e cenários de teste.',
+      'Investigação de problemas de regra de negócio, divergências de estoque e integrações, e participação em desenho de soluções, code review, testes e deploy com Git e Azure DevOps.',
     'experience.internDate': 'jul. 2024 — jan. 2026',
     'experience.internRole': 'Estagiário de Desenvolvimento · meio período',
     'experience.internText':
@@ -414,7 +418,7 @@ export const translations = {
     'achievements.obr2025': 'Medalha de bronze nacional · modalidade teórica, nível 5.',
     'achievements.omuTitle': 'Olimpíada de Matemática da Unicamp (OMU)',
     'achievements.omu2026': 'Finalista.',
-    'achievements.rocketTitle': 'Competição de foguetes de garrafa PET',
+    'achievements.rocketTitle': 'Mostra Brasileira de Foguetes (MOBFOG)',
     'achievements.rocket2019':
       'Medalha de ouro da equipe · cerca de 31 m de altura e 127 m de alcance após sucessivos protótipos (aletas, estabilidade, distribuição de massa).',
     'achievements.etapaTitle': 'Exame Nacional Comparativo ETAPA (ENAC 1)',
@@ -430,6 +434,9 @@ export const translations = {
       'Bolsa integral conquistada em processo seletivo concorrido. Programação, dados, IA e projetos empresariais junto com o ensino médio regular, com o TCC desenvolvido para um desafio real da Seara.',
     'education.gpa': 'Média 9,21/10',
     'education.location': 'São Paulo, Brasil',
+    'education.languagesLabel': 'Idiomas',
+    'education.languagesTitle': 'Português · Inglês · Francês',
+    'education.languagesText': 'Português (nativo), inglês (profissional) e francês (básico).',
     'education.desafioSchool': 'Colégio Desafio',
     'education.desafioCourse': 'Ensino Fundamental II',
     'education.desafioDate': '2020 — 2023',
@@ -439,7 +446,7 @@ export const translations = {
     'leadership.title': 'Liderança fora da descrição de cargo.',
     'leadership.lalaRole': 'LALíder · desde junho de 2026',
     'leadership.lalaText':
-      'Membro da comunidade da Latin American Leadership Academy: desenvolvimento de liderança, intercâmbio cultural e impacto social, em inglês, com jovens de toda a América Latina.',
+      'Selecionado por um processo competitivo de inscrição e entrevista para a comunidade da Latin American Leadership Academy: desenvolvimento de liderança, intercâmbio cultural e impacto social, em inglês, com jovens de toda a América Latina.',
     'leadership.committeeRole': 'Comissão de formatura',
     'leadership.committeeText':
       'Planejamento financeiro, arrecadação, vendas, organização e decisões para a formatura da turma. Quando o processo de vendas precisou de uma ferramenta, construí uma: a plataforma Germinatura.',
