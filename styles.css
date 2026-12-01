@@ -2722,6 +2722,33 @@ html.i18n-pending body {
   border-left: 4px solid transparent;
 }
 
+.flow-group {
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px dashed var(--line-strong);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+}
+
+.flow-group-label {
+  color: var(--accent);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.flow-group-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.flow-group .flow-node {
+  min-width: 128px;
+}
+
 .flow-node {
   --node-color: var(--kind-neutral);
 
@@ -2848,7 +2875,8 @@ html.i18n-pending body {
     padding: var(--space-4);
   }
 
-  .flow-step.is-parallel {
+  .flow-step.is-parallel,
+  .flow-group-nodes {
     flex-direction: column;
   }
 

@@ -307,13 +307,16 @@ function renderParagraphs(lines) {
   return html.join('');
 }
 
+const stepNodes = (step) => (Array.isArray(step) ? step : step.nodes);
+
 function renderFlow(diagram) {
   const lang = state.lang;
   const kinds = new Set();
   let index = 0;
   const steps = diagram.steps
     .map((step) => {
-      const nodes = step
+      const items = stepNodes(step);
+      const nodes = items
         .map((item) => {
           kinds.add(item.kind);
           const current = index++;
@@ -323,10 +326,17 @@ function renderFlow(diagram) {
             </button>`;
         })
         .join('');
-      return `<li class="flow-step${step.length > 1 ? ' is-parallel' : ''}">${nodes}</li>`;
+      const parallel = items.length > 1 ? ' is-parallel' : '';
+      if (step.group) {
+        return `<li class="flow-step flow-group${parallel}">
+            <span class="flow-group-label">${escapeHtml(step.group[lang])}</span>
+            <div class="flow-group-nodes">${nodes}</div>
+          </li>`;
+      }
+      return `<li class="flow-step${parallel}">${nodes}</li>`;
     })
     .join('');
-  const first = diagram.steps[0][0];
+  const first = stepNodes(diagram.steps[0])[0];
   const legend = [...kinds]
     .map(
       (kind) =>
@@ -350,7 +360,7 @@ function selectFlowNode(button) {
   const figure = button.closest('.flow');
   const caseData = aiCases.find((item) => item.id === openCaseId);
   if (!figure || !caseData?.diagram) return;
-  const nodes = caseData.diagram.steps.flat();
+  const nodes = caseData.diagram.steps.flatMap(stepNodes);
   const item = nodes[Number(button.dataset.node)];
   $$('.flow-node', figure).forEach((other) =>
     other.setAttribute('aria-pressed', String(other === button))

@@ -7,7 +7,8 @@
 //   evidence                               keys of `case.evidence.*` in data.js translations
 //   stack                                  technology tags
 //   links                                  { repo?, demo?, demoNote?, note? } public URLs only
-//   diagram                                { label, steps: [[node, ...], ...] } parallel nodes share a step
+//   diagram                                { label, steps: [[node, ...], ...] } parallel nodes share a step;
+//                                          a step can also be group(en, pt, [node, ...]) to frame and name it
 //   sections                               ordered list of { key, en: [...], pt: [...] }
 //                                          a string starting with "• " becomes a list item
 
@@ -16,6 +17,8 @@ const node = (kind, en, pt, textEn, textPt) => ({
   title: { en, pt },
   text: { en: textEn, pt: textPt }
 });
+
+const group = (en, pt, nodes) => ({ group: { en, pt }, nodes });
 
 export const aiCases = [
   {
@@ -284,11 +287,11 @@ export const aiCases = [
             'human',
             'Developer request',
             'Pedido do desenvolvedor',
-            'A developer on the team describes the change: a fix, a new screen, a query or a review. The person stays responsible for the result.',
-            'Um desenvolvedor do time descreve a alteração: uma correção, uma tela nova, uma consulta ou uma revisão. A pessoa continua responsável pelo resultado.'
+            'A developer on the team describes the change: a fix, a new screen, a query, an analysis or a review. The person stays responsible for the result.',
+            'Um desenvolvedor do time descreve a alteração: uma correção, uma tela nova, uma consulta, uma análise ou uma revisão. A pessoa continua responsável pelo resultado.'
           )
         ],
-        [
+        group('Context engineering', 'Engenharia de contexto', [
           node(
             'artifact',
             'Layered instructions',
@@ -302,25 +305,62 @@ export const aiCases = [
             'Conhecimento organizado',
             'Technical documentation reorganized for agents: architecture notes, conventions and references, selected per task instead of loaded all at once.',
             'Documentação técnica reorganizada para agentes: notas de arquitetura, convenções e referências, selecionadas por tarefa em vez de carregadas de uma vez.'
+          ),
+          node(
+            'artifact',
+            'Task scope',
+            'Escopo da tarefa',
+            'What the change may touch and what it may not, written before any agent starts, so the work and the review have the same boundary.',
+            'O que a alteração pode tocar e o que não pode, escrito antes de qualquer agente começar, para o trabalho e a revisão terem o mesmo limite.'
           )
-        ],
+        ]),
         [
           node(
             'agent',
             'Orchestrator agent',
             'Agente orquestrador',
-            'Classifies the request, decides which specialists are needed and in what order, and consolidates their results into one proposal.',
-            'Classifica o pedido, decide quais especialistas são necessários e em que ordem, e consolida os resultados em uma proposta única.'
+            'Classifies the request, decides which specialists are needed and in what order, hands each one only its slice of context and consolidates their results into one proposal.',
+            'Classifica o pedido, decide quais especialistas são necessários e em que ordem, entrega a cada um só o seu recorte de contexto e consolida os resultados em uma proposta única.'
           )
         ],
-        [
+        group('Specialized agents, one per domain', 'Agentes especializados, um por domínio', [
           node(
             'agent',
-            'Specialized agents',
-            'Agentes especializados',
-            'Each subagent owns one technical domain of the stack, such as database and T-SQL, C# and .NET, XML metadata, mobile with .NET MAUI, or review, and receives only the context of its domain.',
-            'Cada subagente cuida de um domínio técnico da stack, como banco e T-SQL, C# e .NET, metadados em XML, mobile com .NET MAUI ou revisão, e recebe só o contexto do seu domínio.'
+            'C# and .NET',
+            'C# e .NET',
+            'Business rules and application code in C# and .NET, following the conventions of the existing codebase.',
+            'Regras de negócio e código da aplicação em C# e .NET, seguindo as convenções do código que já existe.'
           ),
+          node(
+            'agent',
+            'Database and T-SQL',
+            'Banco e T-SQL',
+            'Queries, stored procedures and schema changes in SQL Server, always against development databases.',
+            'Consultas, stored procedures e mudanças de estrutura no SQL Server, sempre em bancos de desenvolvimento.'
+          ),
+          node(
+            'agent',
+            'XML metadata',
+            'Metadados em XML',
+            'The XML metadata that describes screens and fields in the ERP, kept consistent with the database and the code.',
+            'Os metadados em XML que descrevem telas e campos do ERP, mantidos coerentes com o banco e o código.'
+          ),
+          node(
+            'agent',
+            'Mobile with .NET MAUI',
+            'Mobile com .NET MAUI',
+            'Mobile screens and device flows built with .NET MAUI.',
+            'Telas mobile e fluxos do dispositivo construídos com .NET MAUI.'
+          ),
+          node(
+            'agent',
+            'Review',
+            'Revisão',
+            'Reads the proposed change against the conventions and the task scope before it reaches a person.',
+            'Lê a alteração proposta contra as convenções e o escopo da tarefa antes de ela chegar a uma pessoa.'
+          )
+        ]),
+        group('Shared by every agent', 'Compartilhado por todos os agentes', [
           node(
             'tool',
             'Reusable skills',
@@ -332,28 +372,33 @@ export const aiCases = [
             'data',
             'Temporary memory',
             'Memória temporária',
-            'Notes kept only for the current task, such as decisions made and files touched, and discarded at the end so one task does not contaminate the next.',
-            'Anotações mantidas só durante a tarefa atual, como decisões tomadas e arquivos alterados, e descartadas no fim para uma tarefa não contaminar a próxima.'
+            'Notes kept only for the current task, such as findings, decisions made and files touched, and discarded at the end so one task does not contaminate the next.',
+            'Anotações mantidas só durante a tarefa atual, como descobertas, decisões tomadas e arquivos alterados, e descartadas no fim para uma tarefa não contaminar a próxima.'
           )
-        ],
-        [
-          node(
-            'tool',
-            'Development tools',
-            'Ferramentas de desenvolvimento',
-            'Editor, repository, build and development databases. Agents work only in development environments, never in production.',
-            'Editor, repositório, build e bancos de desenvolvimento. Os agentes trabalham só em ambientes de desenvolvimento, nunca em produção.'
-          )
-        ],
-        [
+        ]),
+        group('Validation and governance', 'Validação e governança', [
           node(
             'guard',
-            'Governance and validation',
-            'Governança e validação',
-            'Permissions per agent, build and checks on every change, and human review before anything is merged.',
-            'Permissões por agente, build e verificações em cada alteração e revisão humana antes de qualquer merge.'
+            'Permissions per agent',
+            'Permissões por agente',
+            'Each agent can use only the tools its domain needs, and only in development environments, never in production.',
+            'Cada agente usa só as ferramentas que o seu domínio precisa, e só em ambientes de desenvolvimento, nunca em produção.'
+          ),
+          node(
+            'check',
+            'Build and checks',
+            'Build e verificações',
+            'Every change has to build and pass the checks that fit its part of the stack, from a T-SQL script to a mobile screen.',
+            'Toda alteração precisa compilar e passar nas verificações da sua parte da stack, de um script T-SQL a uma tela mobile.'
+          ),
+          node(
+            'human',
+            'Human review',
+            'Revisão humana',
+            'A developer reads and approves the change before any merge. When something is wrong, the request goes back to the orchestrator with more context.',
+            'Um desenvolvedor lê e aprova a alteração antes de qualquer merge. Quando algo está errado, o pedido volta ao orquestrador com mais contexto.'
           )
-        ],
+        ]),
         [
           node(
             'output',
