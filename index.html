@@ -1423,78 +1423,417 @@
               </h2>
             </div>
             <p data-i18n="ai.intro">
-              My first structured contact was an introductory AI course with the GEDAI group in
-              2024. Since then I have trained neural networks, wired language models into real-time
-              apps and studied what relying on them costs our thinking. What I want next is AI and
-              data systems that run in the real world, not just on a screen.
+              I started with an introductory course in 2024. Since then I have trained text
+              classifiers, put language models inside real-time products and built the harness that
+              lets a coding agent ship a production system under rules and verification. Open an
+              area to see the concepts in practice, then a case study for architecture, decisions,
+              tests and limits.
             </p>
           </div>
-          <div class="ai-grid">
-            <article class="ai-card reveal">
-              <p class="ai-label">
-                <span aria-hidden="true">01</span>
-                <span data-i18n="ai.card1Label">Neural networks</span>
-              </p>
-              <h3>NeuroAnalytics Swift</h3>
-              <p data-i18n="ai.card1Text">
-                Two neural networks classify the sentiment and the category of store, product and
-                customer-service reviews, served through a FastAPI API and a React interface.
+          <ol
+            class="ai-path reveal"
+            aria-label="How my work with AI evolved"
+            data-i18n-aria="ai.pathLabel"
+          >
+            <li>
+              <span class="ai-path-year">2024</span>
+              <strong data-i18n="ai.path1Title">Foundations</strong>
+              <span data-i18n="ai.path1Text">GEDAI introductory course</span>
+            </li>
+            <li>
+              <span class="ai-path-year">2025</span>
+              <strong data-i18n="ai.path2Title">Language models in apps</strong>
+              <span data-i18n="ai.path2Text">Chat Gabarito · Cognitive Debt</span>
+            </li>
+            <li>
+              <span class="ai-path-year">2026</span>
+              <strong data-i18n="ai.path3Title">Machine learning pipeline</strong>
+              <span data-i18n="ai.path3Text">NeuroAnalytics Swift</span>
+            </li>
+            <li>
+              <span class="ai-path-year">2026</span>
+              <strong data-i18n="ai.path4Title">Agents and harnesses</strong>
+              <span data-i18n="ai.path4Text">EmpresTI · Enterprise harness · Frota IA</span>
+            </li>
+          </ol>
+          <div class="ai-areas">
+            <article
+              class="ai-area reveal"
+              id="ai-area-agentic"
+              aria-labelledby="ai-area-agentic-title"
+            >
+              <div class="ai-area-top">
+                <span class="ai-area-icon"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="5" r="2.2" />
+                    <circle cx="5" cy="18" r="2.2" />
+                    <circle cx="19" cy="18" r="2.2" />
+                    <path d="M12 7.2v4.3M12 11.5 6.4 16.2M12 11.5l5.6 4.7" /></svg
+                ></span>
+                <p class="ai-label">
+                  <span aria-hidden="true">01</span>
+                  <span data-i18n="ai.area1Label">Main focus</span>
+                </p>
+              </div>
+              <h3 id="ai-area-agentic-title" data-i18n="ai.area1Title">
+                AI Engineering &amp; Agentic Systems
+              </h3>
+              <p class="ai-area-text" data-i18n="ai.area1Text">
+                Harnesses that let coding agents work under rules: instructions as context, a
+                specialized subagent, reusable skills, guarded tools and verification before
+                anything is called done.
               </p>
               <div class="tag-row">
-                <span>Neural networks</span><span>NLP</span><span>FastAPI</span><span>React</span>
+                <span>Harness engineering</span><span>Subagents</span><span>Skills</span
+                ><span>Hooks</span><span>MCP</span>
               </div>
-              <button class="project-link" type="button" data-project="neuroanalytics">
-                <span data-i18n="project.case">View case study</span>
-                <span aria-hidden="true">↗</span>
-              </button>
-            </article>
-            <article class="ai-card reveal">
-              <p class="ai-label">
-                <span aria-hidden="true">02</span>
-                <span data-i18n="ai.card2Label">Language models in a product</span>
+              <p class="ai-depth" data-i18n="ai.area1Depth">
+                2 case studies · 6 concepts · 2 architecture diagrams
               </p>
-              <h3>Chat Gabarito</h3>
-              <p data-i18n="ai.card2Text">
-                A Gemini assistant over WebSockets with spoken answers, plus a second model that
-                judges the quality of every response before you trust it.
+              <details class="ai-more">
+                <summary class="ai-explore">
+                  <span class="ai-explore-open" data-i18n="ai.explore">Explore</span>
+                  <span class="ai-explore-close" data-i18n="ai.close">Close</span>
+                  <span class="ai-explore-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="ai-more-body">
+                  <div class="ai-concepts-block">
+                    <h4 data-i18n="ai.conceptsTitle">Concepts in practice</h4>
+                    <dl class="ai-concepts">
+                      <div>
+                        <dt data-i18n="ai.harnessTerm">Harness engineering</dt>
+                        <dd data-i18n="ai.harnessText">
+                          The rules, tools and checks that let a model-based system do real work in
+                          a controlled way. In EmpresTI, an instruction file, rule files, a command
+                          hook and CI decide what the agent may do and how it proves it.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.orchestrationTerm">Agent orchestration</dt>
+                        <dd data-i18n="ai.orchestrationText">
+                          Splitting work between specialized agents and merging the results. The
+                          coding agent hands verification to a subagent with a fixed input contract
+                          (spec, commit, files, check output) and a fixed report format; incomplete
+                          hand-offs are refused.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.contextTerm">Context engineering</dt>
+                        <dd data-i18n="ai.contextText">
+                          Choosing what the model reads and cutting noise: one instruction source
+                          imported by each tool, rules loaded in every session, skills loaded only
+                          when their description matches the task, and a verifier that starts from a
+                          clean context.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.memoryTerm">Memory management</dt>
+                        <dd data-i18n="ai.memoryText">
+                          Keeping what matters between sessions without leaking it between tasks.
+                          The repository is the memory: specs, task lists, verification reports and
+                          a delivery log record the state, and the verifier treats checkboxes as
+                          claims, not proof.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.toolsTerm">Tool integration</dt>
+                        <dd data-i18n="ai.toolsText">
+                          Connecting agents to files, databases and pipelines safely: read-only
+                          database access through MCP, skills with tested scripts, and GitHub checks
+                          inside the hook before a push or merge.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.evalTerm">Evaluation &amp; verification</dt>
+                        <dd data-i18n="ai.evalText">
+                          Proving results instead of trusting them. Tests cite acceptance-criterion
+                          IDs and a verifier answers READY or NOT READY; in other projects a judge
+                          model gates chat answers and a validator model reviews extractions.
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div class="ai-cases-block">
+                    <h4 data-i18n="ai.casesTitle">Case studies</h4>
+                    <ul class="ai-case-list">
+                      <li>
+                        <button class="ai-case-button" type="button" data-case="empresti">
+                          <span class="ai-case-name">EmpresTI</span>
+                          <span class="ai-case-line" data-i18n="ai.caseEmprestiLine"
+                            >Spec-driven development with an agent harness</span
+                          >
+                          <span class="ai-case-arrow" aria-hidden="true">↗</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="ai-case-button" type="button" data-case="enterprise-harness">
+                          <span class="ai-case-name">Enterprise AI Development Harness</span>
+                          <span class="ai-case-line" data-i18n="ai.caseHarnessLine"
+                            >Specialized agents for corporate ERP development</span
+                          >
+                          <span class="ai-case-arrow" aria-hidden="true">↗</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </article>
+            <article
+              class="ai-area reveal"
+              id="ai-area-enterprise"
+              aria-labelledby="ai-area-enterprise-title"
+            >
+              <div class="ai-area-top">
+                <span class="ai-area-icon"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M4 20V6l8-3 8 3v14" />
+                    <path d="M4 20h16M9 20v-5h6v5M8 9h2M14 9h2M8 12.5h2M14 12.5h2" /></svg
+                ></span>
+                <p class="ai-label">
+                  <span aria-hidden="true">02</span>
+                  <span data-i18n="ai.area2Label">Inside companies</span>
+                </p>
+              </div>
+              <h3 id="ai-area-enterprise-title" data-i18n="ai.area2Title">
+                Enterprise &amp; Applied AI
+              </h3>
+              <p class="ai-area-text" data-i18n="ai.area2Text">
+                AI inside business systems: document extraction with a second-model review,
+                integration with company databases, and the same reliability habits I use on ERP
+                systems at work.
               </p>
               <div class="tag-row">
-                <span>Gemini</span><span>LangChain</span><span>WebSockets</span><span>TTS</span>
+                <span>LLM extraction</span><span>OCR</span><span>SQL Server</span
+                ><span>FastAPI</span><span>Docker</span>
               </div>
-              <button class="project-link" type="button" data-project="chat-gabarito">
-                <span data-i18n="project.case">View case study</span>
-                <span aria-hidden="true">↗</span>
-              </button>
-            </article>
-            <article class="ai-card reveal">
-              <p class="ai-label">
-                <span aria-hidden="true">03</span>
-                <span data-i18n="ai.card3Label">AI and cognition</span>
+              <p class="ai-depth" data-i18n="ai.area2Depth">
+                1 case study · confidential work kept private
               </p>
-              <h3>The Cognitive Debt of AI</h3>
-              <p data-i18n="ai.card3Text">
-                An interactive reading of a research paper on how AI use affects thinking, with
-                search, charts and audio, because using AI well starts with knowing its cost.
+              <details class="ai-more">
+                <summary class="ai-explore">
+                  <span class="ai-explore-open" data-i18n="ai.explore">Explore</span>
+                  <span class="ai-explore-close" data-i18n="ai.close">Close</span>
+                  <span class="ai-explore-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="ai-more-body">
+                  <div class="ai-concepts-block">
+                    <h4 data-i18n="ai.conceptsTitle">Concepts in practice</h4>
+                    <dl class="ai-concepts">
+                      <div>
+                        <dt data-i18n="ai.jbsTerm">At JBS</dt>
+                        <dd data-i18n="ai.jbsText">
+                          I am a Development Analyst on ERP systems for industrial operations, with
+                          C#, .NET, SQL Server and T-SQL, and I help build the AI development
+                          harness described in the agentic systems area. Internal systems,
+                          architecture details, prompts and results are confidential and are not
+                          published on this site.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.integrationTerm">Integration with enterprise data</dt>
+                        <dd data-i18n="ai.integrationText">
+                          The model chooses from valid values read from SQL Server instead of
+                          writing free text, so its output fits the system it feeds.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.reliabilityTerm">Operational reliability</dt>
+                        <dd data-i18n="ai.reliabilityText">
+                          Failures return a known shape with lower confidence, models are
+                          configuration rather than code, and contract text never goes to the logs.
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div class="ai-cases-block">
+                    <h4 data-i18n="ai.casesTitle">Case studies</h4>
+                    <ul class="ai-case-list">
+                      <li>
+                        <button class="ai-case-button" type="button" data-case="frota-ia">
+                          <span class="ai-case-name">Frota IA</span>
+                          <span class="ai-case-line" data-i18n="ai.caseFrotaLine"
+                            >Two-stage contract extraction</span
+                          >
+                          <span class="ai-case-arrow" aria-hidden="true">↗</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </article>
+            <article class="ai-area reveal" id="ai-area-ml" aria-labelledby="ai-area-ml-title">
+              <div class="ai-area-top">
+                <span class="ai-area-icon"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M4 19h16M6 16l3.5-5 3.5 3 5-8" />
+                    <circle cx="6" cy="16" r="1.2" />
+                    <circle cx="9.5" cy="11" r="1.2" />
+                    <circle cx="13" cy="14" r="1.2" />
+                    <circle cx="18" cy="6" r="1.2" /></svg
+                ></span>
+                <p class="ai-label">
+                  <span aria-hidden="true">03</span>
+                  <span data-i18n="ai.area3Label">Models in products</span>
+                </p>
+              </div>
+              <h3 id="ai-area-ml-title" data-i18n="ai.area3Title">
+                Machine Learning &amp; Intelligent Applications
+              </h3>
+              <p class="ai-area-text" data-i18n="ai.area3Text">
+                Text classification with honest metrics, language models inside real-time products,
+                and the API and interface that make them usable.
               </p>
               <div class="tag-row">
-                <span>Gemini</span><span>Research</span><span>Accessibility</span>
+                <span>scikit-learn</span><span>NLP</span><span>Gemini</span><span>WebSockets</span
+                ><span>FastAPI</span>
               </div>
-              <button class="project-link" type="button" data-project="brain-chatgpt">
-                <span data-i18n="project.case">View case study</span>
-                <span aria-hidden="true">↗</span>
-              </button>
+              <p class="ai-depth" data-i18n="ai.area3Depth">
+                2 case studies · metrics and diagrams
+              </p>
+              <details class="ai-more">
+                <summary class="ai-explore">
+                  <span class="ai-explore-open" data-i18n="ai.explore">Explore</span>
+                  <span class="ai-explore-close" data-i18n="ai.close">Close</span>
+                  <span class="ai-explore-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="ai-more-body">
+                  <div class="ai-concepts-block">
+                    <h4 data-i18n="ai.conceptsTitle">Concepts in practice</h4>
+                    <dl class="ai-concepts">
+                      <div>
+                        <dt data-i18n="ai.classificationTerm">Supervised text classification</dt>
+                        <dd data-i18n="ai.classificationText">
+                          TF-IDF features and linear SVMs for sentiment and topic, compared with a
+                          logistic-regression baseline on a held-out test set.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.weakTerm">Weak supervision</dt>
+                        <dd data-i18n="ai.weakText">
+                          Labels derived from scores and keyword rules when hand labels are scarce,
+                          with their agreement with human annotation measured and reported.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.judgeTerm">Model as a judge</dt>
+                        <dd data-i18n="ai.judgeText">
+                          A second model call that approves or rejects an answer before a user sees
+                          it.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.multimodalTerm">Multimodal input and speech</dt>
+                        <dd data-i18n="ai.multimodalText">
+                          Text and images sent to the model in one request, and approved answers
+                          returned as audio.
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div class="ai-cases-block">
+                    <h4 data-i18n="ai.casesTitle">Case studies</h4>
+                    <ul class="ai-case-list">
+                      <li>
+                        <button class="ai-case-button" type="button" data-case="neuroanalytics">
+                          <span class="ai-case-name">NeuroAnalytics Swift</span>
+                          <span class="ai-case-line" data-i18n="ai.caseNeuroLine"
+                            >Review classification and adjusted NPS</span
+                          >
+                          <span class="ai-case-arrow" aria-hidden="true">↗</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="ai-case-button" type="button" data-case="chat-gabarito">
+                          <span class="ai-case-name">Chat Gabarito</span>
+                          <span class="ai-case-line" data-i18n="ai.caseChatLine"
+                            >An assistant with a judge</span
+                          >
+                          <span class="ai-case-arrow" aria-hidden="true">↗</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
             </article>
-            <article class="ai-card reveal">
-              <p class="ai-label">
-                <span aria-hidden="true">04</span>
-                <span data-i18n="ai.card4Label">Where it started</span>
+            <article
+              class="ai-area reveal"
+              id="ai-area-research"
+              aria-labelledby="ai-area-research-title"
+            >
+              <div class="ai-area-top">
+                <span class="ai-area-icon"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="10.5" cy="10.5" r="6" />
+                    <path d="m15 15 5 5M8 10.5h5M10.5 8v5" /></svg
+                ></span>
+                <p class="ai-label">
+                  <span aria-hidden="true">04</span>
+                  <span data-i18n="ai.area4Label">Critical understanding</span>
+                </p>
+              </div>
+              <h3 id="ai-area-research-title" data-i18n="ai.area4Title">
+                Research &amp; Critical Understanding
+              </h3>
+              <p class="ai-area-text" data-i18n="ai.area4Text">
+                Knowing what AI costs, where models fail and how to read evidence, from my first
+                course to an interactive reading of a study on AI and cognition.
               </p>
-              <h3 data-i18n="ai.card4Title">Introduction to AI · GEDAI</h3>
-              <p data-i18n="ai.card4Text">
-                Course by the GEDAI group from March to May 2024 (7 hours): the first step before
-                neural networks, LLM apps and data projects.
-              </p>
-              <div class="tag-row"><span>GEDAI</span><span>2024</span></div>
+              <div class="tag-row">
+                <span>Research</span><span>Evaluation</span><span>Cognition</span><span>GEDAI</span>
+              </div>
+              <p class="ai-depth" data-i18n="ai.area4Depth">1 case study · course</p>
+              <details class="ai-more">
+                <summary class="ai-explore">
+                  <span class="ai-explore-open" data-i18n="ai.explore">Explore</span>
+                  <span class="ai-explore-close" data-i18n="ai.close">Close</span>
+                  <span class="ai-explore-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="ai-more-body">
+                  <div class="ai-concepts-block">
+                    <h4 data-i18n="ai.conceptsTitle">Concepts in practice</h4>
+                    <dl class="ai-concepts">
+                      <div>
+                        <dt data-i18n="ai.limitsTerm">Limits of models</dt>
+                        <dd data-i18n="ai.limitsText">
+                          Every case study here ends with its limitations: weak labels,
+                          self-reported confidence, judges from the same model family.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.researchTerm">Reading research</dt>
+                        <dd data-i18n="ai.researchText">
+                          Separating what a study measured from what headlines claim: a small sample
+                          and an association are not proof of cause.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt data-i18n="ai.gedaiTerm">Where it started</dt>
+                        <dd data-i18n="ai.gedaiText">
+                          Introduction to AI by the GEDAI group, March to May 2024 (7 hours): the
+                          base before machine learning, language-model apps and agents.
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div class="ai-cases-block">
+                    <h4 data-i18n="ai.casesTitle">Case studies</h4>
+                    <ul class="ai-case-list">
+                      <li>
+                        <button class="ai-case-button" type="button" data-case="cognitive-debt">
+                          <span class="ai-case-name">The Cognitive Debt of AI</span>
+                          <span class="ai-case-line" data-i18n="ai.caseCognitiveLine"
+                            >Reading a study interactively</span
+                          >
+                          <span class="ai-case-arrow" aria-hidden="true">↗</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
             </article>
           </div>
         </div>
@@ -1536,7 +1875,7 @@
               <div class="skill-number">03</div>
               <h3 data-i18n="skills.dataTitle">Data &amp; Artificial Intelligence</h3>
               <p data-i18n="skills.dataText">
-                Modeling, ETL, analytics, neural networks, automation and applications built on
+                Modeling, ETL, analytics, machine learning, automation and applications built on
                 generative models.
               </p>
               <div class="tag-row">

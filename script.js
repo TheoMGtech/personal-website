@@ -26,7 +26,7 @@ document.addEventListener(
     if (portfolioAppReady || replayingClick) return;
 
     const target = event.target.closest(
-      '#menuToggle, #languageToggle, #themeToggle, #copyEmail, #marqueeToggle, .filter-button, .carousel-button, [data-project]'
+      '#menuToggle, #languageToggle, #themeToggle, #copyEmail, #marqueeToggle, .filter-button, .carousel-button, [data-project], [data-case]'
     );
     if (!target) return;
 

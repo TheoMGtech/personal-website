@@ -11,6 +11,7 @@ const files = [
   'script.js',
   'app.js',
   'data.js',
+  'ai-cases.js',
   'styles.css'
 ];
 const directories = ['assets'];

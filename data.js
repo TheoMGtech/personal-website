@@ -14,20 +14,129 @@ export const translations = {
     'ai.eyebrow': 'ARTIFICIAL INTELLIGENCE',
     'ai.title': 'Using AI, building with it and asking what it does to us.',
     'ai.intro':
-      'My first structured contact was an introductory AI course with the GEDAI group in 2024. Since then I have trained neural networks, wired language models into real-time apps and studied what relying on them costs our thinking. What I want next is AI and data systems that run in the real world, not just on a screen.',
-    'ai.card1Label': 'Neural networks',
-    'ai.card1Text':
-      'Two neural networks classify the sentiment and the category of store, product and customer-service reviews, served through a FastAPI API and a React interface.',
-    'ai.card2Label': 'Language models in a product',
-    'ai.card2Text':
-      'A Gemini assistant over WebSockets with spoken answers, plus a second model that judges the quality of every response before you trust it.',
-    'ai.card3Label': 'AI and cognition',
-    'ai.card3Text':
-      'An interactive reading of a research paper on how AI use affects thinking, with search, charts and audio, because using AI well starts with knowing its cost.',
-    'ai.card4Label': 'Where it started',
-    'ai.card4Title': 'Introduction to AI · GEDAI',
-    'ai.card4Text':
-      'Course by the GEDAI group from March to May 2024 (7 hours): the first step before neural networks, LLM apps and data projects.',
+      'I started with an introductory course in 2024. Since then I have trained text classifiers, put language models inside real-time products and built the harness that lets a coding agent ship a production system under rules and verification. Open an area to see the concepts in practice, then a case study for architecture, decisions, tests and limits.',
+    'ai.pathLabel': 'How my work with AI evolved',
+    'ai.path1Title': 'Foundations',
+    'ai.path1Text': 'GEDAI introductory course',
+    'ai.path2Title': 'Language models in apps',
+    'ai.path2Text': 'Chat Gabarito · Cognitive Debt',
+    'ai.path3Title': 'Machine learning pipeline',
+    'ai.path3Text': 'NeuroAnalytics Swift',
+    'ai.path4Title': 'Agents and harnesses',
+    'ai.path4Text': 'EmpresTI · Enterprise harness · Frota IA',
+    'ai.explore': 'Explore',
+    'ai.close': 'Close',
+    'ai.conceptsTitle': 'Concepts in practice',
+    'ai.casesTitle': 'Case studies',
+    'ai.area1Label': 'Main focus',
+    'ai.area1Title': 'AI Engineering & Agentic Systems',
+    'ai.area1Text':
+      'Harnesses that let coding agents work under rules: instructions as context, a specialized subagent, reusable skills, guarded tools and verification before anything is called done.',
+    'ai.area1Depth': '2 case studies · 6 concepts · 2 architecture diagrams',
+    'ai.harnessTerm': 'Harness engineering',
+    'ai.harnessText':
+      'The rules, tools and checks that let a model-based system do real work in a controlled way. In EmpresTI, an instruction file, rule files, a command hook and CI decide what the agent may do and how it proves it.',
+    'ai.orchestrationTerm': 'Agent orchestration',
+    'ai.orchestrationText':
+      'Splitting work between specialized agents and merging the results. The coding agent hands verification to a subagent with a fixed input contract (spec, commit, files, check output) and a fixed report format; incomplete hand-offs are refused.',
+    'ai.contextTerm': 'Context engineering',
+    'ai.contextText':
+      'Choosing what the model reads and cutting noise: one instruction source imported by each tool, rules loaded in every session, skills loaded only when their description matches the task, and a verifier that starts from a clean context.',
+    'ai.memoryTerm': 'Memory management',
+    'ai.memoryText':
+      'Keeping what matters between sessions without leaking it between tasks. The repository is the memory: specs, task lists, verification reports and a delivery log record the state, and the verifier treats checkboxes as claims, not proof.',
+    'ai.toolsTerm': 'Tool integration',
+    'ai.toolsText':
+      'Connecting agents to files, databases and pipelines safely: read-only database access through MCP, skills with tested scripts, and GitHub checks inside the hook before a push or merge.',
+    'ai.evalTerm': 'Evaluation & verification',
+    'ai.evalText':
+      'Proving results instead of trusting them. Tests cite acceptance-criterion IDs and a verifier answers READY or NOT READY; in other projects a judge model gates chat answers and a validator model reviews extractions.',
+    'ai.caseEmprestiLine': 'Spec-driven development with an agent harness',
+    'ai.caseHarnessLine': 'Specialized agents for corporate ERP development',
+    'ai.area2Label': 'Inside companies',
+    'ai.area2Title': 'Enterprise & Applied AI',
+    'ai.area2Text':
+      'AI inside business systems: document extraction with a second-model review, integration with company databases, and the same reliability habits I use on ERP systems at work.',
+    'ai.area2Depth': '1 case study · confidential work kept private',
+    'ai.jbsTerm': 'At JBS',
+    'ai.jbsText':
+      'I am a Development Analyst on ERP systems for industrial operations, with C#, .NET, SQL Server and T-SQL, and I help build the AI development harness described in the agentic systems area. Internal systems, architecture details, prompts and results are confidential and are not published on this site.',
+    'ai.integrationTerm': 'Integration with enterprise data',
+    'ai.integrationText':
+      'The model chooses from valid values read from SQL Server instead of writing free text, so its output fits the system it feeds.',
+    'ai.reliabilityTerm': 'Operational reliability',
+    'ai.reliabilityText':
+      'Failures return a known shape with lower confidence, models are configuration rather than code, and contract text never goes to the logs.',
+    'ai.caseFrotaLine': 'Two-stage contract extraction',
+    'ai.area3Label': 'Models in products',
+    'ai.area3Title': 'Machine Learning & Intelligent Applications',
+    'ai.area3Text':
+      'Text classification with honest metrics, language models inside real-time products, and the API and interface that make them usable.',
+    'ai.area3Depth': '2 case studies · metrics and diagrams',
+    'ai.classificationTerm': 'Supervised text classification',
+    'ai.classificationText':
+      'TF-IDF features and linear SVMs for sentiment and topic, compared with a logistic-regression baseline on a held-out test set.',
+    'ai.weakTerm': 'Weak supervision',
+    'ai.weakText':
+      'Labels derived from scores and keyword rules when hand labels are scarce, with their agreement with human annotation measured and reported.',
+    'ai.judgeTerm': 'Model as a judge',
+    'ai.judgeText': 'A second model call that approves or rejects an answer before a user sees it.',
+    'ai.multimodalTerm': 'Multimodal input and speech',
+    'ai.multimodalText':
+      'Text and images sent to the model in one request, and approved answers returned as audio.',
+    'ai.caseNeuroLine': 'Review classification and adjusted NPS',
+    'ai.caseChatLine': 'An assistant with a judge',
+    'ai.area4Label': 'Critical understanding',
+    'ai.area4Title': 'Research & Critical Understanding',
+    'ai.area4Text':
+      'Knowing what AI costs, where models fail and how to read evidence, from my first course to an interactive reading of a study on AI and cognition.',
+    'ai.area4Depth': '1 case study · course',
+    'ai.limitsTerm': 'Limits of models',
+    'ai.limitsText':
+      'Every case study here ends with its limitations: weak labels, self-reported confidence, judges from the same model family.',
+    'ai.researchTerm': 'Reading research',
+    'ai.researchText':
+      'Separating what a study measured from what headlines claim: a small sample and an association are not proof of cause.',
+    'ai.gedaiTerm': 'Where it started',
+    'ai.gedaiText':
+      'Introduction to AI by the GEDAI group, March to May 2024 (7 hours): the base before machine learning, language-model apps and agents.',
+    'ai.caseCognitiveLine': 'Reading a study interactively',
+    'case.label': 'AI CASE STUDY',
+    'case.overview': 'Overview',
+    'case.problem': 'Problem',
+    'case.role': 'My role',
+    'case.architecture': 'Architecture',
+    'case.decisions': 'Engineering decisions',
+    'case.challenges': 'Challenges',
+    'case.validation': 'Validation',
+    'case.outcomes': 'Outcomes',
+    'case.limitations': 'Limitations and status',
+    'case.stack': 'Technology stack',
+    'case.evidence': 'Evidence',
+    'case.repo': 'Repository',
+    'case.demo': 'Live demo',
+    'case.flowHint': 'Select a component to see what it does.',
+    'case.legend': 'Legend',
+    'case.evidence.production': 'In production',
+    'case.evidence.tested': 'Automated tests',
+    'case.evidence.implemented': 'Implemented',
+    'case.evidence.prototype': 'Prototype',
+    'case.evidence.ongoing': 'In progress',
+    'case.evidence.solo': 'Solo project',
+    'case.evidence.team': 'Team project',
+    'case.evidence.building': 'Being built',
+    'case.evidence.confidential': 'Confidential details',
+    'case.kind.human': 'Person',
+    'case.kind.artifact': 'Document',
+    'case.kind.agent': 'Agent',
+    'case.kind.tool': 'Tool',
+    'case.kind.guard': 'Guardrail',
+    'case.kind.check': 'Check',
+    'case.kind.model': 'Model',
+    'case.kind.input': 'Input',
+    'case.kind.output': 'Output',
+    'case.kind.data': 'Data',
+    'case.kind.service': 'Service',
     'nav.achievements': 'Achievements',
     'nav.education': 'Education',
     'nav.contact': 'Contact',
@@ -121,7 +230,7 @@ export const translations = {
       'APIs, business rules, integrations, authentication, asynchronous processing and service design.',
     'skills.dataTitle': 'Data & Artificial Intelligence',
     'skills.dataText':
-      'Modeling, ETL, analytics, neural networks, automation and applications built on generative models.',
+      'Modeling, ETL, analytics, machine learning, automation and applications built on generative models.',
     'skills.databaseTitle': 'Databases',
     'skills.databaseText':
       'Relational modeling, stored procedures, triggers, transactions, change data capture and data consistency.',
@@ -278,20 +387,130 @@ export const translations = {
     'ai.eyebrow': 'INTELIGÊNCIA ARTIFICIAL',
     'ai.title': 'Usar IA, construir com ela e perguntar o que ela faz com a gente.',
     'ai.intro':
-      'Meu primeiro contato estruturado foi um curso de introdução à IA do grupo GEDAI, em 2024. Desde então treinei redes neurais, integrei modelos de linguagem a aplicações em tempo real e estudei o custo de depender deles para pensar. O que quero agora são sistemas de IA e dados que funcionem no mundo real, não só na tela.',
-    'ai.card1Label': 'Redes neurais',
-    'ai.card1Text':
-      'Duas redes neurais classificam o sentimento e a categoria de avaliações de lojas, produtos e atendimento, servidas por uma API em FastAPI e uma interface em React.',
-    'ai.card2Label': 'Modelos de linguagem em produto',
-    'ai.card2Text':
-      'Um assistente com Gemini via WebSockets, com respostas em áudio e um segundo modelo que avalia a qualidade de cada resposta antes de você confiar nela.',
-    'ai.card3Label': 'IA e cognição',
-    'ai.card3Text':
-      'Uma leitura interativa de um artigo científico sobre como o uso de IA afeta o pensamento, com busca, gráficos e áudio, porque usar IA bem começa por conhecer o custo dela.',
-    'ai.card4Label': 'Onde começou',
-    'ai.card4Title': 'Introdução à IA · GEDAI',
-    'ai.card4Text':
-      'Curso do grupo GEDAI de março a maio de 2024 (7 horas): o primeiro passo antes das redes neurais, das aplicações com LLM e dos projetos de dados.',
+      'Comecei com um curso introdutório em 2024. Desde então treinei classificadores de texto, coloquei modelos de linguagem dentro de produtos em tempo real e construí o harness que permite a um agente de código entregar um sistema em produção com regras e verificação. Abra uma área para ver os conceitos na prática e depois um estudo de caso para ver arquitetura, decisões, testes e limites.',
+    'ai.pathLabel': 'Como meu trabalho com IA evoluiu',
+    'ai.path1Title': 'Fundamentos',
+    'ai.path1Text': 'Curso introdutório do GEDAI',
+    'ai.path2Title': 'Modelos de linguagem em aplicações',
+    'ai.path2Text': 'Chat Gabarito · Dívida Cognitiva',
+    'ai.path3Title': 'Pipeline de machine learning',
+    'ai.path3Text': 'NeuroAnalytics Swift',
+    'ai.path4Title': 'Agentes e harnesses',
+    'ai.path4Text': 'EmpresTI · Harness corporativo · Frota IA',
+    'ai.explore': 'Explorar',
+    'ai.close': 'Fechar',
+    'ai.conceptsTitle': 'Conceitos na prática',
+    'ai.casesTitle': 'Estudos de caso',
+    'ai.area1Label': 'Foco principal',
+    'ai.area1Title': 'Engenharia de IA e Sistemas de Agentes',
+    'ai.area1Text':
+      'Harnesses que fazem agentes de código trabalharem com regras: instruções como contexto, um subagente especializado, skills reutilizáveis, ferramentas protegidas e verificação antes de qualquer coisa ser dada como pronta.',
+    'ai.area1Depth': '2 estudos de caso · 6 conceitos · 2 diagramas de arquitetura',
+    'ai.harnessTerm': 'Harness engineering',
+    'ai.harnessText':
+      'As regras, ferramentas e verificações que permitem a um sistema baseado em modelos fazer trabalho real de forma controlada. No EmpresTI, um arquivo de instruções, arquivos de regras, um hook de comandos e o CI definem o que o agente pode fazer e como ele prova o resultado.',
+    'ai.orchestrationTerm': 'Orquestração de agentes',
+    'ai.orchestrationText':
+      'Dividir o trabalho entre agentes especializados e consolidar os resultados. O agente de código entrega a verificação a um subagente com um contrato de entrada fixo (spec, commit, arquivos, saída dos checks) e um formato de relatório fixo; delegações incompletas são recusadas.',
+    'ai.contextTerm': 'Engenharia de contexto',
+    'ai.contextText':
+      'Escolher o que o modelo lê e cortar ruído: uma fonte de instruções importada por cada ferramenta, regras carregadas em toda sessão, skills carregadas só quando a descrição combina com a tarefa e um verificador que começa com contexto limpo.',
+    'ai.memoryTerm': 'Gerenciamento de memória',
+    'ai.memoryText':
+      'Guardar o que importa entre sessões sem vazar entre tarefas. O repositório é a memória: specs, listas de tarefas, relatórios de verificação e um registro de entrega guardam o estado, e o verificador trata checkboxes como alegações, não como prova.',
+    'ai.toolsTerm': 'Integração de ferramentas',
+    'ai.toolsText':
+      'Conectar agentes a arquivos, bancos e pipelines com segurança: acesso ao banco só de leitura via MCP, skills com scripts testados e consultas ao GitHub dentro do hook antes de um push ou merge.',
+    'ai.evalTerm': 'Avaliação e verificação',
+    'ai.evalText':
+      'Provar resultados em vez de confiar neles. Os testes citam os IDs dos critérios de aceitação e um verificador responde PRONTA ou NÃO PRONTA; em outros projetos, um modelo juiz filtra respostas de chat e um modelo validador revisa extrações.',
+    'ai.caseEmprestiLine': 'Desenvolvimento guiado por specs com um harness de agentes',
+    'ai.caseHarnessLine': 'Agentes especializados para o desenvolvimento de um ERP corporativo',
+    'ai.area2Label': 'Dentro das empresas',
+    'ai.area2Title': 'IA Corporativa e Aplicada',
+    'ai.area2Text':
+      'IA dentro de sistemas de negócio: extração de documentos com revisão por um segundo modelo, integração com bancos da empresa e os mesmos hábitos de confiabilidade que uso nos sistemas ERP no trabalho.',
+    'ai.area2Depth': '1 estudo de caso · trabalho confidencial preservado',
+    'ai.jbsTerm': 'Na JBS',
+    'ai.jbsText':
+      'Sou Analista de Desenvolvimento em sistemas ERP para operações industriais, com C#, .NET, SQL Server e T-SQL, e ajudo a construir o harness de desenvolvimento com IA descrito na área de sistemas de agentes. Sistemas internos, detalhes de arquitetura, prompts e resultados são confidenciais e não são publicados neste site.',
+    'ai.integrationTerm': 'Integração com dados corporativos',
+    'ai.integrationText':
+      'O modelo escolhe entre valores válidos lidos do SQL Server em vez de escrever texto livre, então a saída encaixa no sistema que ela alimenta.',
+    'ai.reliabilityTerm': 'Confiabilidade operacional',
+    'ai.reliabilityText':
+      'Falhas devolvem um formato conhecido com confiança menor, modelos são configuração e não código, e o texto dos contratos nunca vai para os logs.',
+    'ai.caseFrotaLine': 'Extração de contratos em duas etapas',
+    'ai.area3Label': 'Modelos em produtos',
+    'ai.area3Title': 'Machine Learning e Aplicações Inteligentes',
+    'ai.area3Text':
+      'Classificação de texto com métricas honestas, modelos de linguagem dentro de produtos em tempo real e a API e a interface que os tornam usáveis.',
+    'ai.area3Depth': '2 estudos de caso · métricas e diagramas',
+    'ai.classificationTerm': 'Classificação supervisionada de texto',
+    'ai.classificationText':
+      'Features TF-IDF e SVMs lineares para sentimento e tema, comparados a um baseline de regressão logística em um conjunto de teste separado.',
+    'ai.weakTerm': 'Supervisão fraca',
+    'ai.weakText':
+      'Rótulos derivados de notas e de regras de palavras-chave quando faltam rótulos manuais, com a concordância com a anotação humana medida e informada.',
+    'ai.judgeTerm': 'Modelo como juiz',
+    'ai.judgeText':
+      'Uma segunda chamada de modelo que aprova ou reprova uma resposta antes de o usuário vê-la.',
+    'ai.multimodalTerm': 'Entrada multimodal e fala',
+    'ai.multimodalText':
+      'Texto e imagens enviados ao modelo em uma requisição e respostas aprovadas devolvidas em áudio.',
+    'ai.caseNeuroLine': 'Classificação de avaliações e NPS ajustado',
+    'ai.caseChatLine': 'Um assistente com juiz',
+    'ai.area4Label': 'Entendimento crítico',
+    'ai.area4Title': 'Pesquisa e Entendimento Crítico',
+    'ai.area4Text':
+      'Saber quanto a IA custa, onde os modelos falham e como ler evidências, do meu primeiro curso a uma leitura interativa de um estudo sobre IA e cognição.',
+    'ai.area4Depth': '1 estudo de caso · curso',
+    'ai.limitsTerm': 'Limites dos modelos',
+    'ai.limitsText':
+      'Todo estudo de caso aqui termina com as limitações: rótulos fracos, confiança informada pelo próprio modelo, juízes da mesma família de modelos.',
+    'ai.researchTerm': 'Leitura de pesquisa',
+    'ai.researchText':
+      'Separar o que um estudo mediu do que as manchetes dizem: amostra pequena e associação não são prova de causa.',
+    'ai.gedaiTerm': 'Onde começou',
+    'ai.gedaiText':
+      'Introdução à IA pelo grupo GEDAI, de março a maio de 2024 (7 horas): a base antes de machine learning, aplicações com modelos de linguagem e agentes.',
+    'ai.caseCognitiveLine': 'Ler um estudo de forma interativa',
+    'case.label': 'ESTUDO DE CASO DE IA',
+    'case.overview': 'Visão geral',
+    'case.problem': 'Problema',
+    'case.role': 'Minha participação',
+    'case.architecture': 'Arquitetura',
+    'case.decisions': 'Decisões de engenharia',
+    'case.challenges': 'Desafios',
+    'case.validation': 'Validação',
+    'case.outcomes': 'Resultados',
+    'case.limitations': 'Limitações e estado atual',
+    'case.stack': 'Tecnologias',
+    'case.evidence': 'Evidências',
+    'case.repo': 'Repositório',
+    'case.demo': 'Demonstração',
+    'case.flowHint': 'Selecione um componente para ver o que ele faz.',
+    'case.legend': 'Legenda',
+    'case.evidence.production': 'Em produção',
+    'case.evidence.tested': 'Testes automatizados',
+    'case.evidence.implemented': 'Implementado',
+    'case.evidence.prototype': 'Protótipo',
+    'case.evidence.ongoing': 'Em andamento',
+    'case.evidence.solo': 'Projeto individual',
+    'case.evidence.team': 'Projeto em equipe',
+    'case.evidence.building': 'Em construção',
+    'case.evidence.confidential': 'Detalhes confidenciais',
+    'case.kind.human': 'Pessoa',
+    'case.kind.artifact': 'Documento',
+    'case.kind.agent': 'Agente',
+    'case.kind.tool': 'Ferramenta',
+    'case.kind.guard': 'Proteção',
+    'case.kind.check': 'Verificação',
+    'case.kind.model': 'Modelo',
+    'case.kind.input': 'Entrada',
+    'case.kind.output': 'Saída',
+    'case.kind.data': 'Dados',
+    'case.kind.service': 'Serviço',
     'nav.achievements': 'Conquistas',
     'nav.education': 'Formação',
     'nav.contact': 'Contato',
@@ -385,7 +604,7 @@ export const translations = {
       'APIs, regras de negócio, integrações, autenticação, processamento assíncrono e desenho de serviços.',
     'skills.dataTitle': 'Dados & Inteligência Artificial',
     'skills.dataText':
-      'Modelagem, ETL, análise, redes neurais, automação e aplicações com modelos generativos.',
+      'Modelagem, ETL, análise, machine learning, automação e aplicações com modelos generativos.',
     'skills.databaseTitle': 'Bancos de Dados',
     'skills.databaseText':
       'Modelagem relacional, stored procedures, triggers, transações, change data capture e consistência de dados.',
@@ -791,6 +1010,44 @@ export const projects = [
     }
   },
   {
+    id: 'empresti',
+    category: ['ai', 'product', 'academic'],
+    statusKey: 'project.completed',
+    year: '2026',
+    title: { en: 'EmpresTI · Equipment loans', pt: 'EmpresTI · Empréstimo de equipamentos' },
+    description: {
+      en: 'System that replaces a spreadsheet for lending IT equipment, with loan rules enforced on the server, an Operations panel and an audit trail, built by a coding agent inside a harness I designed.',
+      pt: 'Sistema que substitui uma planilha no empréstimo de equipamentos de TI, com regras aplicadas no servidor, painel de Operações e auditoria, construído por um agente de código dentro de um harness que eu desenhei.'
+    },
+    impact: {
+      en: 'Version 1 in production, 9 specs checked by an independent verifier subagent and tests from unit level to production acceptance runs.',
+      pt: 'Versão 1 em produção, 9 specs conferidas por um subagente verificador independente e testes do nível unitário às rodadas de aceite em produção.'
+    },
+    tags: ['Next.js', 'tRPC', 'Prisma', 'Supabase', 'AI agents'],
+    accent: 'rgba(255,157,0,.2)',
+    github: 'https://github.com/TheoMGtech/empresTI',
+    demo: 'https://empresti-self.vercel.app/',
+    visual: {
+      spec: [
+        ['process', 'spec → plan → tasks'],
+        ['verifier', 'clean-context subagent'],
+        ['status', 'v1 in production']
+      ]
+    },
+    challenge: {
+      en: 'Nobody knew which equipment was available, items went missing and returns depended on someone updating a spreadsheet.',
+      pt: 'Ninguém sabia quais equipamentos estavam disponíveis, itens sumiam e a devolução dependia de alguém atualizar uma planilha.'
+    },
+    solution: {
+      en: 'Next.js monolith with tRPC, Prisma and PostgreSQL, tenant and role derived from the session, database access denied by default and a spec-driven process run by an AI agent under rules, hooks and verification.',
+      pt: 'Monólito Next.js com tRPC, Prisma e PostgreSQL, tenant e papel derivados da sessão, acesso direto ao banco negado por padrão e um processo guiado por specs executado por um agente de IA com regras, hooks e verificação.'
+    },
+    learning: {
+      en: 'A coding agent is only as reliable as the harness around it: written authority, small tasks and verification that does not trust the implementer.',
+      pt: 'Um agente de código só é tão confiável quanto o harness em volta dele: autoridade por escrito, tarefas pequenas e uma verificação que não confia em quem implementou.'
+    }
+  },
+  {
     id: 'chat-gabarito',
     category: ['ai', 'product'],
     statusKey: 'project.completed',
@@ -873,19 +1130,19 @@ export const projects = [
     year: '2026',
     title: { en: 'NeuroAnalytics Swift', pt: 'NeuroAnalytics Swift' },
     description: {
-      en: 'Application with two neural networks for sentiment analysis and categorization of store, product and customer-service reviews.',
-      pt: 'Aplicação com duas redes neurais para análise de sentimento e categorização de avaliações de lojas, produtos e atendimento.'
+      en: 'Application that classifies store, product and customer-service reviews by sentiment and topic with machine learning, and recalculates NPS from what customers actually wrote.',
+      pt: 'Aplicação que classifica avaliações de lojas, produtos e atendimento por sentimento e por tema com machine learning e recalcula o NPS a partir do que os clientes escreveram.'
     },
     impact: {
       en: 'Containerized full-stack system with a React frontend, a FastAPI API and a PostgreSQL database.',
       pt: 'Sistema full-stack containerizado, com frontend React, API FastAPI e banco PostgreSQL.'
     },
-    tags: ['React', 'FastAPI', 'Neural Networks', 'PostgreSQL', 'Docker'],
+    tags: ['scikit-learn', 'NLP', 'FastAPI', 'React', 'Docker'],
     accent: 'rgba(87,212,155,.22)',
     github: 'https://github.com/TheoMGtech/neuroanalytics-swift',
     visual: {
       spec: [
-        ['models', '2 neural networks'],
+        ['models', 'TF-IDF · LinearSVC'],
         ['tasks', 'sentiment · category'],
         ['stack', 'React · FastAPI · Docker']
       ]
@@ -895,8 +1152,8 @@ export const projects = [
       pt: 'Transformar milhares de avaliações em texto em sinais úteis para decisões sobre qualidade, atendimento e produtos.'
     },
     solution: {
-      en: 'Three-layer architecture with AI models, an inference API and an interface to explore the results.',
-      pt: 'Arquitetura em três camadas com modelos de IA, API para inferência e uma interface de exploração dos resultados.'
+      en: 'Two text classifiers (sentiment and topic) trained with weak labels, an inference API that adjusts NPS when the comment contradicts the score, and dashboards to explore the results.',
+      pt: 'Dois classificadores de texto (sentimento e tema) treinados com rótulos fracos, uma API de inferência que ajusta o NPS quando o comentário contradiz a nota e dashboards para explorar os resultados.'
     },
     learning: {
       en: 'Bringing data science, software engineering, product and DevOps together.',
